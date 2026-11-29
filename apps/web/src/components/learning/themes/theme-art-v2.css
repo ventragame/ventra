@@ -28,13 +28,21 @@
 
 .tt-root .tt-art-load-warning{display:block;max-width:220px;font-size:12px;line-height:1.45;text-align:center;color:#805a39;font-weight:750}
 
-/* Shared game frame: the town is a daylight page, so its result card is too. */
+/* Shared game frame (tone="day"): the town keeps a warm amber accent. */
 .tt-root .gf-bar{--gf-max:1220px}
-.tt-root .gf-result.gf-theme{--ih-ink:#174a3d;--ih-card-ink:#20363c;--ih-card-muted:#4d6a70;--ih-accent:#e0952e;
- background:linear-gradient(180deg,#fffdf6,#fff6e6);box-shadow:0 13px 34px #6b4a1e26}
+.tt-root .gf-theme[data-tone="day"]{--ih-accent:#e0952e;--ih-ring:#e0952e}
+.tt-root .gf-result{background:linear-gradient(180deg,#fffdf6,#fff6e6);box-shadow:0 13px 34px #6b4a1e26}
 .tt-complete{max-width:760px;margin:20px auto}
 .tt-root .tt-task-stages{margin:0 auto 4px;max-width:760px}
 .tt-evidence{font-size:13px;color:var(--ih-card-muted)}
-/* The step rail sits on the daylight page: light cards, dark ink. */
-.tt-root .tt-task-stages.gf-steps{--ih-card:#ffffffd9;--ih-card-hover:#fff;--ih-card-ink:#20363c;--ih-card-muted:#4d6a70;
- --ih-line:#1d5a4a2e;--ih-chip:#eef7f3;--ih-ring:#e0952e;--ih-accent:#ffc76b}
+.tt-root .tt-task-stages.gf-steps{--ih-accent:#ffc76b}
+
+/* Painted word art (transparent cut-outs, .webp) floats on a soft lit card; flat SVG icons keep their own card. */
+.tt-root .tt-word-illustration[src$=".webp"]{object-fit:contain;padding:9%;
+ background:radial-gradient(circle at 50% 38%,#ffffff 0,#fffaf0 42%,#fdecd2 100%);
+ box-shadow:0 10px 26px #6b4a1e2e,inset 0 -10px 18px #f6dcb680;animation:tt-art-float 4.2s ease-in-out infinite}
+@keyframes tt-art-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* Painted theme scenes are full illustrations: show them, don't wash them out. */
+.tt-root .tt-scene-mosaic img[src$=".webp"]{border-width:5px;box-shadow:0 12px 24px #22445e40}
+.tt-root .tt-semantic-background[src$=".webp"],.tt-root .tt-scenario-theme[src$=".webp"]{opacity:.32;filter:blur(1px) saturate(1.1)}
+@media(prefers-reduced-motion:reduce){.tt-root .tt-word-illustration[src$=".webp"]{animation:none}}

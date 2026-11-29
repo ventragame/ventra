@@ -71,7 +71,7 @@ test('Escape inside a garden game uses the game exit control, which is disabled 
   'components/learning/alphabet/AlphabetGroveAdventure.tsx':'saving'
  };
  for(const [file,flag] of Object.entries(games))
-  assert.match(src(file),new RegExp('<GameTopBar island="garden" gameExit[^>]*backDisabled=\{'+flag+'\}'),file);
+  assert.match(src(file),new RegExp('<GameTopBar island="garden"(?: tone="day")? gameExit[^>]*backDisabled=\{'+flag+'\}'),file);
 });
 
 test('The app never speaks into an open microphone',()=>{

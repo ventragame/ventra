@@ -1,111 +1,59 @@
 /**
  * Stable, word-accurate visual registry for children's English learning.
  * Never use a themed scene as the answer illustration for an unrelated lexeme.
- * Each src is a checked-in author-drawn SVG, not a third-party stock image.
+ * Painted art (2026-11-29): word objects are single-subject renders cut out on
+ * transparency (local SDXL, provenance in docs/VENTRA_DAYLIGHT_ART_V1.md); animal
+ * words reuse the reviewed Hayvan Çayırı animals. Body-part words keep the
+ * checked-in flat SVG icons: painted close-ups of ears or hands were ambiguous
+ * (an "ear" read as "head") and are not shown to children; "windy" keeps its icon too.
  * Decorative scene artwork is deliberately separate from semantic word art.
  */
 import type {ThemeId} from './themeQuestCatalog.ts';
+const PAINTED='/assets/learning-art/painted/';
+const SVG='/assets/learning-art/concepts/';
+const ANIMAL='/assets/animals/painted/';
+const word=(id:string)=>PAINTED+id+'.webp';
 export const THEME_SCENES:Readonly<Record<ThemeId,string>>={
- school:'/assets/learning-art/themes/school.svg',
- body:'/assets/learning-art/themes/body.svg',
- clothes:'/assets/learning-art/themes/clothes.svg',
- weather:'/assets/learning-art/themes/weather.svg',
- calendar:'/assets/learning-art/themes/calendar.svg',
- hobbies:'/assets/learning-art/themes/hobbies.svg',
- transport:'/assets/learning-art/themes/transport.svg',
- feelings:'/assets/learning-art/themes/feelings.svg'
+ school:PAINTED+'themes/school.webp',
+ body:PAINTED+'themes/body.webp',
+ clothes:PAINTED+'themes/clothes.webp',
+ weather:PAINTED+'themes/weather.webp',
+ calendar:PAINTED+'themes/calendar.webp',
+ hobbies:PAINTED+'themes/hobbies.webp',
+ transport:PAINTED+'themes/transport.webp',
+ feelings:PAINTED+'themes/feelings.webp'
 };
-export const ALPHABET_ANCHOR_ART:Readonly<Record<string,string>>={
- s:'/assets/learning-art/alphabet/s.svg',
- a:'/assets/learning-art/alphabet/a.svg',
- t:'/assets/learning-art/alphabet/t.svg',
- p:'/assets/learning-art/alphabet/p.svg',
- i:'/assets/learning-art/alphabet/i.svg',
- n:'/assets/learning-art/alphabet/n.svg',
- m:'/assets/learning-art/alphabet/m.svg',
- d:'/assets/learning-art/alphabet/d.svg',
- g:'/assets/learning-art/alphabet/g.svg',
- o:'/assets/learning-art/alphabet/o.svg',
- c:'/assets/learning-art/alphabet/c.svg',
- k:'/assets/learning-art/alphabet/k.svg',
- e:'/assets/learning-art/alphabet/e.svg',
- u:'/assets/learning-art/alphabet/u.svg',
- r:'/assets/learning-art/alphabet/r.svg',
- h:'/assets/learning-art/alphabet/h.svg',
- b:'/assets/learning-art/alphabet/b.svg',
- f:'/assets/learning-art/alphabet/f.svg',
- l:'/assets/learning-art/alphabet/l.svg',
- j:'/assets/learning-art/alphabet/j.svg',
- v:'/assets/learning-art/alphabet/v.svg',
- w:'/assets/learning-art/alphabet/w.svg',
- y:'/assets/learning-art/alphabet/y.svg',
- z:'/assets/learning-art/alphabet/z.svg',
- q:'/assets/learning-art/alphabet/q.svg',
- x:'/assets/learning-art/alphabet/x.svg'
+/** Harf Korusu hero: a painted daylight glade. */
+export const ALPHABET_GROVE_SCENE=PAINTED+'themes/grove.webp';
+/** Each letter's anchor word, pictured exactly (s → sun, x → fox, y → yellow paint). */
+const ANCHOR_WORD:Readonly<Record<string,string>>={
+ s:'sun',a:'apple',t:'top',p:'pen',i:'insect',n:'nest',m:'moon',d:'dog',g:'goat',o:'octopus',c:'cat',k:'kite',
+ e:'egg',u:'umbrella',r:'rabbit',h:'hat',b:'ball',f:'fish',l:'lion',j:'jam',v:'van',w:'water',y:'yellow',
+ z:'zebra',q:'queen',x:'fox'
 };
 export const WORD_VISUALS:Readonly<Record<string,string>>={
- 'sun':'/assets/learning-art/alphabet/s.svg',
- 'apple':'/assets/learning-art/alphabet/a.svg',
- 'top':'/assets/learning-art/alphabet/t.svg',
- 'pen':'/assets/learning-art/alphabet/p.svg',
- 'insect':'/assets/learning-art/alphabet/i.svg',
- 'nest':'/assets/learning-art/alphabet/n.svg',
- 'moon':'/assets/learning-art/alphabet/m.svg',
- 'dog':'/assets/learning-art/alphabet/d.svg',
- 'goat':'/assets/learning-art/alphabet/g.svg',
- 'octopus':'/assets/learning-art/alphabet/o.svg',
- 'cat':'/assets/learning-art/alphabet/c.svg',
- 'kite':'/assets/learning-art/alphabet/k.svg',
- 'egg':'/assets/learning-art/alphabet/e.svg',
- 'umbrella':'/assets/learning-art/alphabet/u.svg',
- 'rabbit':'/assets/learning-art/alphabet/r.svg',
- 'hat':'/assets/learning-art/alphabet/h.svg',
- 'ball':'/assets/learning-art/alphabet/b.svg',
- 'fish':'/assets/learning-art/alphabet/f.svg',
- 'lion':'/assets/learning-art/alphabet/l.svg',
- 'jam':'/assets/learning-art/alphabet/j.svg',
- 'van':'/assets/learning-art/alphabet/v.svg',
- 'water':'/assets/learning-art/alphabet/w.svg',
- 'yellow':'/assets/learning-art/alphabet/y.svg',
- 'zebra':'/assets/learning-art/alphabet/z.svg',
- 'queen':'/assets/learning-art/alphabet/q.svg',
- 'fox':'/assets/learning-art/alphabet/x.svg',
- 'pencil':'/assets/learning-art/concepts/pencil.svg',
- 'book':'/assets/learning-art/concepts/book.svg',
- 'bag':'/assets/learning-art/concepts/bag.svg',
- 'desk':'/assets/learning-art/concepts/desk.svg',
- 'chair':'/assets/learning-art/concepts/chair.svg',
- 'ruler':'/assets/learning-art/concepts/ruler.svg',
- 'eraser':'/assets/learning-art/concepts/eraser.svg',
- 'notebook':'/assets/learning-art/concepts/notebook.svg',
- 'board':'/assets/learning-art/concepts/board.svg',
- 'rainy':'/assets/learning-art/concepts/rainy.svg',
- 'cloudy':'/assets/learning-art/concepts/cloudy.svg',
- 'windy':'/assets/learning-art/concepts/windy.svg',
- 'snowy':'/assets/learning-art/concepts/snowy.svg',
- 'bus':'/assets/learning-art/concepts/bus.svg',
- 'train':'/assets/learning-art/concepts/train.svg',
- 'car':'/assets/learning-art/concepts/car.svg',
- 'bike':'/assets/learning-art/concepts/bike.svg',
- 'plane':'/assets/learning-art/concepts/plane.svg',
- 'happy':'/assets/learning-art/concepts/happy.svg',
- 'sad':'/assets/learning-art/concepts/sad.svg',
- 'angry':'/assets/learning-art/concepts/angry.svg',
- 'sunny':'/assets/learning-art/alphabet/s.svg',
- 'shirt':'/assets/learning-art/concepts/shirt.svg',
- 'coat':'/assets/learning-art/concepts/coat.svg',
- 'shoes':'/assets/learning-art/concepts/shoes.svg',
- 'dress':'/assets/learning-art/concepts/dress.svg',
- 'head':'/assets/learning-art/concepts/head.svg',
- 'hand':'/assets/learning-art/concepts/hand.svg',
- 'eye':'/assets/learning-art/concepts/eye.svg',
- 'ear':'/assets/learning-art/concepts/ear.svg',
- 'nose':'/assets/learning-art/concepts/nose.svg',
- 'mouth':'/assets/learning-art/concepts/mouth.svg',
- 'foot':'/assets/learning-art/concepts/foot.svg',
- 'arm':'/assets/learning-art/concepts/arm.svg',
- 'leg':'/assets/learning-art/concepts/leg.svg'
+ // painted objects
+ sun:word('sun'),top:word('top'),pen:word('pen'),insect:word('insect'),nest:word('nest'),moon:word('moon'),
+ goat:word('goat'),kite:word('kite'),egg:word('egg'),umbrella:word('umbrella'),hat:word('hat'),ball:word('ball'),
+ jam:word('jam'),van:word('van'),water:word('water'),yellow:word('yellow'),queen:word('queen'),
+ pencil:word('pencil'),book:word('book'),bag:word('bag'),desk:word('desk'),chair:word('chair'),ruler:word('ruler'),
+ eraser:word('eraser'),notebook:word('notebook'),board:word('board'),
+ rainy:word('rainy'),cloudy:word('cloudy'),snowy:word('snowy'),sunny:word('sun'),
+ bus:word('bus'),train:word('train'),car:word('car'),bike:word('bike'),plane:word('plane'),
+ happy:word('happy'),sad:word('sad'),angry:word('angry'),
+ shirt:word('shirt'),coat:word('coat'),shoes:word('shoes'),dress:word('dress'),
+ // reviewed painted animals and fruit
+ apple:'/assets/story-forest/premium/objects/apple.webp',
+ dog:ANIMAL+'dog.webp',octopus:ANIMAL+'octopus.webp',cat:ANIMAL+'cat.webp',rabbit:ANIMAL+'rabbit.webp',
+ fish:ANIMAL+'fish.webp',lion:ANIMAL+'lion.webp',zebra:ANIMAL+'zebra.webp',fox:ANIMAL+'fox.webp',
+ // flat body-part icons (see note above)
+ head:SVG+'head.svg',hand:SVG+'hand.svg',eye:SVG+'eye.svg',ear:SVG+'ear.svg',nose:SVG+'nose.svg',
+ mouth:SVG+'mouth.svg',foot:SVG+'foot.svg',arm:SVG+'arm.svg',leg:SVG+'leg.svg',
+ // wind has no clear painted form (renders read as a cloud or an abstract swirl)
+ windy:SVG+'windy.svg'
 };
+export const ALPHABET_ANCHOR_ART:Readonly<Record<string,string>>=Object.fromEntries(
+ Object.entries(ANCHOR_WORD).map(([letter,anchor])=>[letter,WORD_VISUALS[anchor]]));
 /** Exact-match only. An unknown or abstract term has no pictorial claim. */
 export function visualForEnglishWord(english:string,translation?:string):string|null{
  const key=english.trim().toLocaleLowerCase('en-US');

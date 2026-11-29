@@ -22,3 +22,11 @@
  --ih-card:#fffdf6;--ih-card-hover:#ffffff;--ih-card-ink:#163e34;--ih-card-muted:#4d7166;
  --ih-accent:#2fae86;--ih-ring:#38b98d;--ih-chip:#ffffffb8;--ih-mote:#fff6b0;--ih-hero-base:#0d3a33;
 }
+/* Daylight tone for light pages inside a dark island (Harf Korusu, Tema Kasabası):
+ * same places, mint-and-cream colours, dark ink. */
+:is(.ih-root,.gf-theme)[data-tone="day"]{
+ --ih-bg1:#f7fcf4;--ih-bg2:#e6f7ee;--ih-bg3:#d4f0e2;--ih-glow:#ffffffb0;--ih-glow2:#fff2b05c;
+ --ih-ink:#15463b;--ih-muted:#4a7366;--ih-line:#1d5a4a24;
+ --ih-card:#fffdf6;--ih-card-hover:#ffffff;--ih-card-ink:#173f35;--ih-card-muted:#4f7368;
+ --ih-accent:#2fae86;--ih-ring:#38b98d;--ih-chip:#ffffffc7;--ih-mote:#fff6b0;--ih-hero-base:#0d3a33;
+}

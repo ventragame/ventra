@@ -79,7 +79,7 @@ test('Diyalog Limanı finale buttons keep a readable size; Harf Korusu back butt
  assert.match(harbor,/className="gf-btn gf-btn--primary" onClick=\{\(\)=>start\(episode\+1\)\}>Sonraki Bölüm/);
  assert.match(src('components/learning/game/game-frame.css'),/\.gf-btn\{[^}]*min-height:50px;[^}]*font-size:16px/);
  // Harf Korusu's back button is the shared top bar's 46px exit.
- assert.match(src('components/learning/alphabet/AlphabetGroveAdventure.tsx'),/<GameTopBar island="garden" gameExit/);
+ assert.match(src('components/learning/alphabet/AlphabetGroveAdventure.tsx'),/<GameTopBar island="garden" tone="day" gameExit/);
  assert.match(src('components/learning/game/game-frame.css'),/\.gf-back\{[^}]*min-width:46px;min-height:46px/);
 });
 

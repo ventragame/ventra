@@ -46,7 +46,7 @@
  background:linear-gradient(90deg,var(--ih-accent),#9ff0c4);box-shadow:0 0 12px color-mix(in srgb,var(--ih-accent) 70%,transparent);
  transition:width .7s cubic-bezier(.2,.8,.2,1)}
 .gf-back:focus-visible,.gf-tool:focus-visible,.gf-tools summary:focus-visible,.gf-step:focus-visible,.gf-btn:focus-visible{outline:3px solid #fff09c;outline-offset:3px}
-.gf-theme[data-island="story"] :is(.gf-back,.gf-tool,.gf-step,.gf-btn):focus-visible,.gf-theme[data-island="story"].gf-bar summary:focus-visible{outline-color:#1d7f62}
+:is(.gf-theme[data-island="story"],.gf-theme[data-tone="day"]) :is(.gf-back,.gf-tool,.gf-step,.gf-btn):focus-visible,:is(.gf-theme[data-island="story"],.gf-theme[data-tone="day"]).gf-bar summary:focus-visible,.gf-theme[data-tone="day"] .gf-step:focus-visible{outline-color:#1d7f62}
 
 /* The bar is sticky: whatever a game focuses or scrolls to must land below it, not under it. */
 :where(:has(>.gf-bar)) :is(h1,h2,h3,[tabindex="-1"],section){scroll-margin-top:calc(88px + env(safe-area-inset-top,0px))}
@@ -77,7 +77,7 @@ button.gf-step:disabled{cursor:not-allowed}
 .gf-step[data-state="done"] .gf-step-mark{background:#2fae74;border-color:#c9ffe2;color:#fff}
 .gf-step[data-state="upcoming"],.gf-step[data-state="locked"]{color:var(--ih-card-muted)}
 .gf-step[data-state="locked"]{opacity:.7}
-.gf-theme[data-island="story"] .gf-step[data-state="current"]{background:linear-gradient(135deg,#fff4d6,#fffdf6)}
+.gf-theme:is([data-island="story"],[data-tone="day"]) .gf-step[data-state="current"]{background:linear-gradient(135deg,#fff4d6,#fffdf6)}
 
 /* ---------- buttons ---------- */
 .gf-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:17px;
@@ -107,7 +107,7 @@ button.gf-step:disabled{cursor:not-allowed}
  border-radius:32px;border:2px solid color-mix(in srgb,var(--ih-ring) 55%,transparent);
  background:linear-gradient(180deg,color-mix(in srgb,var(--ih-bg2) 70%,#ffffff14),color-mix(in srgb,var(--ih-bg1) 88%,transparent));
  box-shadow:0 24px 54px #00000047,inset 0 1px 0 #ffffff33;animation:gf-rise .55s cubic-bezier(.2,.8,.2,1) both}
-.gf-result[data-island="story"]{background:linear-gradient(180deg,#fffdf6,#f2fbf5)}
+.gf-result:is([data-island="story"],[data-tone="day"]){background:linear-gradient(180deg,#fffdf6,#f2fbf5)}
 .gf-result-art{position:relative;display:grid;place-items:center;min-height:120px;overflow:hidden;
  background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--ih-accent) 26%,transparent),transparent 60%)}
 .gf-result-art>img{display:block;width:100%;max-height:min(42vh,340px);object-fit:cover}
@@ -116,7 +116,7 @@ button.gf-step:disabled{cursor:not-allowed}
  font-size:12px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--ih-ink);
  background:color-mix(in srgb,var(--ih-accent) 22%,transparent);border:1px solid color-mix(in srgb,var(--ih-accent) 45%,transparent)}
 .gf-result-kicker::before{content:"✦";color:var(--ih-accent)}
-.gf-result[data-island="story"] .gf-result-kicker{color:#174a3d}
+.gf-result:is([data-island="story"],[data-tone="day"]) .gf-result-kicker{color:#174a3d}
 .gf-result-title{margin:0;font-size:clamp(26px,3.6vw,38px);font-weight:950;line-height:1.08;letter-spacing:-.015em;outline:none}
 .gf-result-message{margin:0;max-width:560px;font-size:15px;font-weight:700;line-height:1.5;color:var(--ih-card-muted)}
 .gf-result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px;width:100%}
@@ -154,3 +154,8 @@ button.gf-step:disabled{cursor:not-allowed}
  .gf-bar-progress span,.gf-btn,.gf-step,.gf-back,.gf-tool{transition:none!important}
  .gf-steps{scroll-behavior:auto}
 }
+/* Daylight bar: a soft cream glass with a hairline, not a dark slab. */
+.gf-bar[data-tone="day"]{background:linear-gradient(180deg,#fffef9f5,#effaf3eb);box-shadow:0 8px 22px #1f5e4a1f}
+.gf-bar[data-tone="day"] .gf-bar-progress{background:#1d5a4a14}
+.gf-bar[data-tone="day"] .gf-bar-progress span{background:linear-gradient(90deg,#2fae86,#8fdcb9)}
+.gf-bar[data-tone="day"] .gf-crest{background:linear-gradient(145deg,#d9f5e6,#fffdf3);border-color:#9fdcc1}

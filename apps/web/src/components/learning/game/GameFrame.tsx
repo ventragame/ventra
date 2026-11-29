@@ -15,6 +15,8 @@ import './game-frame.css';
  * Presentational only: it never reads or writes progress, audio or answers.
  */
 export type GameFrameIsland='sentence'|'story'|'harbor'|'writing'|'academy'|'garden';
+/** 'day' paints the frame in the island's daylight palette for light pages (Harf Korusu, Tema Kasabası). */
+export type GameFrameTone='night'|'day';
 
 export interface GameTopBarProps{
  island:GameFrameIsland;
@@ -39,6 +41,7 @@ export interface GameTopBarProps{
  /** Help / sound / album buttons. Give buttons className="gf-tool". */
  tools?:React.ReactNode;
  accent?:string;
+ tone?:GameFrameTone;
  className?:string;
 }
 
@@ -47,7 +50,7 @@ export function GameTopBar(props:GameTopBarProps){
  const Title=props.titleAs??'h1';
  const percent=progress&&progress.total>0?Math.round(Math.min(1,Math.max(0,progress.current/progress.total))*100):0;
  const style=props.accent?{'--ih-accent':props.accent} as React.CSSProperties:undefined;
- return <header className={'gf-bar gf-theme'+(props.className?' '+props.className:'')} data-island={props.island} style={style}>
+ return <header className={'gf-bar gf-theme'+(props.className?' '+props.className:'')} data-island={props.island} data-tone={props.tone??'night'} style={style}>
   <div className="gf-bar-inner">
    <button type="button" className={'gf-back'+(props.backClassName?' '+props.backClassName:'')}
     onClick={props.onBack} aria-label={props.backAriaLabel??props.backLabel} disabled={props.backDisabled}
@@ -98,8 +101,8 @@ export interface GameStep{
 const STEP_NOTE:Record<GameStepState,string>={done:'Tamam',current:'Şimdi',upcoming:'Sırada',locked:'Kilitli'};
 
 /** Step tabs under the top bar: the same pill track in every game. */
-export function GameStepRail({steps,ariaLabel,island,showNotes=false,className}:{
- steps:GameStep[];ariaLabel:string;island:GameFrameIsland;showNotes?:boolean;className?:string;
+export function GameStepRail({steps,ariaLabel,island,tone='night',showNotes=false,className}:{
+ steps:GameStep[];ariaLabel:string;island:GameFrameIsland;tone?:GameFrameTone;showNotes?:boolean;className?:string;
 }){
  const list=useRef<HTMLOListElement>(null);
  const currentIndex=steps.findIndex(step=>step.state==='current');
@@ -110,7 +113,7 @@ export function GameStepRail({steps,ariaLabel,island,showNotes=false,className}:
   const left=item.offsetLeft-(rail.clientWidth-item.offsetWidth)/2;
   rail.scrollLeft=Math.max(0,left);
  },[currentIndex]);
- return <ol ref={list} className={'gf-steps gf-theme'+(className?' '+className:'')} data-island={island} aria-label={ariaLabel}>
+ return <ol ref={list} className={'gf-steps gf-theme'+(className?' '+className:'')} data-island={island} data-tone={tone} aria-label={ariaLabel}>
   {steps.map((step,index)=>{
    const mark=step.state==='done'?'✓':step.state==='locked'?'🔒':step.icon??String(index+1);
    const inner=<>
@@ -141,14 +144,14 @@ export function GameStars({earned,total=3,className}:{earned:number;total?:numbe
 }
 
 /** The one end-of-round card. Game-specific recaps go in children. */
-export function GameResult({island,art,kicker,title,titleLang,titleRef,stars,message,children,actions,className,ariaLabel}:{
- island:GameFrameIsland;art?:React.ReactNode;kicker:string;title:string;
+export function GameResult({island,tone='night',art,kicker,title,titleLang,titleRef,stars,message,children,actions,className,ariaLabel}:{
+ island:GameFrameIsland;tone?:GameFrameTone;art?:React.ReactNode;kicker:string;title:string;
  /** Mark an English title ("Well done!") as English for screen readers. */
  titleLang?:string;titleRef?:React.Ref<HTMLHeadingElement>;
  stars?:{earned:number;total?:number};message?:React.ReactNode;children?:React.ReactNode;actions:React.ReactNode;
  className?:string;ariaLabel?:string;
 }){
- return <section className={'gf-result gf-theme'+(className?' '+className:'')} data-island={island} aria-label={ariaLabel??title}>
+ return <section className={'gf-result gf-theme'+(className?' '+className:'')} data-island={island} data-tone={tone} aria-label={ariaLabel??title}>
   {art&&<div className="gf-result-art">{art}</div>}
   <div className="gf-result-body">
    <p className="gf-result-kicker">{kicker}</p>

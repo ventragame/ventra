@@ -2,7 +2,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {useDialogFocus} from '@/lib/a11y/useDialogFocus';
 import {soundService} from '@/lib/audio/SoundService';
-import {alphabetVisual,visualForEnglishWord} from '@/lib/learning/learningArt';
+import {ALPHABET_GROVE_SCENE,alphabetVisual,visualForEnglishWord} from '@/lib/learning/learningArt';
 import {getProgressRepository} from '@/lib/progress';
 import type {EnglishPlacement} from '@/lib/learning/gradeAwareLearningPolicy';
 import {
@@ -63,6 +63,9 @@ export const AlphabetGroveAdventure:React.FC<Props>=({
  const locked=useRef(false);
  const alive=useRef(true);
  const dialogRef=useRef<HTMLDivElement>(null);
+ // A new screen (home → lesson → result) opens at its top, not at the scroll
+ // position of the card list the child tapped from (it hid the lesson heading).
+ useEffect(()=>{dialogRef.current?.scrollTo({top:0});},[phase]);
  useDialogFocus(dialogRef);
  const task=deck[step];
  const focus=ALPHABET_LETTERS.find(x=>x.id===task?.letterId);
@@ -225,10 +228,10 @@ export const AlphabetGroveAdventure:React.FC<Props>=({
  const wordTiles=task?.kind==='build-word'?selected.map(index=>task.choices[index]):[];
  return <div ref={dialogRef} className="ag-root" role="dialog" aria-modal="true" aria-label="Harf Korusu">
   <div className="ag-starscape" aria-hidden="true"/>
-  <GameTopBar island="garden" gameExit backDisabled={saving} onBack={leave}
+  <GameTopBar island="garden" tone="day" gameExit backDisabled={saving} onBack={leave}
    backLabel={phase==='home'?'Bölgeler':'Dersler'}
    backAriaLabel={phase==='home'?'Kelime Bahçesi bölgelerine dön':'Harf Korusu haritasına dön'}
-   crest="🌿" accent="#b8f0a0" eyebrow="Kelime Bahçesi"
+   crest="🌿" eyebrow="Kelime Bahçesi"
    title={phase==='home'?'Harf Korusu':ALPHABET_LESSONS[lesson-1]?.title??'Harf Korusu'}
    progress={phase==='playing'&&deck.length?{current:Math.min(step+1,deck.length),total:deck.length}:undefined}
    chips={[englishLevel,'✨ '+progress.completed+'/12']}/>
@@ -245,7 +248,7 @@ export const AlphabetGroveAdventure:React.FC<Props>=({
       </button>
      </div>
      <div className="ag-hero-art ag-hero-art-v2" aria-hidden="true">
-      <img className="ag-forest-scene" src="/assets/learning-art/alphabet/grove.svg" alt=""/>
+      <img className="ag-forest-scene" src={ALPHABET_GROVE_SCENE} alt=""/>
       <div className="ag-art-card ag-art-a">A<span>a</span></div>
       <div className="ag-art-card ag-art-b">B<span>b</span></div>
       <div className="ag-art-card ag-art-c">C<span>c</span></div>
@@ -270,7 +273,7 @@ export const AlphabetGroveAdventure:React.FC<Props>=({
         aria-label={unit.title+', '+unit.subtitle+', '+(done?'tekrar oyna':'başla')}>
         <span className="ag-unit-top"><span className="ag-unit-index">{String(index+1).padStart(2,'0')}</span>
          <span className="ag-unit-star">{done?'⭐ '+(progress.stars[unit.id]??0):suggested?'✦ Önerilen':'↗'}</span></span>
-        <span className="ag-unit-symbol ag-unit-art" aria-hidden="true"><img src={unit.group==='letters'?alphabetVisual(unit.letters[0])??'/assets/learning-art/alphabet/grove.svg':'/assets/learning-art/alphabet/grove.svg'} alt="" loading="lazy" decoding="async"/></span>
+        <span className="ag-unit-symbol ag-unit-art" aria-hidden="true"><img src={unit.group==='letters'?alphabetVisual(unit.letters[0])??ALPHABET_GROVE_SCENE:ALPHABET_GROVE_SCENE} alt="" loading="lazy" decoding="async"/></span>
         <strong>{unit.title}</strong><small>{unit.subtitle}</small>
         <span className="ag-unit-action">{done?'↻ Tekrar oyna':'→ Keşfet'}</span>
        </button>;
@@ -358,8 +361,8 @@ export const AlphabetGroveAdventure:React.FC<Props>=({
     </section>}
    </main>}
    {phase==='complete'&&<main className="ag-complete">
-    <GameResult island="garden" kicker="Ders tamamlandı" title={ALPHABET_LESSONS[lesson-1]?.title??'Harf Korusu'}
-     art={<img src="/assets/learning-art/alphabet/grove.svg" alt="" decoding="async"/>}
+    <GameResult island="garden" tone="day" kicker="Ders tamamlandı" title={ALPHABET_LESSONS[lesson-1]?.title??'Harf Korusu'}
+     art={<img src={ALPHABET_GROVE_SCENE} alt="" decoding="async"/>}
      stars={{earned:result?.stars??1}}
      message="Yeni harfleri ve İngilizce kelimeleri çalıştın. Hatırlamak için başka bir gün tekrar gel."
      actions={<>

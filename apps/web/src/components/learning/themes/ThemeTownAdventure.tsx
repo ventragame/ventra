@@ -77,6 +77,9 @@ export function ThemeTownAdventure({profileId,englishLevel,gradeLevel,onBack,onS
  const sessionRef=useRef(''),startedRef=useRef(0);
  const runRef=useRef(0),isMounted=useRef(true),lockRef=useRef(false);
  const dialogRef=useRef<HTMLDivElement>(null);
+ // A new screen (home → lesson → result) opens at its top, not at the scroll
+ // position of the card list the child tapped from (it hid the lesson heading).
+ useEffect(()=>{dialogRef.current?.scrollTo({top:0});},[phase]);
  useDialogFocus(dialogRef);
  const timerRef=useRef<ReturnType<typeof setTimeout>|null>(null);
  const task=deck?.tasks[step],currentTheme=THEME_DEFINITIONS.find(t=>t.id===active)!;
@@ -234,10 +237,10 @@ export function ThemeTownAdventure({profileId,englishLevel,gradeLevel,onBack,onS
  };
  const selectedTiles=task?wordTiles(task,selected):[];
  return <div ref={dialogRef} className="tt-root" role="dialog" aria-modal="true" aria-label="Tema Kasabası">
-  <GameTopBar island="garden" gameExit backDisabled={saving} onBack={leave}
+  <GameTopBar island="garden" tone="day" gameExit backDisabled={saving} onBack={leave}
    backLabel={phase==='home'?'Bölgeler':'Temalar'}
    backAriaLabel={phase==='home'?'Kelime Bahçesi bölgelerine dön':'Tema Kasabası haritasına dön'}
-   crest="🏘️" accent="#ffd88a" eyebrow={phase==='home'?'Kelime Bahçesi':'Kelime Bahçesi · Tema Kasabası'}
+   crest="🏘️" accent="#e0952e" eyebrow={phase==='home'?'Kelime Bahçesi':'Kelime Bahçesi · Tema Kasabası'}
    title={phase==='home'?'Tema Kasabası':currentTheme.title}
    progress={phase==='playing'&&count?{current:Math.min(step+1,count),total:count}:undefined}
    chips={[englishLevel,'✦ '+progress.completed+'/8']}/>
@@ -296,7 +299,7 @@ export function ThemeTownAdventure({profileId,englishLevel,gradeLevel,onBack,onS
    {phase==='playing'&&<main className="tt-play">
     <div className="tt-play-heading"><div><img className="tt-play-scene" src={themeScene(active)} alt="" decoding="async"/>
      <strong>{currentTheme.title}</strong><small>{tierLabel} · {gradeMode}</small></div></div>
-    {task&&!retrySave&&<GameStepRail island="garden" className="tt-task-stages" ariaLabel="Dersin aşamaları"
+    {task&&!retrySave&&<GameStepRail island="garden" tone="day" className="tt-task-stages" ariaLabel="Dersin aşamaları"
      steps={['Keşfet','Dene','Kullan'].map((label,i)=>{
       const phaseIndex=step<2?0:step<count-2?1:2;
       return {key:label,label,state:i<phaseIndex?'done':i===phaseIndex?'current':'upcoming'};
@@ -372,7 +375,7 @@ export function ThemeTownAdventure({profileId,englishLevel,gradeLevel,onBack,onS
     </section>}
    </main>}
    {phase==='complete'&&<main className="tt-complete">
-    <GameResult island="garden" kicker="Macera tamamlandı" title={currentTheme.title}
+    <GameResult island="garden" tone="day" kicker="Macera tamamlandı" title={currentTheme.title}
      art={<img src={themeScene(active)} alt="" decoding="async"/>}
      stars={{earned:result?.stars??1}}
      message="Bu temada yeni İngilizce kelimeleri ve ifadeleri çalıştın. Tekrar ederek daha iyi hatırlayabilirsin."
