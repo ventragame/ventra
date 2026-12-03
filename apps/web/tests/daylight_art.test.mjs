@@ -7,24 +7,26 @@ import {WORD_VISUALS,THEME_SCENES,ALPHABET_ANCHOR_ART,ALPHABET_GROVE_SCENE,visua
 const pub=p=>new URL('../public'+p,import.meta.url);
 const src=f=>fs.readFileSync(new URL('../src/'+f,import.meta.url),'utf8').replace(/\r\n/g,'\n');
 
-test('Every word, letter and scene picture exists and is a real image',()=>{
+test('Every word, letter and scene picture exists and is a real painted WebP',()=>{
  const all=[...Object.values(WORD_VISUALS),...Object.values(THEME_SCENES),...Object.values(ALPHABET_ANCHOR_ART),ALPHABET_GROVE_SCENE];
  for(const path of new Set(all)){
+  assert.ok(path.endsWith('.webp'),path+' is painted art, not a flat icon');
   assert.ok(fs.existsSync(pub(path)),path);
   const head=fs.readFileSync(pub(path)).subarray(0,12);
-  if(path.endsWith('.webp')){
-   assert.equal(head.subarray(0,4).toString('latin1'),'RIFF',path);
-   assert.equal(head.subarray(8,12).toString('latin1'),'WEBP',path);
-   assert.ok(fs.statSync(pub(path)).size>8000,path+' is not a placeholder');
-  }else assert.match(head.toString('utf8'),/<svg/,path);
+  assert.equal(head.subarray(0,4).toString('latin1'),'RIFF',path);
+  assert.equal(head.subarray(8,12).toString('latin1'),'WEBP',path);
+  assert.ok(fs.statSync(pub(path)).size>8000,path+' is not a placeholder');
  }
+ assert.equal(fs.existsSync(pub('/assets/learning-art/concepts')),false,'retired flat icons stay deleted');
 });
 
-test('Painted where the picture is unambiguous; flat icons for body parts and wind',()=>{
- for(const w of ['sun','ball','egg','queen','pencil','bus','coat','happy','sad','angry','snowy','yellow','insect'])
-  assert.match(WORD_VISUALS[w],/^\/assets\/learning-art\/painted\/.+\.webp$/,w);
- for(const w of ['head','hand','eye','ear','nose','mouth','foot','arm','leg','windy'])
-  assert.match(WORD_VISUALS[w],/\/concepts\/.+\.svg$/,w);
+test('Every word has its own picture: body parts spotlighted on one child, windy is not a cloud',()=>{
+ for(const w of ['sun','ball','egg','queen','pencil','bus','coat','happy','sad','angry','snowy','yellow','insect',
+  'head','hand','eye','ear','nose','mouth','foot','arm','leg','windy'])
+  assert.equal(WORD_VISUALS[w],'/assets/learning-art/painted/'+w+'.webp',w);
+ const pictures=Object.entries(WORD_VISUALS).filter(([w])=>w!=='sunny').map(([,p])=>p);
+ assert.equal(new Set(pictures).size,pictures.length,'no two words share a picture (sunny is the sun)');
+ assert.notEqual(WORD_VISUALS.windy,WORD_VISUALS.cloudy);
  for(const w of ['cat','dog','fish','lion','rabbit','zebra','fox','octopus'])
   assert.equal(WORD_VISUALS[w],'/assets/animals/painted/'+w+'.webp',w+' reuses the reviewed meadow animal');
  for(const scene of Object.values(THEME_SCENES))assert.match(scene,/\/painted\/themes\/[a-z]+\.webp$/);

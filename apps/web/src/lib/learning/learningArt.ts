@@ -3,14 +3,14 @@
  * Never use a themed scene as the answer illustration for an unrelated lexeme.
  * Painted art (2026-11-29): word objects are single-subject renders cut out on
  * transparency (local SDXL, provenance in docs/VENTRA_DAYLIGHT_ART_V1.md); animal
- * words reuse the reviewed Hayvan Çayırı animals. Body-part words keep the
- * checked-in flat SVG icons: painted close-ups of ears or hands were ambiguous
- * (an "ear" read as "head") and are not shown to children; "windy" keeps its icon too.
+ * words reuse the reviewed Hayvan Çayırı animals. Body-part words show the whole
+ * painted child (or whole head) with only the asked part in colour inside a gold
+ * ring: a lone close-up of an ear or a hand was ambiguous (an "ear" read as "head").
+ * "windy" is a pinwheel with wind strokes and flying leaves, never a cloud.
  * Decorative scene artwork is deliberately separate from semantic word art.
  */
 import type {ThemeId} from './themeQuestCatalog.ts';
 const PAINTED='/assets/learning-art/painted/';
-const SVG='/assets/learning-art/concepts/';
 const ANIMAL='/assets/animals/painted/';
 const word=(id:string)=>PAINTED+id+'.webp';
 export const THEME_SCENES:Readonly<Record<ThemeId,string>>={
@@ -46,11 +46,10 @@ export const WORD_VISUALS:Readonly<Record<string,string>>={
  apple:'/assets/story-forest/premium/objects/apple.webp',
  dog:ANIMAL+'dog.webp',octopus:ANIMAL+'octopus.webp',cat:ANIMAL+'cat.webp',rabbit:ANIMAL+'rabbit.webp',
  fish:ANIMAL+'fish.webp',lion:ANIMAL+'lion.webp',zebra:ANIMAL+'zebra.webp',fox:ANIMAL+'fox.webp',
- // flat body-part icons (see note above)
- head:SVG+'head.svg',hand:SVG+'hand.svg',eye:SVG+'eye.svg',ear:SVG+'ear.svg',nose:SVG+'nose.svg',
- mouth:SVG+'mouth.svg',foot:SVG+'foot.svg',arm:SVG+'arm.svg',leg:SVG+'leg.svg',
- // wind has no clear painted form (renders read as a cloud or an abstract swirl)
- windy:SVG+'windy.svg'
+ // body parts: one painted child, the asked part spotlighted (see note above)
+ head:word('head'),hand:word('hand'),eye:word('eye'),ear:word('ear'),nose:word('nose'),
+ mouth:word('mouth'),foot:word('foot'),arm:word('arm'),leg:word('leg'),
+ windy:word('windy')
 };
 export const ALPHABET_ANCHOR_ART:Readonly<Record<string,string>>=Object.fromEntries(
  Object.entries(ANCHOR_WORD).map(([letter,anchor])=>[letter,WORD_VISUALS[anchor]]));
