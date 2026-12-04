@@ -235,8 +235,26 @@ test('UI is linked from Word Garden without modifying original six district IDs 
 
 test('Alphabet unknown short words never show unrelated emoji pictures',()=>{
  const ui=fs.readFileSync(new URL('../src/components/learning/alphabet/AlphabetGroveAdventure.tsx',import.meta.url),'utf8');
- assert.match(ui,/ag-unillustrated-word/);
+ assert.match(ui,/ag-meaning-card/);
+ assert.doesNotMatch(ui,/ag-unillustrated-word|· · ·/,'no empty picture frame');
  assert.doesNotMatch(ui,/task\.word\.icon/);
+});
+
+test('A reading task mentions a picture only when the word has its own painted picture',async()=>{
+ const {ALPHABET_WORDS,alphabetWordHasPicture,planAlphabetLesson,alphabetHint}=await import('../src/lib/learning/alphabetGroveEngine.ts');
+ const pictured=ALPHABET_WORDS.filter(alphabetWordHasPicture).map(w=>w.word);
+ // Abstract or tense-only words stay unpictured on purpose.
+ for(const w of ['sat','tip','fun','hot','wet','lip','zip'])assert.ok(!pictured.includes(w),w);
+ let withPicture=0,withoutPicture=0;
+ for(let lesson=1;lesson<=12;lesson++)for(const placement of ['Pre-A1','A1','A2'])for(const replay of [0,3])
+  for(const task of planAlphabetLesson({lesson,placement,gradeLevel:5,replay})){
+   if(!task.word)continue;
+   const has=alphabetWordHasPicture(task.word);
+   assert.equal(/[Rr]esi?m/.test(task.promptTr),has,task.id+' '+task.promptTr);
+   if(task.kind==='read-word')assert.equal(alphabetHint(task).startsWith('Önce resme'),has,task.id);
+   has?withPicture++:withoutPicture++;
+  }
+ assert.ok(withPicture>0&&withoutPicture>0);
 });
 
 test('Sound-in-word tasks never offer two letters that start the word with the same sound (C/K/Q)',()=>{

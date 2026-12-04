@@ -3,6 +3,7 @@
  * The three placements are product content tiers, not a formal CEFR certificate.
  */
 import type {EnglishPlacement} from './gradeAwareLearningPolicy.ts';
+import {visualForEnglishWord} from './learningArt.ts';
 export const ALPHABET_GROVE_GAME_ID='island_word_garden_alphabet' as const;
 export type AlphabetLetter={
  id:string;upper:string;lower:string;anchor:string;tr:string;icon:string;
@@ -68,6 +69,12 @@ const getLetter=(id:string):AlphabetLetter=>{
  return result;
 };
 export type AlphabetWord={word:string;icon:string;tr:string};
+/** True when the word has its own exact painted picture (learningArt.ts). Words such as
+ * "sat", "tip" or "fun" have none: their tasks show the Turkish meaning instead and
+ * never ask the child to look at a picture. */
+export function alphabetWordHasPicture(word:AlphabetWord):boolean{
+ return visualForEnglishWord(word.word,word.tr)!==null;
+}
 /** Regular three-letter words; no silent letters or untaught digraphs. */
 const words:readonly [string,string,string][]=[
  ['sat','🪑','oturdu'],['pin','📌','iğne'],['pan','🍳','tava'],
@@ -76,7 +83,7 @@ const words:readonly [string,string,string][]=[
  ['mat','🧘','minder'],['dog','🐶','köpek'],['dig','⛏️','kazmak'],
  ['cat','🐱','kedi'],['cap','🧢','şapka'],['can','🥫','konserve kutusu'],
  ['kid','🧒','çocuk'],['kit','🧰','araç seti'],['pot','🍲','tencere'],
- ['top','🔝','en üst'],['bed','🛏️','yatak'],['red','🔴','kırmızı'],
+ ['top','🪀','topaç'],['bed','🛏️','yatak'],['red','🔴','kırmızı'],
  ['hen','🐔','tavuk'],['run','🏃','koşmak'],['fun','🎉','eğlence'],
  ['fan','🪭','yelpaze'],['bug','🐞','böcek'],['hat','🎩','şapka'],
  ['hot','🔥','sıcak'],['van','🚐','minibüs'],['vet','🩺','veteriner'],
@@ -197,8 +204,9 @@ export function planAlphabetLesson(input:{
   kind,answer:word.word,word,
   choices:kind==='read-word'?choices(word.word,learned.map(x=>x.word),seed+i*13,width):
    shuffle(word.word.split(''),seed+i*17),
-  promptTr:kind==='read-word'?'Resme ve sese uygun İngilizce kelimeyi seç.':
-   'Duyduğun ve resimde gördüğün kelimeyi harflerden oluştur.',
+  promptTr:alphabetWordHasPicture(word)?
+   (kind==='read-word'?'Resme ve sese uygun İngilizce kelimeyi seç.':'Duyduğun ve resimde gördüğün kelimeyi harflerden oluştur.'):
+   (kind==='read-word'?'Sese ve anlamına uygun İngilizce kelimeyi seç.':'Duyduğun kelimeyi harflerden oluştur.'),
   audioText:word.word
  });
  let tasks:AlphabetTask[];
@@ -244,7 +252,7 @@ export function alphabetHint(task:AlphabetTask):string{
  if(task.kind==='sound-in-word')return task.letterId==='x'?'FOX kelimesinin sonunu dinle.':
   task.letterId==='q'?'QUEEN kelimesinde Q ve U birlikte çalışır.':
   'Kelimeyi tekrar dinle ve ilk sese odaklan.';
- if(task.kind==='read-word')return 'Önce resme, sonra kelimenin ilk ve son harfine bak.';
+ if(task.kind==='read-word')return (task.word&&alphabetWordHasPicture(task.word)?'Önce resme':'Önce Türkçe anlamına')+', sonra kelimenin ilk ve son harfine bak.';
  return 'Sözcüğü dinle. Harfleri soldan sağa yerleştir.';
 }
 export function validateAlphabetCatalog():string[]{
@@ -278,6 +286,8 @@ export function validateAlphabetCatalog():string[]{
      if(task.answer!==focus.anchor)errors.push('Word-link answer unrelated to pictured English word '+task.id);
      if(task.choices.length<2||!task.choices.includes(task.answer))errors.push('Invalid English word-link choices '+task.id);
     }
+    if(task.word&&/[Rr]esi?m/.test(task.promptTr)&&!alphabetWordHasPicture(task.word))
+     errors.push('Task mentions a picture the word does not have '+task.id);
     if(task.kind==='letter-name'&&task.audioText!==getLetter(task.letterId!).upper)
      errors.push('Letter name contains a spoken prefix '+task.id);
     if(task.promptTr.includes('küçük hâlini bul')||task.audioText?.startsWith('Letter '))

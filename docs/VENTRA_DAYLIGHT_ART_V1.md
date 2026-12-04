@@ -18,6 +18,35 @@
   - Betik: `finalize_body.py`, koordinatlar `body_picks.json` içinde.
 - **windy:** iki seçilmiş üretim birleştirilir: rengârenk fırıldak (`w_windy5` / 33) ve ayrı yapraklar (`w_windy5` / 11). Üzerine sonu kıvrılan parlak mavi rüzgâr çizgileri çizilir. Görselin bir bulut olmaması bilinçlidir, yoksa "cloudy" ile karışır. Betik: `compose_windy.py`.
 
+## Resim eksikleri (2026-12-04)
+
+Harf Korusu'nun 40 okuma kelimesinden 34'ünün resmi yoktu. Görevde boş, kesik çizgili bir çerçeve (· · ·) çıkıyordu ama yönerge yine de "resimde gördüğün kelime" diyordu. Tema Kasabası'nda 254 kelimeden 218'inin resmi yoktu; bunlar zaten çeviri görevine düşüyordu.
+
+- **Harf Korusu:** 27 okuma kelimesi boyandı (pin, pan, tap, sit, nap, tin, map, mat, dig, cap, can, kid, kit, pot, bed, red, hen, run, fan, bug, vet, win, jet, log, box, six; top artık "topaç" anlamıyla resimli).
+  - "kid" vücut kelimelerindeki çocuğun kendisi.
+  - "six" altı boyalı elmadan oluşan bir kompozisyon; model sayamadığı için kodla dizildi.
+  - "apple" için ışıklı karta uygun, temiz kesilmiş yeni bir elma üretildi; Hikâye Ormanı kendi elmasını korur.
+- **Bilerek resimsiz kalanlar:** sat (geçmiş zaman), tip (ipucu), fun (eğlence), hot, wet, lip ("mouth" resmiyle aynı olurdu), zip ("fermuar çekmek" eylemi; hiçbir üretim göstermedi).
+  - Bu kelimelerde boş çerçeve yerine "Türkçe anlamı" kartı görünür.
+  - Yönerge resimden söz etmez: "Sese ve anlamına uygun İngilizce kelimeyi seç." / "Duyduğun kelimeyi harflerden oluştur."
+  - `validateAlphabetCatalog` ve `tests/alphabet_grove.test.mjs`, resmi olmayan bir kelimenin görevinde "resim" geçmesini hata sayar.
+- **Tema Kasabası Pre-A1:** somut kelimelerin hepsi boyandı.
+  - Kişiler ve nesneler: teacher, knee (spotlu çocuk), socks, skirt, jacket, trousers, boots, stormy, boat, taxi, truck, scooter.
+  - Hobiler: drawing, reading, dancing, singing, swimming, cycling, painting, playing football, listening to music; running = run.
+  - Duygular: excited, surprised, scared, hungry.
+  - Bir kelime resim kazanınca motor onu kendiliğinden çeviri görevinden resim görevine geçirir.
+- **Pre-A1'de bilerek resimsiz kalanlar:**
+  - hot, cold, warm, foggy: sıfatlar, resimleri başka kelimeye benziyordu.
+  - subway: "train" ile karışır.
+  - tired: esneme ağlama gibi görünüyordu.
+  - calm, thirsty: her üretimde çocuk mutlu mutlu meyve suyu içiyordu.
+  - Takvim teması: günler ve günün bölümleri resmedilemez; saatler analog saat göreviyle çalışır.
+- **A1 ve A2 kademeleri:** soyut ve çok kelimeli ifadeler (forecast, presentation, deadline, …) çeviri görevinde kalır. Somut olanlar (library, scarf, gloves, rainbow, airport, ticket, …) sonraki bir turda boyanabilir.
+- **Düzeltmeler:**
+  - Taksinin çatı tabelasında anlamsız harfler vardı ("AYCI"); tabela düz renge boyandı.
+  - Yüzme görselinde suyu korumak için `WHITE_KEY` kesimi kullanıldı.
+- **Betikler** (`C:	mpentra-imagegen`): `make_gap_jobs.py` ve `gap*_jobs.json` iş tanımları, `gap_picks.json` seçimler, `finalize_gap.py` kesim, `compose_six.py` altı elma kompozisyonu.
+
 Tema görevlerinde ekranda aynı anda tek bir resim gösterilir; çocuk İngilizce kelimeyi seçer. Bütün vücut kelimeleri aynı çocuğu gösterdiği için cevabı yalnızca halkadaki parça belirler.
 
 Kural aynıdır: bir kelimenin resmi yalnızca o kelimeyi gösterir (`learningArt.ts`, birebir eşleşme). "top" yalnızca Türkçesi "topaç" olduğunda resimlenir.
@@ -58,7 +87,8 @@ Kural aynıdır: bir kelimenin resmi yalnızca o kelimeyi gösterir (`learningAr
 
 - `tests/daylight_art.test.mjs`:
   - kayıttaki her yolun diskte gerçek bir WebP olduğunu;
-  - her kelimenin kendi boyalı görseli olduğunu (iki kelime aynı resmi paylaşmaz, windy bulut değildir) ve eski ikon klasörünün silindiğini;
+  - her kelimenin kendi boyalı görseli olduğunu (yalnız gerçek eş anlamlılar aynı resmi paylaşır: sunny = sun, running = run; windy bulut değildir) ve eski ikon klasörünün silindiğini;
+  - Tema Kasabası Pre-A1 kelimelerinin, açık listede bilerek bırakılanlar dışında resimli olduğunu;
   - harf eşlemelerini (y → yellow, x → fox);
   - gündüz çerçevesinin kullanıldığını denetler.
 - Görseller yapay zekâ ile üretildi. Elle seçildi ama bir dil öğretmeninin gözünden geçmedi. Örneğin "angry" için kızgın bir çocuk seçildi; "happy/sad" ise başka bir çocuk karakteri. Vücut kelimelerindeki çocuk da üçünden farklı.

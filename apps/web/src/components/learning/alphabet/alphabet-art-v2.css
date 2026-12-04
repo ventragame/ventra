@@ -13,7 +13,10 @@
 @media(max-width:360px){.ag-root .ag-word-link-picture .ag-illustrated-word{width:91px;height:91px}.ag-root .ag-illustrated-word{width:116px;height:116px}}
 @media(prefers-reduced-motion:reduce){.ag-root .ag-illustrated-word{transition:none}}
 
-.ag-root .ag-unillustrated-word{display:grid;place-items:center;width:clamp(126px,22vw,174px);height:clamp(126px,22vw,174px);border:2px dashed #8ac7b5;border-radius:22px;background:linear-gradient(145deg,#fafdf7,#d7f2e7);color:#27786e;font-size:34px;font-weight:900;letter-spacing:7px}
+.ag-root .ag-meaning-card{display:grid;justify-items:center;align-content:center;gap:6px;min-width:min(220px,100%);max-width:100%;min-height:112px;padding:16px 26px;
+ border:1px solid #c5e9d2;border-radius:24px;background:radial-gradient(circle at 50% 30%,#fff,#e5f7ee);box-shadow:0 10px 26px #2f6f5f22,inset 0 -8px 16px #c9eadb70}
+.ag-root .ag-meaning-card span{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#4d7770}
+.ag-root .ag-meaning-card strong{font-size:clamp(24px,5vw,32px);line-height:1.15;font-weight:1000;color:#1d5f55;text-align:center;overflow-wrap:anywhere}
 
 /* Shared game frame (tone="day" gives the bar and result card the daylight palette). */
 .ag-root .gf-bar{--gf-max:1180px}

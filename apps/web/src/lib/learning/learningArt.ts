@@ -42,8 +42,25 @@ export const WORD_VISUALS:Readonly<Record<string,string>>={
  bus:word('bus'),train:word('train'),car:word('car'),bike:word('bike'),plane:word('plane'),
  happy:word('happy'),sad:word('sad'),angry:word('angry'),
  shirt:word('shirt'),coat:word('coat'),shoes:word('shoes'),dress:word('dress'),
- // reviewed painted animals and fruit
- apple:'/assets/story-forest/premium/objects/apple.webp',
+ // Harf Korusu reading words (2026-12-04); "sat", "tip", "fun", "hot", "wet", "lip" and
+ // "zip" stay unpictured on purpose (tense, abstract, an action no render showed, or the
+ // same as another picture) and show their Turkish meaning instead.
+ pin:word('pin'),pan:word('pan'),tap:word('tap'),sit:word('sit'),nap:word('nap'),tin:word('tin'),
+ map:word('map'),mat:word('mat'),dig:word('dig'),cap:word('cap'),can:word('can'),kid:word('kid'),
+ kit:word('kit'),pot:word('pot'),bed:word('bed'),red:word('red'),hen:word('hen'),run:word('run'),
+ fan:word('fan'),bug:word('bug'),vet:word('vet'),win:word('win'),jet:word('jet'),log:word('log'),
+ box:word('box'),six:word('six'),
+ // Tema Kasabası Pre-A1 concrete words (2026-12-04)
+ teacher:word('teacher'),knee:word('knee'),socks:word('socks'),skirt:word('skirt'),jacket:word('jacket'),
+ trousers:word('trousers'),boots:word('boots'),stormy:word('stormy'),boat:word('boat'),taxi:word('taxi'),
+ truck:word('truck'),scooter:word('scooter'),drawing:word('drawing'),reading:word('reading'),
+ dancing:word('dancing'),singing:word('singing'),swimming:word('swimming'),cycling:word('cycling'),
+ painting:word('painting'),'playing football':word('playing-football'),
+ 'listening to music':word('listening-to-music'),running:word('run'),
+ scared:word('scared'),excited:word('excited'),hungry:word('hungry'),
+ surprised:word('surprised'),
+ // a clean painted apple for the light card (Hikâye Ormanı keeps its own) and the reviewed meadow animals
+ apple:word('apple'),
  dog:ANIMAL+'dog.webp',octopus:ANIMAL+'octopus.webp',cat:ANIMAL+'cat.webp',rabbit:ANIMAL+'rabbit.webp',
  fish:ANIMAL+'fish.webp',lion:ANIMAL+'lion.webp',zebra:ANIMAL+'zebra.webp',fox:ANIMAL+'fox.webp',
  // body parts: one painted child, the asked part spotlighted (see note above)

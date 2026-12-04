@@ -24,8 +24,11 @@ test('Every word has its own picture: body parts spotlighted on one child, windy
  for(const w of ['sun','ball','egg','queen','pencil','bus','coat','happy','sad','angry','snowy','yellow','insect',
   'head','hand','eye','ear','nose','mouth','foot','arm','leg','windy'])
   assert.equal(WORD_VISUALS[w],'/assets/learning-art/painted/'+w+'.webp',w);
- const pictures=Object.entries(WORD_VISUALS).filter(([w])=>w!=='sunny').map(([,p])=>p);
- assert.equal(new Set(pictures).size,pictures.length,'no two words share a picture (sunny is the sun)');
+ // Only true synonyms share a picture: sunny is the sun, running is run.
+ const ALIASES={sunny:'sun',running:'run'};
+ for(const [alias,base] of Object.entries(ALIASES))assert.equal(WORD_VISUALS[alias],WORD_VISUALS[base],alias);
+ const pictures=Object.entries(WORD_VISUALS).filter(([w])=>!(w in ALIASES)).map(([,p])=>p);
+ assert.equal(new Set(pictures).size,pictures.length,'no two words share a picture');
  assert.notEqual(WORD_VISUALS.windy,WORD_VISUALS.cloudy);
  for(const w of ['cat','dog','fish','lion','rabbit','zebra','fox','octopus'])
   assert.equal(WORD_VISUALS[w],'/assets/animals/painted/'+w+'.webp',w+' reuses the reviewed meadow animal');
@@ -53,4 +56,17 @@ test('Daylight pages use the light frame and float cut-outs on a lit card',()=>{
 test('Opening a lesson from a scrolled card list starts the lesson at its top',()=>{
  for(const file of ['components/learning/alphabet/AlphabetGroveAdventure.tsx','components/learning/themes/ThemeTownAdventure.tsx'])
   assert.match(src(file),/useEffect\(\(\)=>\{dialogRef\.current\?\.scrollTo\(\{top:0\}\);\},\[phase\]\);/,file);
+});
+
+test('Pre-A1 Tema Kasabası words are pictured unless a picture would mislead',async()=>{
+ const {THEME_DEFINITIONS}=await import('../src/lib/learning/themeQuestCatalog.ts');
+ // Weather adjectives, a subway (reads as "train"), feelings no render showed clearly, and
+ // calendar words (days, parts of the day, clock times use the analog clock task) stay
+ // as translation tasks with the topic emblem. Anything else must have its own picture.
+ const UNPICTURED=new Set(['hot','cold','warm','foggy','subway','tired','calm','thirsty']);
+ for(const theme of THEME_DEFINITIONS){
+  if(theme.id==='calendar')continue;
+  for(const w of theme.tiers[0].words)
+   assert.equal(Boolean(visualForEnglishWord(w.en,w.tr)),!UNPICTURED.has(w.en),theme.id+': '+w.en);
+ }
 });
