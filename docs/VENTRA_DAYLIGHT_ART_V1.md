@@ -41,7 +41,24 @@ Harf Korusu'nun 40 okuma kelimesinden 34'ünün resmi yoktu. Görevde boş, kesi
   - tired: esneme ağlama gibi görünüyordu.
   - calm, thirsty: her üretimde çocuk mutlu mutlu meyve suyu içiyordu.
   - Takvim teması: günler ve günün bölümleri resmedilemez; saatler analog saat göreviyle çalışır.
-- **A1 ve A2 kademeleri:** soyut ve çok kelimeli ifadeler (forecast, presentation, deadline, …) çeviri görevinde kalır. Somut olanlar (library, scarf, gloves, rainbow, airport, ticket, …) sonraki bir turda boyanabilir.
+- **A1 ve A2 kademeleri (2026-12-05):** somut kelimeler boyandı. Resimsiz kelime sayısı 191'den 132'ye indi; kalanlar soyut, zaman bildiren ya da resmi yanıltıcı olacak kelimeler.
+  - Vücut (A1): shoulder, elbow, wrist, fingers, stomach, neck, ankle, toes ve teeth. Hepsi aynı spotlu çocuk; teeth büyük gülüşlü portreden (`b_kid_face` / 404).
+  - Giysi: scarf, gloves, sweater, raincoat, shorts, jeans, sandals, trainers, uniform (okul üniformalı çocuk), waterproof jacket, striped shirt, patterned scarf, formal clothes, winter boots, sportswear.
+  - Hava: temperature (termometre), rainbow, lightning.
+  - Yerler ve ulaşım (diorama): playground, classroom, library, airport, station, roundabout. Ayrıca bus stop, ticket, traffic lights, driver ve seat belt.
+  - Hobiler: playing chess, skateboarding, hiking, baking, gardening, photography, playing the guitar, doing puzzles, making crafts, playing basketball, exploring nature, building models, practising an instrument.
+  - Diğer: brain, muscle, balance, stretching, proud (madalyalı), bored, relaxed (hamakta).
+  - **Bilerek resimsiz kalanlar ve nedenleri:**
+    - coding, collecting stamps, editing videos ve designing games: aynı kademede hepsi "bilgisayar başında çocuk" olurdu.
+    - confused, shy: üretimlerde duygu okunmuyordu.
+    - drought: çatlak toprak çıkmadı.
+    - snowfall: yağan kar yerine kar tepesi ya da ağaç çıktı.
+    - heavy rain: kesimde damlalar kayboldu, Pre-A1'deki "rainy" ile aynı görünüyordu.
+    - pedestrian crossing: yaya geçidi görünmedi.
+    - back: önden çizilen çocukta sırt görünmez.
+    - Soyut kelimeler: forecast, deadline, journey…
+  - `tests/daylight_art.test.mjs` bu iki listeyi sabitler.
+  - Seçimler `tier_picks.json` ve `body_picks.json`, iş tanımları `make_tier_jobs.py` ve `tier2_jobs.json` içinde. library ile swimming `WHITE_KEY` kesimiyle çıkarıldı; matte modeli kitaplıkları ve suyu siliyordu.
 - **Düzeltmeler:**
   - Taksinin çatı tabelasında anlamsız harfler vardı ("AYCI"); tabela düz renge boyandı.
   - Yüzme görselinde suyu korumak için `WHITE_KEY` kesimi kullanıldı.

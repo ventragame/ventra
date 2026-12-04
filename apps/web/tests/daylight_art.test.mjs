@@ -70,3 +70,16 @@ test('Pre-A1 Tema Kasabası words are pictured unless a picture would mislead',a
    assert.equal(Boolean(visualForEnglishWord(w.en,w.tr)),!UNPICTURED.has(w.en),theme.id+': '+w.en);
  }
 });
+
+test('A1/A2 Tema Kasabası: concrete words are pictured, ambiguous ones stay translation tasks',async()=>{
+ const {THEME_DEFINITIONS}=await import('../src/lib/learning/themeQuestCatalog.ts');
+ const words=new Set(THEME_DEFINITIONS.flatMap(t=>[t.tiers[1],t.tiers[2]].flatMap(b=>b.words.map(w=>w.en))));
+ const PICTURED=['shoulder','teeth','toes','scarf','gloves','uniform','sandals','rainbow','lightning','library','playground',
+  'airport','bus stop','traffic lights','skateboarding','playing the guitar','exploring nature','muscle','proud','relaxed'];
+ // A child at a laptop could be coding, editing videos or designing games; a mound of snow is not "snowfall".
+ const UNPICTURED=['coding','collecting stamps','editing videos','confused','shy','drought','snowfall','pedestrian crossing',
+  'forecast','deadline','journey','back','heavy rain'];
+ for(const w of [...PICTURED,...UNPICTURED])assert.ok(words.has(w),w+' is an A1/A2 catalog word');
+ for(const w of PICTURED)assert.ok(visualForEnglishWord(w),w);
+ for(const w of UNPICTURED)assert.equal(visualForEnglishWord(w),null,w);
+});

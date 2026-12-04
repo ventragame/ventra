@@ -59,6 +59,28 @@ export const WORD_VISUALS:Readonly<Record<string,string>>={
  'listening to music':word('listening-to-music'),running:word('run'),
  scared:word('scared'),excited:word('excited'),hungry:word('hungry'),
  surprised:word('surprised'),
+ // Tema Kasabası A1/A2 concrete words (2026-12-04). Abstract, time or ambiguous words
+ // (forecast, deadline, coding, confused, pedestrian crossing...) stay translation tasks.
+ scarf:word('scarf'),gloves:word('gloves'),sweater:word('sweater'),raincoat:word('raincoat'),
+ shorts:word('shorts'),jeans:word('jeans'),trainers:word('trainers'),
+ 'waterproof jacket':word('waterproof-jacket'),'striped shirt':word('striped-shirt'),
+ 'patterned scarf':word('patterned-scarf'),'formal clothes':word('formal-clothes'),
+ 'winter boots':word('winter-boots'),sportswear:word('sportswear'),temperature:word('temperature'),
+ rainbow:word('rainbow'),lightning:word('lightning'),
+ 'bus stop':word('bus-stop'),ticket:word('ticket'),'traffic lights':word('traffic-lights'),
+ brain:word('brain'),playground:word('playground'),classroom:word('classroom'),library:word('library'),
+ airport:word('airport'),station:word('station'),roundabout:word('roundabout'),muscle:word('muscle'),
+ balance:word('balance'),stretching:word('stretching'),'playing chess':word('playing-chess'),
+ skateboarding:word('skateboarding'),hiking:word('hiking'),baking:word('baking'),gardening:word('gardening'),
+ photography:word('photography'),'playing the guitar':word('playing-the-guitar'),
+ 'doing puzzles':word('doing-puzzles'),'making crafts':word('making-crafts'),
+ 'playing basketball':word('playing-basketball'),'exploring nature':word('exploring-nature'),
+ 'building models':word('building-models'),'practising an instrument':word('practising-an-instrument'),
+ driver:word('driver'),'seat belt':word('seat-belt'),proud:word('proud'),bored:word('bored'),
+ relaxed:word('relaxed'),uniform:word('uniform'),sandals:word('sandals'),
+ // Tema Kasabası A1 body parts: the same spotlighted child (2026-12-04)
+ shoulder:word('shoulder'),elbow:word('elbow'),wrist:word('wrist'),fingers:word('fingers'),
+ stomach:word('stomach'),neck:word('neck'),teeth:word('teeth'),ankle:word('ankle'),toes:word('toes'),
  // a clean painted apple for the light card (Hikâye Ormanı keeps its own) and the reviewed meadow animals
  apple:word('apple'),
  dog:ANIMAL+'dog.webp',octopus:ANIMAL+'octopus.webp',cat:ANIMAL+'cat.webp',rabbit:ANIMAL+'rabbit.webp',
