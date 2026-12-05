@@ -147,6 +147,11 @@ const sample=<T>(values:readonly T[],count:number,seed:number):T[]=>{
  const shuffled=shuffle(values,seed);
  return shuffled.length?Array.from({length:count},(_,i)=>shuffled[i%shuffled.length]):[];
 };
+/**
+ * Words whose pictures show the same scene are never answer options together:
+ * "sat" is the sitting child as an old photo ("dün"), "sit" the sitting child now.
+ */
+export const ALPHABET_PICTURE_TWINS:Readonly<Record<string,string>>={sat:'sit',sit:'sat'};
 const choices=(answer:string,pool:readonly string[],seed:number,max:number):string[]=>{
  const others=shuffle([...new Set(pool.filter(x=>x!==answer))],seed).slice(0,max-1);
  return shuffle([answer,...others],seed+7);
@@ -202,7 +207,8 @@ export function planAlphabetLesson(input:{
  const wordTask=(kind:'read-word'|'build-word',word:AlphabetWord,i:number):AlphabetTask=>({
   id:'ag:'+lesson+':'+placement+':'+replay+':'+kind+':'+i+':'+word.word,
   kind,answer:word.word,word,
-  choices:kind==='read-word'?choices(word.word,learned.map(x=>x.word),seed+i*13,width):
+  choices:kind==='read-word'?choices(word.word,
+   learned.map(x=>x.word).filter(x=>x!==ALPHABET_PICTURE_TWINS[word.word]),seed+i*13,width):
    shuffle(word.word.split(''),seed+i*17),
   promptTr:alphabetWordHasPicture(word)?
    (kind==='read-word'?'Resme ve sese uygun İngilizce kelimeyi seç.':'Duyduğun ve resimde gördüğün kelimeyi harflerden oluştur.'):
@@ -288,6 +294,8 @@ export function validateAlphabetCatalog():string[]{
     }
     if(task.word&&/[Rr]esi?m/.test(task.promptTr)&&!alphabetWordHasPicture(task.word))
      errors.push('Task mentions a picture the word does not have '+task.id);
+    if(task.kind==='read-word'&&task.choices.includes(ALPHABET_PICTURE_TWINS[task.answer]??''))
+     errors.push('Picture twins offered together '+task.id);
     if(task.kind==='letter-name'&&task.audioText!==getLetter(task.letterId!).upper)
      errors.push('Letter name contains a spoken prefix '+task.id);
     if(task.promptTr.includes('küçük hâlini bul')||task.audioText?.startsWith('Letter '))

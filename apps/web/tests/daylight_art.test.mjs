@@ -58,17 +58,13 @@ test('Opening a lesson from a scrolled card list starts the lesson at its top',(
   assert.match(src(file),/useEffect\(\(\)=>\{dialogRef\.current\?\.scrollTo\(\{top:0\}\);\},\[phase\]\);/,file);
 });
 
-test('Every Tema Kasabası word is pictured unless a picture would mislead',async()=>{
+test('Every Tema Kasabası word is pictured',async()=>{
  const {THEME_DEFINITIONS}=await import('../src/lib/learning/themeQuestCatalog.ts');
- // Skin covers the whole body (every render showed a sun-cream bottle instead).
- const UNPICTURED=new Set(['skin']);
+ // skin: the forearm under a magnifying glass, the lens showing the skin enlarged.
  const missing=[];
- for(const theme of THEME_DEFINITIONS)for(const tier of theme.tiers)for(const w of tier.words){
-  const pictured=Boolean(visualForEnglishWord(w.en,w.tr));
-  assert.equal(pictured,!UNPICTURED.has(w.en),theme.id+': '+w.en);
-  if(!pictured)missing.push(w.en);
- }
- assert.deepEqual(missing.sort(),[...UNPICTURED].sort());
+ for(const theme of THEME_DEFINITIONS)for(const tier of theme.tiers)for(const w of tier.words)
+  if(!visualForEnglishWord(w.en,w.tr))missing.push(theme.id+': '+w.en);
+ assert.deepEqual(missing,[]);
 });
 
 test('Time words: the painted clock shows the catalog time, days and months are ringed on a calendar',async()=>{

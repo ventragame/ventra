@@ -50,8 +50,7 @@ export const WORD_VISUALS:Readonly<Record<string,string>>={
  bus:word('bus'),train:word('train'),car:word('car'),bike:word('bike'),plane:word('plane'),
  happy:word('happy'),sad:word('sad'),angry:word('angry'),
  shirt:word('shirt'),coat:word('coat'),shoes:word('shoes'),dress:word('dress'),
- // Harf Korusu reading words (2026-12-04). Only "sat" stays unpictured: a sitting child is
- // "sit", and both are options in the same lesson, so it shows its Turkish meaning instead.
+ // Harf Korusu reading words (2026-12-04; every word pictured since 2026-12-05)
  pin:word('pin'),pan:word('pan'),tap:word('tap'),sit:word('sit'),nap:word('nap'),tin:word('tin'),
  map:word('map'),mat:word('mat'),dig:word('dig'),cap:word('cap'),can:word('can'),kid:word('kid'),
  kit:word('kit'),pot:word('pot'),bed:word('bed'),red:word('red'),hen:word('hen'),run:word('run'),
@@ -101,7 +100,6 @@ export const WORD_VISUALS:Readonly<Record<string,string>>={
  // seen from behind. Weather states are seen through one painted window. Composed (compose_rest.py):
  // morning/afternoon/evening = one cottage with the sun low-left, high, setting; thunder = a dark cloud
  // with sound arcs and NO bolt ("lightning" is its own word); heatwave = a week of sun + thermometer.
- // "skin" stays unpictured: it covers the whole body, and every render showed a sun-cream bottle.
  afternoon:word('afternoon'),arrival:word('arrival'),'break time':word('break-time'),breeze:word('breeze'),
  calm:word('calm'),'casual outfit':word('casual-outfit'),cheerful:word('cheerful'),
  'class discussion':word('class-discussion'),coding:word('coding'),
@@ -130,6 +128,10 @@ export const WORD_VISUALS:Readonly<Record<string,string>>={
  anxious:word('anxious'),embarrassed:word('embarrassed'),relieved:word('relieved'),breathing:word('breathing'),
  platform:word('platform'),hot:word('hot'),cold:word('cold'),thunder:word('thunder'),'strong wind':word('strong-wind'),
  heatwave:word('heatwave'),'collecting stamps':word('collecting-stamps'),back:word('back'),
+ // skin: the body child with a magnifying glass on the forearm showing the skin enlarged (pores,
+ // fine hairs). sat (oturdu): the sitting child as an instant photo labelled "dün"; sat and sit
+ // are never options together (ALPHABET_PICTURE_TWINS).
+ skin:word('skin'),sat:word('sat'),
  // Tema Kasabası time words (2026-12-05): a painted wall clock with exact hands (same colours
  // as the clock task), and a wall calendar with the asked day/month in the gold ring. Labels
  // are Turkish (Pzt, Sal, ... / month numbers by season) and never spell the English answer.

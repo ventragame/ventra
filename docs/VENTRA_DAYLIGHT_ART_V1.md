@@ -48,7 +48,7 @@ Harf Korusu'nun 40 okuma kelimesinden 34'ünün resmi yoktu. Görevde boş, kesi
   - Yerler ve ulaşım (diorama): playground, classroom, library, airport, station, roundabout. Ayrıca bus stop, ticket, traffic lights, driver ve seat belt.
   - Hobiler: playing chess, skateboarding, hiking, baking, gardening, photography, playing the guitar, doing puzzles, making crafts, playing basketball, exploring nature, building models, practising an instrument.
   - Diğer: brain, muscle, balance, stretching, proud (madalyalı), bored, relaxed (hamakta).
-  - **Bilerek resimsiz kalanlar ve nedenleri (2026-12-05'te skin dışında hepsi resimlendi):**
+  - **Bilerek resimsiz kalanlar ve nedenleri (2026-12-05'te hepsi resimlendi):**
     - coding, collecting stamps, editing videos ve designing games: aynı kademede hepsi "bilgisayar başında çocuk" olurdu.
     - confused, shy: üretimlerde duygu okunmuyordu.
     - drought: çatlak toprak çıkmadı.
@@ -70,7 +70,7 @@ Kural aynıdır: bir kelimenin resmi yalnızca o kelimeyi gösterir (`learningAr
 
 ## Kalan bütün kelimeler (2026-12-05)
 
-Tema Kasabası'nın 254 kelimesinden yalnızca **skin**, Harf Korusu'nun 40 okuma kelimesinden yalnızca **sat** resimsiz kaldı.
+Tema Kasabası'nın 254 kelimesinin ve Harf Korusu'nun 40 okuma kelimesinin hepsi resimli.
 
 - **Saatler (16):** boyalı bir duvar saatinin (`r_clock_body` / 303) kadranı yeniden çizildi; akrep ve yelkovan katalogdaki `clockMinutes` değerini tam gösterir. Renkler saat göreviyle aynıdır. `CLOCK_TIMES` ve test bu eşleşmeyi sabitler.
 - **Günler, aylar ve zaman ifadeleri:** kırmızı başlıklı, halkalı bir duvar takvimi kartı (`compose_time.py`).
@@ -83,9 +83,9 @@ Tema Kasabası'nın 254 kelimesinden yalnızca **skin**, Harf Korusu'nun 40 okum
 - **Hava durumları pencereden:** foggy, overcast sky, snowfall, heavy rain, drizzle, breeze, mild weather, humid aynı tür boyalı pencerenin ardında.
 - **Duygular:** duyguyu bir nesne taşır (yere düşmüş dondurma = disappointed, büyüteçle uğur böceği = curious, uçuşan yapboz = frustrated, oyuncak ayının arkasına saklanmak = shy). Stil referansı yüzleri gülümsemeye çektiği için ikinci turda stil ağırlığı 0,35'e indi ve "gülümseme" olumsuz isteme eklendi.
 - **Harf Korusu:** tip (ampul), fun (salıncak), hot, wet (su birikintisinde damlayan ayıcık), lip (büyük gülüşlü portrede yalnız dudaklar halkada), zip (fermuar).
-- **Bilerek resimsiz kalanlar:**
-  - **sat:** oturan çocuk "sit" resmidir ve ikisi aynı derste seçenek olur.
-  - **skin:** deri bütün vücudu kaplar; her üretimde güneş kremi şişesi çıktı ("sunscreen" gibi okunurdu).
+- **sat ve skin (2026-12-05, ikinci adım):** ilk turda bırakılan bu iki kelime de resimlendi; artık resimsiz kelime yok.
+  - **sat (oturdu):** "sit" resmindeki oturan çocuk, altında "dün" yazan eski bir fotoğraf karesinde: olmuş bir şey. Bir resim zamanı tam gösteremeyeceği için motor ayrıca sat ve sit'i hiçbir soruda birlikte seçenek yapmaz (`ALPHABET_PICTURE_TWINS`; `validateAlphabetCatalog` ve test denetler).
+  - **skin:** vücut kelimelerindeki çocuğun ön kolunda bir büyüteç; mercekte deri büyütülmüş (gözenekler, ince tüyler, kırışıklar). Halka yerine büyüteç kullanıldı, yoksa "arm" resminden ayırt edilmezdi.
 - **Düzeltmeler:** okul otobüsünün tabelasındaki "SCHOOL" yazısı boyandı (cevabı ele veriyordu). Sahneyi silen kesimler (gym, route, pedestrian crossing, forecast, subway…) beyaz anahtarla yeniden çıkarıldı.
 - **Betikler:** `make_rest_jobs.py`, `make_rest_redo.py` (iş tanımları), `rest_picks.json`, `redo_picks.json` (seçimler), `compose_time.py`, `compose_rest.py` (birleştirmeler).
 - **Görülmedi:** QA profili Pre-A1 olduğu için arayüzde saat, gün, bulut, fırtına ve duygu kartları denendi; A1/A2 resimleri ve Harf Korusu'nun yeni resimleri yalnızca toplu önizlemede ve testlerle kontrol edildi.
@@ -127,7 +127,7 @@ Tema Kasabası'nın 254 kelimesinden yalnızca **skin**, Harf Korusu'nun 40 okum
 - `tests/daylight_art.test.mjs`:
   - kayıttaki her yolun diskte gerçek bir WebP olduğunu;
   - her kelimenin kendi boyalı görseli olduğunu (yalnız gerçek eş anlamlılar aynı resmi paylaşır: sunny = sun, running = run; windy bulut değildir) ve eski ikon klasörünün silindiğini;
-  - Tema Kasabası'nın bütün kelimelerinin skin dışında resimli olduğunu, saat resimlerinin katalogdaki saatle eşleştiğini ve iki anlamlı "timetable"ın iki ayrı resmi olduğunu;
+  - Tema Kasabası'nın bütün kelimelerinin resimli olduğunu, sat ile sit'in birlikte seçenek olmadığını, saat resimlerinin katalogdaki saatle eşleştiğini ve iki anlamlı "timetable"ın iki ayrı resmi olduğunu;
   - harf eşlemelerini (y → yellow, x → fox);
   - gündüz çerçevesinin kullanıldığını denetler.
 - Görseller yapay zekâ ile üretildi. Elle seçildi ama bir dil öğretmeninin gözünden geçmedi. Örneğin "angry" için kızgın bir çocuk seçildi; "happy/sad" ise başka bir çocuk karakteri. Vücut kelimelerindeki çocuk da üçünden farklı.

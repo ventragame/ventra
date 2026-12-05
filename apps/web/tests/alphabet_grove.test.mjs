@@ -243,8 +243,8 @@ test('Alphabet unknown short words never show unrelated emoji pictures',()=>{
 test('A reading task mentions a picture only when the word has its own painted picture',async()=>{
  const {ALPHABET_WORDS,alphabetWordHasPicture,planAlphabetLesson,alphabetHint}=await import('../src/lib/learning/alphabetGroveEngine.ts');
  const pictured=ALPHABET_WORDS.filter(alphabetWordHasPicture).map(w=>w.word);
- // Only "sat" stays unpictured: a sitting child is "sit", and both are options in the same lesson.
- assert.deepEqual(ALPHABET_WORDS.filter(w=>!alphabetWordHasPicture(w)).map(w=>w.word),['sat']);
+ // Every reading word is pictured; "sat" is the sitting child as an old photo ("dün").
+ assert.deepEqual(ALPHABET_WORDS.filter(w=>!alphabetWordHasPicture(w)).map(w=>w.word),[]);
  let withPicture=0,withoutPicture=0;
  for(let lesson=1;lesson<=12;lesson++)for(const placement of ['Pre-A1','A1','A2'])for(const replay of [0,3])
   for(const task of planAlphabetLesson({lesson,placement,gradeLevel:5,replay})){
@@ -254,7 +254,18 @@ test('A reading task mentions a picture only when the word has its own painted p
    if(task.kind==='read-word')assert.equal(alphabetHint(task).startsWith('Önce resme'),has,task.id);
    has?withPicture++:withoutPicture++;
   }
- assert.ok(withPicture>0&&withoutPicture>0);
+ assert.ok(withPicture>0&&withoutPicture===0);
+});
+
+test('sat and sit (one sitting child, then and now) are never answer options together',async()=>{
+ const {planAlphabetLesson,ALPHABET_PICTURE_TWINS}=await import('../src/lib/learning/alphabetGroveEngine.ts');
+ let checked=0;
+ for(let lesson=1;lesson<=12;lesson++)for(const placement of ['Pre-A1','A1','A2'])for(let replay=0;replay<12;replay++)
+  for(const task of planAlphabetLesson({lesson,placement,gradeLevel:5,replay}))
+   if(task.kind==='read-word'&&task.answer in ALPHABET_PICTURE_TWINS){
+    checked++;assert.ok(!task.choices.includes(ALPHABET_PICTURE_TWINS[task.answer]),task.id+' '+task.choices);
+   }
+ assert.ok(checked>0,'sat/sit reading tasks were generated');
 });
 
 test('Sound-in-word tasks never offer two letters that start the word with the same sound (C/K/Q)',()=>{
