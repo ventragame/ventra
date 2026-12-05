@@ -26,8 +26,8 @@ Harf Korusu'nun 40 okuma kelimesinden 34'ünün resmi yoktu. Görevde boş, kesi
   - "kid" vücut kelimelerindeki çocuğun kendisi.
   - "six" altı boyalı elmadan oluşan bir kompozisyon; model sayamadığı için kodla dizildi.
   - "apple" için ışıklı karta uygun, temiz kesilmiş yeni bir elma üretildi; Hikâye Ormanı kendi elmasını korur.
-- **Bilerek resimsiz kalanlar:** sat (geçmiş zaman), tip (ipucu), fun (eğlence), hot, wet, lip ("mouth" resmiyle aynı olurdu), zip ("fermuar çekmek" eylemi; hiçbir üretim göstermedi).
-  - Bu kelimelerde boş çerçeve yerine "Türkçe anlamı" kartı görünür.
+- **Bilerek resimsiz kalanlar:** ilk turda sat, tip, fun, hot, wet, lip ve zip; 2026-12-05'ten beri yalnızca **sat** (aşağıya bakın).
+  - Resimsiz kelimede boş çerçeve yerine "Türkçe anlamı" kartı görünür.
   - Yönerge resimden söz etmez: "Sese ve anlamına uygun İngilizce kelimeyi seç." / "Duyduğun kelimeyi harflerden oluştur."
   - `validateAlphabetCatalog` ve `tests/alphabet_grove.test.mjs`, resmi olmayan bir kelimenin görevinde "resim" geçmesini hata sayar.
 - **Tema Kasabası Pre-A1:** somut kelimelerin hepsi boyandı.
@@ -35,7 +35,7 @@ Harf Korusu'nun 40 okuma kelimesinden 34'ünün resmi yoktu. Görevde boş, kesi
   - Hobiler: drawing, reading, dancing, singing, swimming, cycling, painting, playing football, listening to music; running = run.
   - Duygular: excited, surprised, scared, hungry.
   - Bir kelime resim kazanınca motor onu kendiliğinden çeviri görevinden resim görevine geçirir.
-- **Pre-A1'de bilerek resimsiz kalanlar:**
+- **Pre-A1'de bilerek resimsiz kalanlar (2026-12-04; 2026-12-05'te hepsi resimlendi):**
   - hot, cold, warm, foggy: sıfatlar, resimleri başka kelimeye benziyordu.
   - subway: "train" ile karışır.
   - tired: esneme ağlama gibi görünüyordu.
@@ -48,7 +48,7 @@ Harf Korusu'nun 40 okuma kelimesinden 34'ünün resmi yoktu. Görevde boş, kesi
   - Yerler ve ulaşım (diorama): playground, classroom, library, airport, station, roundabout. Ayrıca bus stop, ticket, traffic lights, driver ve seat belt.
   - Hobiler: playing chess, skateboarding, hiking, baking, gardening, photography, playing the guitar, doing puzzles, making crafts, playing basketball, exploring nature, building models, practising an instrument.
   - Diğer: brain, muscle, balance, stretching, proud (madalyalı), bored, relaxed (hamakta).
-  - **Bilerek resimsiz kalanlar ve nedenleri:**
+  - **Bilerek resimsiz kalanlar ve nedenleri (2026-12-05'te skin dışında hepsi resimlendi):**
     - coding, collecting stamps, editing videos ve designing games: aynı kademede hepsi "bilgisayar başında çocuk" olurdu.
     - confused, shy: üretimlerde duygu okunmuyordu.
     - drought: çatlak toprak çıkmadı.
@@ -67,6 +67,28 @@ Harf Korusu'nun 40 okuma kelimesinden 34'ünün resmi yoktu. Görevde boş, kesi
 Tema görevlerinde ekranda aynı anda tek bir resim gösterilir; çocuk İngilizce kelimeyi seçer. Bütün vücut kelimeleri aynı çocuğu gösterdiği için cevabı yalnızca halkadaki parça belirler.
 
 Kural aynıdır: bir kelimenin resmi yalnızca o kelimeyi gösterir (`learningArt.ts`, birebir eşleşme). "top" yalnızca Türkçesi "topaç" olduğunda resimlenir.
+
+## Kalan bütün kelimeler (2026-12-05)
+
+Tema Kasabası'nın 254 kelimesinden yalnızca **skin**, Harf Korusu'nun 40 okuma kelimesinden yalnızca **sat** resimsiz kaldı.
+
+- **Saatler (16):** boyalı bir duvar saatinin (`r_clock_body` / 303) kadranı yeniden çizildi; akrep ve yelkovan katalogdaki `clockMinutes` değerini tam gösterir. Renkler saat göreviyle aynıdır. `CLOCK_TIMES` ve test bu eşleşmeyi sabitler.
+- **Günler, aylar ve zaman ifadeleri:** kırmızı başlıklı, halkalı bir duvar takvimi kartı (`compose_time.py`).
+  - Günler: haftanın o günü altın halkada. Başlıklar Türkçe kısaltmadır (Pzt, Sal…); cevabı hiçbir zaman İngilizce yazmaz.
+  - Aylar: 1-12 numaralı, mevsim renkli 12 kutu, ilgili ay halkada. Ay adı yazılmaz; Türkçe "May" kısaltması İngilizce cevabı ele verirdi.
+  - next Friday, last weekend, the day before yesterday, tomorrow morning: "bugün" işaretli hafta kartında ilgili gün halkada. next month: "bu ay" işaretli ay kutusu ve bir sonraki ay halkada. first of September: EYLÜL sayfasında 1 halkada.
+  - deadline: halkalı bir gün ve 11:55'i gösteren saat. heatwave: her günü güneşli bir hafta ve kırmızı termometre.
+- **İki anlamlı kelime:** "timetable" okulda ders programı (okul nesneli tablo), ulaşımda sefer tarifesi (tren/otobüs/uçak ve saatli pano). `SENSE_VISUALS` resmi Türkçe anlama göre seçer; anlamı verilmezse resim yoktur.
+- **Birleştirmeler (`compose_rest.py`):** morning/afternoon/evening aynı evin üstünde güneşin yeri (doğuş, tepede, batış); thunder kara bulut ve ses yayları, şimşek yok ("lightning" ayrı kelime); strong wind eğik ağaç ve çizilmiş rüzgâr; hot/cold çocuğa güneş ve ter / kar taneleri; climate dünya küresi ile güneş, kar ve yağmur; collecting stamps tırtıklı pullu bir albüm sayfası; back arkadan görünen çocuğun sırtı halkada.
+- **Hava durumları pencereden:** foggy, overcast sky, snowfall, heavy rain, drizzle, breeze, mild weather, humid aynı tür boyalı pencerenin ardında.
+- **Duygular:** duyguyu bir nesne taşır (yere düşmüş dondurma = disappointed, büyüteçle uğur böceği = curious, uçuşan yapboz = frustrated, oyuncak ayının arkasına saklanmak = shy). Stil referansı yüzleri gülümsemeye çektiği için ikinci turda stil ağırlığı 0,35'e indi ve "gülümseme" olumsuz isteme eklendi.
+- **Harf Korusu:** tip (ampul), fun (salıncak), hot, wet (su birikintisinde damlayan ayıcık), lip (büyük gülüşlü portrede yalnız dudaklar halkada), zip (fermuar).
+- **Bilerek resimsiz kalanlar:**
+  - **sat:** oturan çocuk "sit" resmidir ve ikisi aynı derste seçenek olur.
+  - **skin:** deri bütün vücudu kaplar; her üretimde güneş kremi şişesi çıktı ("sunscreen" gibi okunurdu).
+- **Düzeltmeler:** okul otobüsünün tabelasındaki "SCHOOL" yazısı boyandı (cevabı ele veriyordu). Sahneyi silen kesimler (gym, route, pedestrian crossing, forecast, subway…) beyaz anahtarla yeniden çıkarıldı.
+- **Betikler:** `make_rest_jobs.py`, `make_rest_redo.py` (iş tanımları), `rest_picks.json`, `redo_picks.json` (seçimler), `compose_time.py`, `compose_rest.py` (birleştirmeler).
+- **Görülmedi:** QA profili Pre-A1 olduğu için arayüzde saat, gün, bulut, fırtına ve duygu kartları denendi; A1/A2 resimleri ve Harf Korusu'nun yeni resimleri yalnızca toplu önizlemede ve testlerle kontrol edildi.
 
 ## Üretim ve kaynak bilgisi
 
@@ -105,7 +127,7 @@ Kural aynıdır: bir kelimenin resmi yalnızca o kelimeyi gösterir (`learningAr
 - `tests/daylight_art.test.mjs`:
   - kayıttaki her yolun diskte gerçek bir WebP olduğunu;
   - her kelimenin kendi boyalı görseli olduğunu (yalnız gerçek eş anlamlılar aynı resmi paylaşır: sunny = sun, running = run; windy bulut değildir) ve eski ikon klasörünün silindiğini;
-  - Tema Kasabası Pre-A1 kelimelerinin, açık listede bilerek bırakılanlar dışında resimli olduğunu;
+  - Tema Kasabası'nın bütün kelimelerinin skin dışında resimli olduğunu, saat resimlerinin katalogdaki saatle eşleştiğini ve iki anlamlı "timetable"ın iki ayrı resmi olduğunu;
   - harf eşlemelerini (y → yellow, x → fox);
   - gündüz çerçevesinin kullanıldığını denetler.
 - Görseller yapay zekâ ile üretildi. Elle seçildi ama bir dil öğretmeninin gözünden geçmedi. Örneğin "angry" için kızgın bir çocuk seçildi; "happy/sad" ise başka bir çocuk karakteri. Vücut kelimelerindeki çocuk da üçünden farklı.

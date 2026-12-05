@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {WORD_VISUALS,THEME_SCENES,ALPHABET_ANCHOR_ART,ALPHABET_GROVE_SCENE,visualForEnglishWord,alphabetVisual} from '../src/lib/learning/learningArt.ts';
+import {WORD_VISUALS,THEME_SCENES,CLOCK_TIMES,SENSE_VISUALS,ALPHABET_ANCHOR_ART,ALPHABET_GROVE_SCENE,visualForEnglishWord,alphabetVisual} from '../src/lib/learning/learningArt.ts';
 
 // Harf Korusu + Tema Kasabası painted art (docs/VENTRA_DAYLIGHT_ART_V1.md).
 const pub=p=>new URL('../public'+p,import.meta.url);
@@ -58,28 +58,36 @@ test('Opening a lesson from a scrolled card list starts the lesson at its top',(
   assert.match(src(file),/useEffect\(\(\)=>\{dialogRef\.current\?\.scrollTo\(\{top:0\}\);\},\[phase\]\);/,file);
 });
 
-test('Pre-A1 Tema Kasabası words are pictured unless a picture would mislead',async()=>{
+test('Every Tema Kasabası word is pictured unless a picture would mislead',async()=>{
  const {THEME_DEFINITIONS}=await import('../src/lib/learning/themeQuestCatalog.ts');
- // Weather adjectives, a subway (reads as "train"), feelings no render showed clearly, and
- // calendar words (days, parts of the day, clock times use the analog clock task) stay
- // as translation tasks with the topic emblem. Anything else must have its own picture.
- const UNPICTURED=new Set(['hot','cold','warm','foggy','subway','tired','calm','thirsty']);
- for(const theme of THEME_DEFINITIONS){
-  if(theme.id==='calendar')continue;
-  for(const w of theme.tiers[0].words)
-   assert.equal(Boolean(visualForEnglishWord(w.en,w.tr)),!UNPICTURED.has(w.en),theme.id+': '+w.en);
+ // Skin covers the whole body (every render showed a sun-cream bottle instead).
+ const UNPICTURED=new Set(['skin']);
+ const missing=[];
+ for(const theme of THEME_DEFINITIONS)for(const tier of theme.tiers)for(const w of tier.words){
+  const pictured=Boolean(visualForEnglishWord(w.en,w.tr));
+  assert.equal(pictured,!UNPICTURED.has(w.en),theme.id+': '+w.en);
+  if(!pictured)missing.push(w.en);
  }
+ assert.deepEqual(missing.sort(),[...UNPICTURED].sort());
 });
 
-test('A1/A2 Tema Kasabası: concrete words are pictured, ambiguous ones stay translation tasks',async()=>{
+test('Time words: the painted clock shows the catalog time, days and months are ringed on a calendar',async()=>{
  const {THEME_DEFINITIONS}=await import('../src/lib/learning/themeQuestCatalog.ts');
- const words=new Set(THEME_DEFINITIONS.flatMap(t=>[t.tiers[1],t.tiers[2]].flatMap(b=>b.words.map(w=>w.en))));
- const PICTURED=['shoulder','teeth','toes','scarf','gloves','uniform','sandals','rainbow','lightning','library','playground',
-  'airport','bus stop','traffic lights','skateboarding','playing the guitar','exploring nature','muscle','proud','relaxed'];
- // A child at a laptop could be coding, editing videos or designing games; a mound of snow is not "snowfall".
- const UNPICTURED=['coding','collecting stamps','editing videos','confused','shy','drought','snowfall','pedestrian crossing',
-  'forecast','deadline','journey','back','heavy rain'];
- for(const w of [...PICTURED,...UNPICTURED])assert.ok(words.has(w),w+' is an A1/A2 catalog word');
- for(const w of PICTURED)assert.ok(visualForEnglishWord(w),w);
- for(const w of UNPICTURED)assert.equal(visualForEnglishWord(w),null,w);
+ const calendar=THEME_DEFINITIONS.find(t=>t.id==='calendar');
+ const clocks=calendar.tiers.flatMap(t=>t.words).filter(w=>w.clockMinutes!==undefined);
+ assert.deepEqual(Object.fromEntries(clocks.map(w=>[w.en,w.clockMinutes])),{...CLOCK_TIMES},'one painted clock per catalog time');
+ for(const w of clocks)assert.match(visualForEnglishWord(w.en,w.tr),/\/painted\/clock-[a-z-]+\.webp$/,w.en);
+ for(const d of ['Monday','Sunday'])assert.match(visualForEnglishWord(d),/\/painted\/day-[a-z]+\.webp$/);
+ for(const m of ['January','May','December'])assert.match(visualForEnglishWord(m),/\/painted\/month-[a-z]+\.webp$/);
+ // "May" is pictured as month 5, never with a Turkish label ("May" would spell the answer).
+ assert.notEqual(visualForEnglishWord('May'),visualForEnglishWord('June'));
+});
+
+test('One spelling, two meanings: a school timetable is not a train timetable',()=>{
+ const school=visualForEnglishWord('timetable','ders programı'),train=visualForEnglishWord('timetable','sefer tarifesi');
+ assert.ok(school&&train);assert.notEqual(school,train);
+ assert.equal(visualForEnglishWord('timetable'),null,'no meaning, no picture');
+ for(const senses of Object.values(SENSE_VISUALS))for(const path of Object.values(senses)){
+  assert.ok(fs.existsSync(pub(path)),path);assert.ok(fs.statSync(pub(path)).size>8000,path);
+ }
 });

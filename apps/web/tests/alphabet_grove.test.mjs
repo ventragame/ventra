@@ -243,8 +243,8 @@ test('Alphabet unknown short words never show unrelated emoji pictures',()=>{
 test('A reading task mentions a picture only when the word has its own painted picture',async()=>{
  const {ALPHABET_WORDS,alphabetWordHasPicture,planAlphabetLesson,alphabetHint}=await import('../src/lib/learning/alphabetGroveEngine.ts');
  const pictured=ALPHABET_WORDS.filter(alphabetWordHasPicture).map(w=>w.word);
- // Abstract or tense-only words stay unpictured on purpose.
- for(const w of ['sat','tip','fun','hot','wet','lip','zip'])assert.ok(!pictured.includes(w),w);
+ // Only "sat" stays unpictured: a sitting child is "sit", and both are options in the same lesson.
+ assert.deepEqual(ALPHABET_WORDS.filter(w=>!alphabetWordHasPicture(w)).map(w=>w.word),['sat']);
  let withPicture=0,withoutPicture=0;
  for(let lesson=1;lesson<=12;lesson++)for(const placement of ['Pre-A1','A1','A2'])for(const replay of [0,3])
   for(const task of planAlphabetLesson({lesson,placement,gradeLevel:5,replay})){
