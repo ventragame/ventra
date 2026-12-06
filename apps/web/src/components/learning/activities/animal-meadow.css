@@ -1,7 +1,7 @@
 .am-shell {background:linear-gradient(155deg,#092b49 0%,#165566 49%,#143d37 100%)}
 .am-scene {background:linear-gradient(130deg,#9fe0e9,#a8db9e)}
 .am-tap {touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .16s ease,border-color .16s ease,background-color .16s ease}
-.am-tap:focus-visible{outline:3px solid #fde68a;outline-offset:3px}
+.am-tap:focus-visible{outline:3px solid #e39b18;outline-offset:3px}
 .am-tap:active {transform:scale(.985)}
 .am-pop {animation:am-entrance .55s ease-out both}
 .am-float {animation:am-hover 3.5s ease-in-out infinite}

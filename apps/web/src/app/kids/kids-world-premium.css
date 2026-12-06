@@ -370,3 +370,13 @@ button.kh-chip:active{transform:translateY(1px)}
  .kh-chip,.kh-play,.kh-speak,.kids-dock-island,.ksp-island,.kids-world-hud,.kids-island-detail,.kids-world-dock,
  .kids-path-bar,.ventra-world-poster{transition:none}
 }
+
+/* Toast (2026-12-06): a cream pill in the daylight, one pop instead of an endless bounce. */
+.kids-toast{padding:11px 18px;border:2px solid #fff;border-radius:18px;background:rgba(255,253,246,.97);color:#17463b;
+ font-size:14px;font-weight:900;line-height:1.35;box-shadow:0 0 0 3px rgba(255,210,94,.55),0 14px 30px rgba(28,72,84,.22);
+ animation:kids-toast-in .42s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes kids-toast-in{from{opacity:0;translate:0 12px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
+@media(prefers-reduced-motion:reduce){.kids-toast{animation:none}}
+.kids-loading-pill{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));z-index:60;translate:-50% 0;
+ padding:10px 16px;border:2px solid #fff;border-radius:999px;background:rgba(255,253,246,.96);color:#17463b;
+ font-size:13px;font-weight:900;box-shadow:0 10px 24px rgba(28,72,84,.2)}

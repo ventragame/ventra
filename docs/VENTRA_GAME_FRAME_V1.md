@@ -138,3 +138,15 @@ Bir oyunun son bölümü bitince sonuç kartında çıkan `GameFinale` artık k�
 - **Son bölümde altın düğme:** "Sonraki Bölüm" kalkınca Diyalog Limanı ve Yazı Atölyesi'nin son kartında iki beyaz düğme kalıyordu. Artık altın "Bölüm Haritasına Dön" var.
 - **Hayvan Çayırı açılışı incelendi:** oyun, bitmemiş ilk bölümden açılıyor; hata yok. Testlerde görülen "Keşfet"e dönüş, otomatik oynatıcının rail'e dokunmasıydı.
 
+### Yan ekranlar: yükleniyor, hata, albüm, yardım, bildirim (2026-12-06)
+
+- **Tam ekran durumlar:** `StateScreen.tsx` (`state-screen.css`) kullanılır. Gökyüzü arka planı, tek krem kart, hafifçe sallanan simge ve tek altın düğme. Yükleniyor ekranı `role=status`, hata ekranı `role=alert`.
+  - Kelime Bahçesi'nin altı oyununun "ilerleme okunamadı" ekranları, "Oyunun ilerlemesi yükleniyor…", Harf Korusu ve Tema Kasabası'nın açılış ekranları ve "İngilizce Yolculuğum açılıyor…" bunu kullanır. Önceden lacivert ve koyu yeşil tam ekranlardı.
+- **Küçük pencereler:** ana sayfadaki küçük pencereler (profil, ebeveyn kapısı, pasaport, ses ayarları…) tam ekran bir yükleme göstermez. Altta sessiz bir krem "yükleniyor" çipi çıkar, ana sayfa yanıp sönmez.
+- **Oyun içi notlar:** Hayvan Çayırı ve Renk Korusu'nun hata, uyarı ve "hazırlanıyor" kutuları açık renkli. Lezzet Pazarı, Aile Köyü ve Keşif Tapınağı'nın hata notları da diğerleri gibi ortalı bir kart oldu; altı çizili link yerine altın düğme var. Bu üç oyunun "hazırlanıyor" yazısı açık renkteydi ve krem üstünde okunmuyordu; düzeldi.
+- **Ada sayfaları:** hata şeridindeki "Tekrar dene" düğmesi bordo değil, altın.
+- **Hayvan Çayırı albümü:** lacivert değil, krem. Keşfedilen hayvanlar açık yeşil kartlarda, keşfedilmeyenler gri silüet.
+- **Bildirim (toast):** sonsuz zıplayan koyu kutu yerine bir kez beliren krem çip.
+- **Nasıl denetlendi:** test profilinde ilerleme okuması tarayıcı içinde zorla başarısız yapıldı ya da 6 saniye geciktirildi. Altı bahçe oyununun hata ve yükleme durumları, Kelime Bahçesi'nden oyuna giriş hatası ve beş ada sayfasının hata durumu masaüstünde görüldü. Albüm masaüstünde ve telefonda, dört oyunun yardım paneli masaüstünde görüldü.
+- **Görülmeyen:** bildirim çipi (yalnızca bir bölge bitince çıkıyor), "Ventra bölümü yükleniyor" çipi (çok kısa). Bölge oyunlarının (Liman, Atölye, Akademi, Meydan, Hikâye) oyun içi hata durumları bu turda ayrıca açılmadı.
+- **Kullanılmayan eski bileşenler:** `ApplyActivity`, `MatchActivity`, `MiniQuestActivity`, `ListenActivity`, `ExploreActivity` ve `ExplorerCanvas` hâlâ koyu sınıflar içeriyor, ama hiçbir yerden içe aktarılmıyor; çocuk bunları görmez. Dokunulmadı.

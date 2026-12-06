@@ -2,17 +2,18 @@
 
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
+import {StateScreen} from './StateScreen';
 import { WordGardenDistrictMap } from './WordGardenDistrictMap';
 import type {TeachingSurfaceId} from '@/lib/learning/englishCurriculum';
 import {getAlphabetProgress,type AlphabetProgress} from '@/lib/learning/alphabetProgress';
 import {getThemeTownProgress,type ThemeTownProgress} from '@/lib/learning/themeQuestProgress';
 const ThemeTownAdventure=dynamic(
  ()=>import('./themes/ThemeTownAdventure').then(m=>m.ThemeTownAdventure),
- {ssr:false,loading:()=> <div role="status" className="fixed inset-0 z-50 grid place-items-center bg-teal-950 text-white">🏘️ Tema Kasabası açılıyor…</div>}
+ {ssr:false,loading:()=> <StateScreen kind="loading" icon="🏘️" title="Tema Kasabası açılıyor…"/>}
 );
 const AlphabetGroveAdventure=dynamic(
  ()=>import('./alphabet/AlphabetGroveAdventure').then(module=>module.AlphabetGroveAdventure),
- {ssr:false,loading:()=> <div role="status" className="fixed inset-0 z-50 grid place-items-center bg-emerald-950 text-white">🌿 Harf Korusu açılıyor…</div>}
+ {ssr:false,loading:()=> <StateScreen kind="loading" icon="🌿" title="Harf Korusu açılıyor…"/>}
 );
 import './word-garden-world-art.css';
 import {soundService} from '@/lib/audio/SoundService';
@@ -208,12 +209,9 @@ export const LearningPathModal: React.FC<LearningPathModalProps> = ({
     food:!foodLoaded,family:!familyLoaded,sanctuary:!templeLoaded
   };
   if(districtLoading[district]){
-    return <div role="status" className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-emerald-950 p-6 text-center text-white">
-      <span aria-hidden="true" className="text-5xl">🌿</span>
-      <strong className="text-xl">Oyunun ilerlemesi yükleniyor…</strong>
-      <p className="max-w-sm text-sm text-emerald-100">Mevcut kayıtların korunuyor. Oyun hazır olunca açılacak.</p>
-      <button type="button" className="rounded-xl bg-amber-100 px-5 py-3 font-black text-emerald-950" onClick={()=>setDistrict('overview')}>Bölgelere Dön</button>
-    </div>;
+    return <StateScreen kind="loading" icon="🌿" title="Oyunun ilerlemesi yükleniyor…"
+      detail="Mevcut kayıtların korunuyor. Oyun hazır olunca açılacak."
+      action={{label:'Bölgelere Dön',onClick:()=>setDistrict('overview')}}/>;
   }
 
 
@@ -239,10 +237,8 @@ export const LearningPathModal: React.FC<LearningPathModalProps> = ({
   }
   if (district === 'animals') {
     return animalError ? (
-      <div role="alert" className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-slate-950 p-6 text-center text-white">
-        <p>Hayvan Çayırı ilerlemesi açılamadı. Mevcut kayıtlarını silmeden yeniden dene.</p>
-        <button onClick={() => setDistrict('overview')} className="rounded-xl bg-lime-300 px-5 py-3 font-bold text-emerald-950">Bölgelere Dön</button>
-      </div>
+      <StateScreen kind="error" icon="🧭" title="İlerleme şu an açılamadı" detail="Hayvan Çayırı ilerlemesi açılamadı. Mevcut kayıtlarını silmeden yeniden dene."
+        action={{label:'Bölgelere Dön',onClick:()=>setDistrict('overview')}}/>
     ) : withFirstPlay('animals',animalLoaded&&!animalError,animals.completedLevels>0,<AnimalMeadowAdventure
       key={profileId}
       profileId={profileId}
@@ -265,10 +261,8 @@ export const LearningPathModal: React.FC<LearningPathModalProps> = ({
 
   if (district === 'numbers') {
     return numberError ? (
-      <div role="alert" className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-slate-950 p-6 text-center text-white">
-        <p>Sayı Vadisi ilerlemesi açılamadı. Kayıtlarını silmeden tekrar deneyebilirsin.</p>
-        <button onClick={()=>setDistrict('overview')} className="rounded-xl bg-lime-300 px-5 py-3 font-bold text-emerald-950">Bölgelere Dön</button>
-      </div>
+      <StateScreen kind="error" icon="🧭" title="İlerleme şu an açılamadı" detail="Sayı Vadisi ilerlemesi açılamadı. Kayıtlarını silmeden tekrar deneyebilirsin."
+        action={{label:'Bölgelere Dön',onClick:()=>setDistrict('overview')}}/>
     ) : withFirstPlay('numbers',numberLoaded&&!numberError,numbers.completedLevels>0,<NumberValleyAdventure
       key={profileId}
       profileId={profileId}
@@ -286,10 +280,8 @@ export const LearningPathModal: React.FC<LearningPathModalProps> = ({
 
   if(district==='sanctuary'){
     return templeError?(
-      <div role="alert" className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-slate-950 p-6 text-center text-white">
-        <p>Keşif Tapınağı ilerlemesi okunamadı. Kayıtların silinmedi.</p>
-        <button onClick={()=>setDistrict('overview')} className="rounded-xl bg-lime-300 px-5 py-3 font-bold text-slate-950">Bölgelere Dön</button>
-      </div>
+      <StateScreen kind="error" icon="🧭" title="İlerleme şu an açılamadı" detail="Keşif Tapınağı ilerlemesi okunamadı. Kayıtların silinmedi."
+        action={{label:'Bölgelere Dön',onClick:()=>setDistrict('overview')}}/>
     ):withFirstPlay('sanctuary',templeLoaded&&!templeError,temple.completedLevels>0,<TempleAdventure
       key={profileId} profileId={profileId} gradeLevel={gradeLevel} englishLevel={englishLevel}
       progress={temple} onBack={()=>setDistrict('overview')}
@@ -302,10 +294,8 @@ export const LearningPathModal: React.FC<LearningPathModalProps> = ({
 
   if(district==='family'){
     return familyError?(
-      <div role="alert" className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-slate-950 p-6 text-center text-white">
-        <p>Aile Köyü ilerlemesi okunamadı. Oyun kayıtlarını silmeden yeniden deneyebilirsin.</p>
-        <button onClick={()=>setDistrict('overview')} className="rounded-xl bg-lime-300 px-5 py-3 font-bold text-slate-950">Bölgelere Dön</button>
-      </div>
+      <StateScreen kind="error" icon="🧭" title="İlerleme şu an açılamadı" detail="Aile Köyü ilerlemesi okunamadı. Oyun kayıtlarını silmeden yeniden deneyebilirsin."
+        action={{label:'Bölgelere Dön',onClick:()=>setDistrict('overview')}}/>
     ):withFirstPlay('family',familyLoaded&&!familyError,family.completedLevels>0,<FamilyVillageAdventure
       key={profileId} profileId={profileId} gradeLevel={gradeLevel} englishLevel={englishLevel}
       progress={family} onBack={()=>setDistrict('overview')}
@@ -318,10 +308,8 @@ export const LearningPathModal: React.FC<LearningPathModalProps> = ({
 
   if(district==='food'){
     return foodError?(
-      <div role="alert" className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-slate-950 p-6 text-center text-white">
-        <p>Lezzet Pazarı ilerlemesi okunamadı. Oyun kayıtlarını silmeden yeniden deneyebilirsin.</p>
-        <button onClick={()=>setDistrict('overview')} className="rounded-xl bg-lime-300 px-5 py-3 font-bold text-slate-950">Bölgelere Dön</button>
-      </div>
+      <StateScreen kind="error" icon="🧭" title="İlerleme şu an açılamadı" detail="Lezzet Pazarı ilerlemesi okunamadı. Oyun kayıtlarını silmeden yeniden deneyebilirsin."
+        action={{label:'Bölgelere Dön',onClick:()=>setDistrict('overview')}}/>
     ):withFirstPlay('food',foodLoaded&&!foodError,food.completedLevels>0,<FoodMarketAdventure
       key={profileId} profileId={profileId} gradeLevel={gradeLevel} englishLevel={englishLevel}
       progress={food} onBack={()=>setDistrict('overview')}
@@ -333,10 +321,8 @@ export const LearningPathModal: React.FC<LearningPathModalProps> = ({
   }
 
   if (district === 'colors') {
-    if(colorError)return <div role="alert" className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-slate-950 p-6 text-center text-white">
-      <p>Renk Korusu ilerlemesi okunamadı. Mevcut oyun kayıtlarını silmeden geri dön.</p>
-      <button type="button" onClick={()=>setDistrict('overview')} className="rounded-xl bg-lime-300 px-5 py-3 font-black text-emerald-950">Bölgelere Dön</button>
-    </div>;
+    if(colorError)return <StateScreen kind="error" icon="🧭" title="İlerleme şu an açılamadı" detail="Renk Korusu ilerlemesi okunamadı. Mevcut oyun kayıtlarını silmeden geri dön."
+        action={{label:'Bölgelere Dön',onClick:()=>setDistrict('overview')}}/>;
     return withFirstPlay('colors',colorLoaded&&!colorError,colors.completedLevels>0,<ColorGroveAdventure
       key={profileId}
       profileId={profileId}

@@ -318,25 +318,25 @@ export function AnimalMeadowAdventure({ profileId, englishLevel, gradeLevel=null
              'Kayıp hayvanı İngilizce yönergeden tanı ve kurtar.'}
           </p>
         </div>
-        {showAlbum && <section aria-label="Keşif albümü" className="am-album mb-4 rounded-3xl border border-lime-200/40 bg-[#0b3649]/90 p-3 shadow-2xl sm:p-5">
+        {showAlbum && <section aria-label="Keşif albümü" className="am-album mb-4 rounded-3xl border-2 border-white bg-[#fffdf8] p-3 text-[#17463b] shadow-2xl sm:p-5">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <div><h2 className="text-lg font-black text-lime-100">📖 Hayvan Dostları Albümü</h2>
-            <p className="text-xs text-sky-100">{albumCount}/{ANIMAL_MEADOW_WORDS.length} dost keşfedildi · Çayırı tekrar keşfederek hepsinin İngilizce adını öğren.</p>
+            <div><h2 className="text-lg font-black text-[#17463b]">📖 Hayvan Dostları Albümü</h2>
+            <p className="text-xs font-bold text-[#4c7268]">{albumCount}/{ANIMAL_MEADOW_WORDS.length} dost keşfedildi · Çayırı tekrar keşfederek hepsinin İngilizce adını öğren.</p>
             <div className="am-album-meter" aria-hidden="true"><span style={{width:`${Math.round(100*albumCount/ANIMAL_MEADOW_WORDS.length)}%`}}/></div>
-            {questionOpen&&<p className="mt-1 text-xs font-bold text-amber-100">💡 Albüme baktığın için bu sorudaki cevabın ipuçlu sayılır.</p>}</div>
+            {questionOpen&&<p className="mt-1 text-xs font-bold text-[#9a5a00]">💡 Albüme baktığın için bu sorudaki cevabın ipuçlu sayılır.</p>}</div>
             <button onClick={()=>setShowAlbum(false)} aria-label="Albümü kapat"
-              className="am-tap min-h-11 rounded-xl border border-white/25 bg-white/10 px-3 font-black">✕</button>
+              className="am-tap min-h-11 rounded-xl border-2 border-[#dcebe4] bg-white px-3 font-black text-[#17463b]">✕</button>
           </div>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
             {ANIMAL_MEADOW_WORDS.map(word=>{
               const unlocked=seenAnimals.includes(word.id)||discovered.includes(word.id);
               return <button key={word.id} disabled={!unlocked} onClick={()=>speak(word)}
                 aria-label={unlocked?`${word.tr}, İngilizce ${word.id}, telaffuzu dinle`:'Henüz keşfedilmemiş hayvan'}
-                className={`am-tap flex min-h-36 flex-col items-center justify-center rounded-2xl border p-2 text-center ${unlocked?'border-lime-200/50 bg-white/10':'border-white/10 bg-black/20 opacity-65'}`}>
+                className={`am-tap flex min-h-36 flex-col items-center justify-center rounded-2xl border p-2 text-center ${unlocked?'border-[#cfe9dc] bg-[#f1faf5]':'border-[#e3ece8] bg-[#f3f5f4] opacity-80'}`}>
                 {unlocked?<AnimalPicture word={word}/>:<img src={word.image} alt="" loading="lazy" draggable={false}
                   className="am-silhouette h-16 w-16 object-contain sm:h-20 sm:w-20"/>}
                 <span className="mt-1 text-xs font-black uppercase" lang={unlocked?'en':undefined}>{unlocked?word.id:'???'}</span>
-                <span className="mt-1 text-xs text-sky-100">{unlocked?word.tr:'Keşfedilmedi'}</span>
+                <span className="mt-1 text-xs font-bold text-[#4c7268]">{unlocked?word.tr:'Keşfedilmedi'}</span>
 
               </button>;
             })}
@@ -350,12 +350,12 @@ export function AnimalMeadowAdventure({ profileId, englishLevel, gradeLevel=null
               disabled:saving,onSelect:()=>reset(order),
               ariaLabel:order+'. '+item.name+(locked?', kilitli':'')};
           })}/>
-        {loadError && <div role="alert" className="mx-auto max-w-lg space-y-3 rounded-2xl border border-rose-300/50 bg-slate-950/65 p-5 text-center">
+        {loadError && <div role="alert" className="mx-auto max-w-lg space-y-3 rounded-2xl border-2 border-rose-200 bg-rose-50 p-5 text-center font-bold text-rose-900">
           <p>Bu görevin kelime kayıtları okunamadı. Oyuncu ilerlemesi korunuyor.</p>
           <button type="button" onClick={()=>reset(stage)} className="gf-btn gf-btn--primary">Tekrar Yükle</button>
         </div>}
-        {!loadError && !activePlan && !completed && <div role="status" className="rounded-2xl bg-black/20 p-6 text-center">Macera hazırlanıyor…</div>}
-        {!loadError && activePlan && !valid && !completed && <div role="alert" className="rounded-2xl border border-amber-300/50 p-5 text-center">
+        {!loadError && !activePlan && !completed && <div role="status" className="rounded-2xl border-2 border-white bg-[#fffdf8]/90 p-6 text-center font-bold text-[#17463b]">Macera hazırlanıyor…</div>}
+        {!loadError && activePlan && !valid && !completed && <div role="alert" className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-5 text-center font-bold text-amber-900">
           <p>Görev planında geçerli soru bulunamadı. Kayıtların korunuyor.</p>
           <button type="button" onClick={()=>reset(stage)} className="gf-btn gf-btn--primary mt-4">Yeniden Yükle</button>
         </div>}
@@ -399,7 +399,7 @@ export function AnimalMeadowAdventure({ profileId, englishLevel, gradeLevel=null
             </div>
           </section>
         ):target && currentQuestion?(
-          <section className="am-quest-area mx-auto max-w-4xl rounded-3xl border border-white/25 bg-slate-950/20 p-3 shadow-xl sm:p-6">
+          <section className="am-quest-area mx-auto max-w-4xl rounded-3xl border border-white/60 bg-white/30 p-3 shadow-xl sm:p-6">
             <div className="am-quest-head mb-2 flex items-center justify-between gap-3 text-xs font-extrabold text-lime-100 sm:text-sm">
               <span>🧭 {STAGES[stage-1].desc}</span>
               <span className="am-quest-meta">{activePlan.reviewIds.length>0&&<span className="am-review-chip">🔁 Pekiştirme<span className="sr-only">: zorlandığın kelimeler yeniden karşına çıkıyor</span></span>}
@@ -448,7 +448,7 @@ export function AnimalMeadowAdventure({ profileId, englishLevel, gradeLevel=null
               onSelect={choose}/>
           </section>
         ):null)}
-        {saveError && <div role="alert" className="mx-auto mt-4 max-w-lg rounded-xl border border-rose-300/60 bg-rose-950/85 p-4 text-center">
+        {saveError && <div role="alert" className="mx-auto mt-4 max-w-lg rounded-xl border-2 border-rose-200 bg-rose-50 p-4 text-center font-bold text-rose-900">
           {saveError}
           <button onClick={()=>void finish()} disabled={saving} className="am-tap ml-3 min-h-11 font-black underline">Tekrar Kaydet</button>
         </div>}

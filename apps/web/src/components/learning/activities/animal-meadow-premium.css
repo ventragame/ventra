@@ -87,9 +87,9 @@
 /* 8. Album: friends not met yet are mysterious silhouettes; progress shown. */
 .am-shell .am-album .am-silhouette{filter:brightness(0) saturate(0);opacity:.3}
 .am-shell .am-album-meter{max-width:320px;height:8px;margin-top:7px;overflow:hidden;
- border-radius:99px;background:#062b3ba8}
+ border-radius:99px;background:#e2ebe6}
 .am-shell .am-album-meter span{display:block;height:100%;border-radius:inherit;
- background:linear-gradient(90deg,#8de9bb,#fff0a5)}
+ background:linear-gradient(90deg,#5fd0a5,#9be37b,#ffd35a)}
 
 /* 9. Phones: the scene fills the screen and answers sit in the thumb zone. */
 @media(max-width:767px){

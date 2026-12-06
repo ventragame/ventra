@@ -17,31 +17,34 @@ import { KidsWelcomeGate } from '../../components/onboarding/KidsWelcomeGate';
 import { saveWordGardenLevelCompletion } from '../../lib/progress/wordGardenProgress';
 import {getGardenOverallProgress,type GardenOverallProgress} from '../../lib/progress/gardenOverallProgress';
 import {HARBOR_GAME_ID} from '../../lib/learning/harborDialogueEngine';
+import {StateScreen} from '../../components/learning/StateScreen';
+/** Small windows (profile, gate, passport, settings) load over the home: a quiet pill, never a full-screen flash. */
+function ModalLoading(){return <div role="status" className="kids-loading-pill">Ventra bölümü yükleniyor…</div>;}
 import {WRITING_WORKSHOP_GAME_ID} from '../../lib/learning/writingWorkshopEngine';
 import {ACADEMY_GAME_ID} from '../../lib/learning/academyEngine';
-const ProfileSelectorModal = dynamic(() => import('../../components/profile/ProfileSelectorModal').then((module) => module.ProfileSelectorModal), { loading: () => <div role="status" className="text-center text-sm text-sky-100 p-6">Ventra bölümü yükleniyor…</div> });
-const ParentalGateModal = dynamic(() => import('../../components/profile/ParentalGateModal').then((module) => module.ParentalGateModal), { loading: () => <div role="status" className="text-center text-sm text-sky-100 p-6">Ventra bölümü yükleniyor…</div> });
-const AdultAccountModal = dynamic(() => import('../../components/profile/AdultAccountModal').then((module) => module.AdultAccountModal), { loading: () => <div role="status" className="text-center text-sm text-sky-100 p-6">Ventra bölümü yükleniyor…</div> });
+const ProfileSelectorModal = dynamic(() => import('../../components/profile/ProfileSelectorModal').then((module) => module.ProfileSelectorModal), { loading: ModalLoading });
+const ParentalGateModal = dynamic(() => import('../../components/profile/ParentalGateModal').then((module) => module.ParentalGateModal), { loading: ModalLoading });
+const AdultAccountModal = dynamic(() => import('../../components/profile/AdultAccountModal').then((module) => module.AdultAccountModal), { loading: ModalLoading });
 import { CloudTransition } from '../../components/learning/CloudTransition';
-const LearningPathModal = dynamic(() => import('../../components/learning/LearningPathModal').then((module) => module.LearningPathModal), { loading: () => <div role="status" className="text-center text-sm text-sky-100 p-6">Ventra bölümü yükleniyor…</div> });
+const LearningPathModal = dynamic(() => import('../../components/learning/LearningPathModal').then((module) => module.LearningPathModal), { loading: () => <StateScreen kind="loading" icon="🌿" title="Ventra bölümü yükleniyor…"/> });
 const EnglishJourneyDashboard=dynamic(() => import('../../components/learning/journey/EnglishJourneyDashboard').then(module=>module.EnglishJourneyDashboard),
- {ssr:false,loading:()=> <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950 text-white" role="status">📚 İngilizce Yolculuğum açılıyor…</div>});
+ {ssr:false,loading:()=> <StateScreen kind="loading" icon="📚" title="İngilizce Yolculuğum açılıyor…"/>});
 const HarborSpeechAdventure = dynamic(() => import('../../components/learning/harbor/HarborSpeechAdventure').then(m => m.HarborSpeechAdventure), {ssr:false});
 const WritingWorkshopAdventure = dynamic(() => import('../../components/learning/writing/WritingWorkshopAdventure').then(m => m.WritingWorkshopAdventure), {ssr:false});
 const AcademyAdventure = dynamic(() => import('../../components/learning/academy/AcademyAdventure').then(m => m.AcademyAdventure), {ssr:false});
-const SentencePlazaAdventure = dynamic(() => import('../../components/learning/sentence/SentencePlazaAdventure').then((module) => module.SentencePlazaAdventure), { loading: () => <div role="status" className="text-center text-sm text-sky-100 p-6">Ventra bölümü yükleniyor…</div> });
-const StoryForestHome = dynamic(() => import('../../components/learning/story/StoryForestHome').then((module) => module.StoryForestHome), { loading: () => <div role="status" className="text-center text-sm text-sky-100 p-6">Ventra bölümü yükleniyor…</div> });
+const SentencePlazaAdventure = dynamic(() => import('../../components/learning/sentence/SentencePlazaAdventure').then((module) => module.SentencePlazaAdventure), { loading: ModalLoading });
+const StoryForestHome = dynamic(() => import('../../components/learning/story/StoryForestHome').then((module) => module.StoryForestHome), { loading: ModalLoading });
 import { getSequenceProgress, type SequenceProgress } from '../../lib/progress/storySequenceProgress';
 import { getDetectiveProgress, type DetectiveProgress } from '../../lib/progress/storyDetectiveProgress';
 import { getStoryForestProgress, type ForestProgress } from '../../lib/progress/storyForestProgress';
 import {getSentencePlazaProgress,type SentencePlazaProgress} from '../../lib/progress/sentencePlazaProgress';
-const KidsPassport = dynamic(() => import('../../components/rewards/KidsPassport').then((module) => module.KidsPassport), { loading: () => <div role="status" className="text-center text-sm text-sky-100 p-6">Ventra bölümü yükleniyor…</div> });
+const KidsPassport = dynamic(() => import('../../components/rewards/KidsPassport').then((module) => module.KidsPassport), { loading: ModalLoading });
 import { CosmeticArtwork } from '../../components/rewards/CosmeticArtwork';
 import { getPassport } from '../../lib/rewards/economyRepository';
 import { COSMETICS,type CosmeticId } from '../../lib/rewards/economyEngine';
 import { soundService } from '../../lib/audio/SoundService';
 import { AvatarPortrait } from '../../components/profile/AvatarPortrait';
-const AudioSettingsPanel = dynamic(() => import('../../components/audio/AudioSettingsPanel').then((module) => module.AudioSettingsPanel), { loading: () => <div role="status" className="text-center text-sm text-sky-100 p-6">Ventra bölümü yükleniyor…</div> });
+const AudioSettingsPanel = dynamic(() => import('../../components/audio/AudioSettingsPanel').then((module) => module.AudioSettingsPanel), { loading: ModalLoading });
 import { EventBus, setWorldInputLocked } from '../../lib/game/EventBus';
 import {loadJourneySnapshot,buildJourneyViewModel} from '../../lib/learning/englishCourseJourney';
 import {islandHomeStates,nextStepFrom,type HomeJourney,type IslandProgressRead} from '../../lib/home/kidsHomeModel';
@@ -810,7 +813,7 @@ export default function VentraKidsWorldPage() {
 
       {/* 7. TOAST MESAJI */}
       {toastMessage && (
-        <div className="absolute bottom-24 md:bottom-28 left-1/2 transform -translate-x-1/2 z-50 bg-slate-900/95 border border-sky-500/60 text-white text-xs md:text-sm font-semibold px-4 py-2.5 rounded-2xl shadow-xl shadow-black/50 animate-bounce pointer-events-none text-center max-w-[90vw]">
+        <div role="status" className="kids-toast absolute bottom-24 md:bottom-28 left-1/2 transform -translate-x-1/2 z-50 pointer-events-none text-center max-w-[90vw]">
           {toastMessage}
         </div>
       )}

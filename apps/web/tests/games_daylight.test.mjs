@@ -122,3 +122,24 @@ test('Result cards keep their buttons reachable and show clean, readable art',()
  assert.match(read('activities/color-grove-premium.css'),/\.cg-review-chip\{[^}]*background:#e6f6ee;[^}]*color:#17604c/);
  assert.match(read('activities/garden-games-day.css'),/body \.cg-shell \.cg-quiz-panel\{[^}]*background:rgba\(255,253,246,\.78\)/);
 });
+
+test('Loading, error, album and toast screens live in the daylight too',()=>{
+ const src=f=>fs.readFileSync(new URL('../src/'+f,import.meta.url),'utf8').replace(/\r\n/g,'\n');
+ const dark=/bg-(slate|emerald|teal|rose)-9[05]0|bg-\[#0b3649\]|bg-\[#103b47\]|text-sky-100|bg-black\/20/;
+ // full-screen states: one shared daylight screen (role=status / role=alert, one gold way on)
+ const state=read('StateScreen.tsx');
+ assert.match(state,/role=\{kind==='error'\?'alert':'status'\}/);
+ assert.match(read('state-screen.css'),/\.ventra-state-btn\{[^}]*background:linear-gradient\(180deg,#ffd968,#ffbd2e\)/);
+ const modal=read('LearningPathModal.tsx');
+ assert.doesNotMatch(modal,dark,'LearningPathModal states are daylight');
+ assert.equal((modal.match(/<StateScreen kind="error"/g)||[]).length,6,'six garden progress errors');
+ const page=src('app/kids/page.tsx');
+ assert.doesNotMatch(page,/bg-slate-9[05]0|text-sky-100/,'kids page loaders and toast are daylight');
+ assert.match(page,/function ModalLoading\(\)\{return <div role="status" className="kids-loading-pill">/,'small windows: a quiet pill, no full-screen flash');
+ assert.match(page,/className="kids-toast /);
+ // in-game notes, the album and the quiz panels
+ for(const file of ['activities/AnimalMeadowAdventure.tsx','activities/ColorGroveAdventure.tsx'])assert.doesNotMatch(read(file),dark,file);
+ assert.match(read('activities/AnimalMeadowAdventure.tsx'),/className="am-album mb-4 rounded-3xl border-2 border-white bg-\[#fffdf8\]/);
+ assert.match(read('activities/garden-games-day.css'),/body :is\(\.fm-screen \.fm-error,\.fv-screen \.fv-error,\.tp-screen \.tp-error\)\{display:flex;/);
+ assert.match(read('island/island-home.css'),/\.ih-alert button\{[^}]*background:linear-gradient\(180deg,#ffd968,#ffbd2e\)/);
+});

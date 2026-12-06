@@ -61,3 +61,12 @@ body .tp-screen :is(.tp-scene-label,.tp6-scene-label) :is(strong,small,span){col
 body .fm-screen .fm-scenery:has(+ .fm-workshop .gf-result),
 body .fv-screen .fv-scene:has(+ .fv-panel .gf-result),
 body .tp-screen .tp-scenery:has(+ .tp-workbench .gf-result){display:none}
+
+/* Error and loading notes inside Lezzet Pazarı, Aile Köyü and Keşif Tapınağı: the same
+ * centred card as the other garden games (not a flat strip with an underlined link),
+ * and loading text that reads on cream. */
+body :is(.fm-screen .fm-error,.fv-screen .fv-error,.tp-screen .tp-error){display:flex;flex-direction:column;align-items:center;gap:12px;
+ box-sizing:border-box;width:min(100%,440px);margin:18px auto;padding:20px 22px;border:2px solid #f6c9c4;border-radius:22px;
+ background:#fff4f2;color:#7a2f35;font-size:15px;font-weight:800;line-height:1.4;text-align:center;box-shadow:0 10px 24px rgba(122,47,53,.1)}
+body :is(.fm-screen .fm-error,.fv-screen .fv-error,.tp-screen .tp-error) button{margin:0;text-decoration:none}
+body :is(.fm-screen .fm-loading,.fv-screen .fv-loading,.tp-screen .tp-loading){color:#4c7268;font-weight:850}

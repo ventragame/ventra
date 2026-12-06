@@ -320,13 +320,13 @@ export const ColorGroveAdventure: React.FC<Props> = ({ progress, onBack, onSave,
               disabled: saving, onSelect: () => { if (!locked) reset(order); } };
           })}/>
 
-        {loadError && <div role="alert" className="mx-auto max-w-md space-y-3 rounded-2xl border border-rose-300/40 bg-rose-950 p-5 text-center">
+        {loadError && <div role="alert" className="mx-auto max-w-md space-y-3 rounded-2xl border-2 border-rose-200 bg-rose-50 p-5 text-center font-bold text-rose-900">
           <p>Görev planı yüklenemedi. İlerlemen silinmedi.</p>
           <button type="button" onClick={() => reset(step)} className="gf-btn gf-btn--primary">Yeniden Dene</button>
         </div>}
         {!loadError && !activePlan && !complete && <div role="status" className="p-6 text-center">Yeni macera hazırlanıyor…</div>}
         {!loadError && invalidPlan && (
-          <div role="alert" className="mx-auto max-w-md rounded-2xl border border-amber-300/50 bg-slate-950/70 p-5 text-center">
+          <div role="alert" className="mx-auto max-w-md rounded-2xl border-2 border-amber-200 bg-amber-50 p-5 text-center font-bold text-amber-900">
             <p className="mb-4 text-sm">Görev soruları yüklenemedi. Oyuncu kayıtların korunuyor.</p>
             <button type="button" onClick={() => reset(step)} className="gf-btn gf-btn--primary">
               Görevi Yeniden Yükle
@@ -371,7 +371,7 @@ export const ColorGroveAdventure: React.FC<Props> = ({ progress, onBack, onSave,
               discoveredIds={discovered} freshIds={activePlan.freshColorIds}
               disabled={saving} onChoose={explore}
             />
-            {speechError&&<p className="mb-2 rounded-xl border border-amber-300/50 bg-amber-900/60 p-2 text-xs text-amber-100" role="status">
+            {speechError&&<p className="mb-2 rounded-xl border border-amber-200 bg-amber-50 p-2 text-xs font-bold text-amber-900" role="status">
               İngilizce ses oynatılamadı. Cihazın İngilizce ses paketini kontrol et; keşfe devam edebilirsin.
             </p>}
             <p className="sr-only">
@@ -385,13 +385,13 @@ export const ColorGroveAdventure: React.FC<Props> = ({ progress, onBack, onSave,
             </p>
           </section>
         ) : currentQuestion ? (
-          <section className="cg-quiz-panel mx-auto max-w-4xl rounded-3xl border border-white/20 bg-slate-950/20 p-3 sm:p-6">
+          <section className="cg-quiz-panel mx-auto max-w-4xl rounded-3xl border border-white bg-[#fffdf8]/80 p-3 sm:p-6">
             <div className="cg-mission-top mb-3 flex items-center justify-between gap-2 text-sm font-bold text-lime-100">
               <span>🪄 Lumi’nin Görevi</span>
               <span className="cg-quest-meta">{activePlan.reviewColorIds.length > 0 && <span className="cg-review-chip">🔁 Hatırlama<span className="sr-only">: {activePlan.reviewColorIds.length} renk daha pekiştiriliyor</span></span>}
               </span>
             </div>
-            <div className="cg-mission-prompt my-4 rounded-2xl border border-white/20 bg-[#103b47]/90 p-3 text-center sm:p-4">
+            <div className="cg-mission-prompt my-4 rounded-2xl border border-white bg-[#fffdf8] p-3 text-center sm:p-4">
               <div className="cg-prompt-copy">
               <h2 ref={questionHeading} tabIndex={-1} lang={step === 3 ? 'en' : undefined} className="text-xl font-black tracking-wide sm:text-2xl">
                 {getColorInstruction(currentQuestion.target, step, englishLevel).title}
@@ -420,7 +420,7 @@ export const ColorGroveAdventure: React.FC<Props> = ({ progress, onBack, onSave,
                 </div>
               )}
             </div>
-            {speechError && <p role="status" className="mb-2 rounded-xl border border-amber-300/40 bg-amber-900/40 px-3 py-2 text-xs text-amber-100">
+            {speechError && <p role="status" className="mb-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900">
               İngilizce ses oynatılamadı; cihazın ses paketini kontrol et. Soruları yazılı olarak cevaplayabilirsin.
             </p>}
             <MobileColorGroveWorld
