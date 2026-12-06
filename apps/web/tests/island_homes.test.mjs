@@ -124,8 +124,8 @@ test('The shared home is touch-friendly, keyboard-reachable and calm for reduced
   assert.ok(read('src/components/learning/island/island-palette.css').includes(':is(.ih-root,.gf-theme)[data-island="'+id+'"]{'),id+' keeps its own palette');
  // Kids home V2: island HOME pages share the archipelago's daylight; each keeps its own tint.
  const palette=read('src/components/learning/island/island-palette.css');
- for(const id of ['sentence','harbor','writing','academy'])
-  assert.ok(new RegExp('\\.ih-root\\[data-island="'+id+'"\\]\\{[^}]*--ih-card:#fffdf8').test(palette),id+' home is daylight');
+ for(const id of ['sentence','harbor','writing','academy','garden'])
+  assert.ok(new RegExp(':is\\(\\.ih-root,\\.gf-theme\\)\\[data-island="'+id+'"\\]\\{[^}]*--ih-card:#fffdf8').test(palette),id+' home and games are daylight');
  assert.doesNotMatch(css,/\.ih-hero-scrim\{[^}]*#071a2e/,'no dark scrim over the painted scene');
  assert.match(css,/\.ih-hero-copy\{[^}]*background:rgba\(255,253,246,\.95\)/,'the hero copy sits on a cream panel');
  assert.doesNotMatch(css,/font-size:(?:[0-9]|1[01])px/,'no text below 12 px');

@@ -25,6 +25,7 @@ import './sentence-clarity-v3.css';
 import './sentence-plaza-scenes-v6.css';
 import './sentence-plaza-learning-v7.css';
 import './sentence-plaza-friends-v9.css';
+import './sentence-plaza-day.css';
 import {gradeLevelLabel} from '@/lib/learning/gradeLabel';
 import {IslandHome} from '../island/IslandHome';
 import {GameTopBar,GameStepRail,GameResult} from '../game/GameFrame';

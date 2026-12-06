@@ -417,7 +417,7 @@ export function WritingWorkshopAdventure({profileId,englishLevel,gradeLevel,onBa
       onChange={event=>setCreative(event.target.value)}/>
      <small>Bu not sadece şu ekranda görünür; kaydedilmez veya paylaşılmaz.</small>
     </div>
-    {chapter===WORKSHOP_CHAPTERS.length&&<GameFinale tone="dark" title="Yazı Atölyesi tamamlandı!"
+    {chapter===WORKSHOP_CHAPTERS.length&&<GameFinale title="Yazı Atölyesi tamamlandı!"
      detail="İlk harflerden küçük hikâyelere, beş bölümün hepsinde İngilizce yazdın."/>}
    </GameResult>}
   </main>

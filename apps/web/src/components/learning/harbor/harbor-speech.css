@@ -1,11 +1,11 @@
-.harbor-root{position:fixed;inset:0;z-index:82;display:flex;flex-direction:column;overflow:hidden;background:#082444;color:#fff;font-family:inherit}
-.harbor-main{position:relative;overflow-y:auto;flex:1;overscroll-behavior:contain;padding:clamp(12px,2.3vw,26px);background:linear-gradient(170deg,#0f6082,#155184 46%,#173367)}
+.harbor-root{position:fixed;inset:0;z-index:82;display:flex;flex-direction:column;overflow:hidden;background:#d8f6f2;color:#0f3b56;font-family:inherit}
+.harbor-main{position:relative;overflow-y:auto;flex:1;overscroll-behavior:contain;padding:clamp(12px,2.3vw,26px);background:radial-gradient(circle at 12% 4%,#ffffffc0,transparent 38%),radial-gradient(circle at 92% 30%,#fff1b880,transparent 40%),linear-gradient(168deg,#c3e8ff,#d8f6f2 55%,#fff0d2)}
 .harbor-cover{position:absolute;inset:0 0 auto;height:290px;background:linear-gradient(to bottom,transparent,#0d578433),url('/assets/kids-islands/speaking_harbor.webp') center 44% / cover no-repeat;opacity:.23;pointer-events:none}
 .harbor-intro,.harbor-stage,.harbor-talk,.harbor-episode-grid,.hp-quest-rail{position:relative;z-index:1;max-width:1020px;margin-left:auto;margin-right:auto}
 .harbor-intro{text-align:center;max-width:740px;margin:12px auto 26px;padding:10px}
-.harbor-intro>span{font-size:12px;letter-spacing:.12em;color:#fff0b7;font-weight:950}
+.harbor-intro>span{font-size:12px;letter-spacing:.12em;color:#0a7799;font-weight:950}
 .harbor-intro h2{font-weight:950;font-size:clamp(24px,3.8vw,42px);line-height:1.2;margin:10px 0}
-.harbor-intro p{font-size:clamp(13px,1.9vw,17px);color:#e9f8ff;line-height:1.65}
+.harbor-intro p{font-size:clamp(13px,1.9vw,17px);color:#44708a;line-height:1.65}
 .harbor-episode-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .harbor-episode-card{position:relative;min-width:0;min-height:228px;display:flex;flex-direction:column;align-items:center;gap:8px;border:2px solid #daffed80;background:linear-gradient(155deg,#e7faff23,#051f58ba);box-shadow:0 8px 19px #04132e67;border-radius:25px;padding:20px 8px 14px;text-align:center;transition:transform .2s,border-color .2s}
 .harbor-episode-card:not(:disabled):hover{transform:translateY(-5px);border-color:#fbffc6}
@@ -16,25 +16,25 @@
 .harbor-stage{display:flex;align-items:center;justify-content:center;gap:22px;max-width:800px;min-height:220px;padding:15px;border-radius:30px;background:linear-gradient(140deg,#7bd7d84f,#152568b5);border:2px solid #bafefa6f}
 .harbor-captain{position:relative;display:grid;place-items:center;min-width:145px;min-height:165px;background:radial-gradient(ellipse,#c1f9ff80,transparent 75%);font-size:100px}
 .harbor-stage-icon{position:absolute;right:-4px;top:1px;font-size:43px;filter:drop-shadow(0 3px 6px #194b65)}
-.harbor-bubble{border-radius:25px 25px 25px 4px;background:#effdff;color:#164468;min-width:0;max-width:460px;padding:20px 23px;box-shadow:0 10px 22px #031a405e}
+.harbor-bubble{border-radius:25px 25px 25px 4px;background:#effdff;color:#164468;min-width:0;max-width:460px;padding:20px 23px;box-shadow:0 10px 22px rgba(28,62,104,.2)}
 .harbor-bubble small{font-size:12px;color:#277fa2;font-weight:950;letter-spacing:.1em}
 .harbor-bubble h2{font-size:clamp(20px,3vw,32px);font-weight:950;margin:8px 0 15px}
 .harbor-listen{padding:11px 15px;border-radius:13px;background:#c6eaff;color:#125078;font-weight:900;border:1px solid #6fb7dd}
-.harbor-talk{margin-top:14px;max-width:800px;background:#081e4bd9;border:1px solid #b9dded6a;border-radius:27px;padding:clamp(12px,2vw,22px)}
-.harbor-talk-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.harbor-talk-title strong{font-size:19px}.harbor-talk-title span{font-size:12px;color:#ceeffe}
+.harbor-talk{margin-top:14px;max-width:800px;background:rgba(255,253,246,.95);border:2px solid #fff;border-radius:27px;padding:clamp(12px,2vw,22px)}
+.harbor-talk-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.harbor-talk-title strong{font-size:19px}.harbor-talk-title span{font-size:12px;color:#44708a}
 .harbor-answer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.harbor-answer{min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:9px;border-radius:16px;border:2px solid #a9e8ee80;background:#eaffff14;font-weight:800;text-align:center;line-height:1.4}
+.harbor-answer{min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:9px;border-radius:16px;border:2px solid #d6ecf2;background:#fff;color:#0f3b56;font-weight:800;text-align:center;line-height:1.4}
 .harbor-answer span{background:#d5f5e5;color:#19495f;width:25px;height:25px;border-radius:9px;display:grid;place-items:center;font-size:12px}
-.harbor-answer:not(:disabled):hover{background:#eaffff30;border-color:#fcf2ac}.harbor-answer:disabled{opacity:.6}
+.harbor-answer:not(:disabled):hover{background:#f4fcff;border-color:#7fd3ee}.harbor-answer:disabled{opacity:.6}
 .harbor-microphone{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px}
-.harbor-microphone small{flex:1 1 195px;color:#cde7fa;font-size:12px}
+.harbor-microphone small{flex:1 1 195px;color:#44708a;font-size:12px}
 .harbor-mic-button{background:linear-gradient(120deg,#baffac,#81e0ef);color:#103e50;font-weight:950;min-height:49px;padding:11px 18px;border-radius:16px;box-shadow:0 5px 0 #205d73}
-.harbor-mic-button:disabled{opacity:.63}.harbor-stop{border:1px solid #f8c8b4;border-radius:12px;padding:12px;color:#fdd2bd}
-.harbor-download{margin:12px auto 0;display:block;color:#fff5ad;text-decoration:underline;font-size:12px}
-.harbor-feedback{min-height:32px;text-align:center;margin:10px 0;color:#e8f6b7;font-weight:850;font-size:13px}
-.harbor-error{border:1px solid #f6a1ab;padding:12px;border-radius:13px;color:#ffe0de;font-size:12px}.harbor-error button{display:block;margin:8px auto;min-height:44px;padding:8px 18px;border-radius:12px;border:1px solid #ffd2cf;background:#ffffff1f;font-weight:900;text-decoration:none;touch-action:manipulation}.harbor-error button:disabled{opacity:.6}
-.harbor-footer{padding:8px 14px;text-align:center;background:#061934;color:#b4dce9;font-size:12px}
-.harbor-root button:focus-visible{outline:3px solid #fff4a6;outline-offset:3px}
+.harbor-mic-button:disabled{opacity:.63}.harbor-stop{border:1.5px solid #f3b99c;border-radius:12px;padding:12px;color:#9a3d14;background:#fff4ec}
+.harbor-download{margin:12px auto 0;display:block;color:#0a7799;text-decoration:underline;font-size:12px}
+.harbor-feedback{min-height:32px;text-align:center;margin:10px 0;color:#1f7a55;font-weight:850;font-size:13px}
+.harbor-error{border:1.5px solid #f3b3ab;background:#fff1ee;padding:12px;border-radius:13px;color:#8a2b1c;font-size:12px}.harbor-error button{display:block;margin:8px auto;min-height:44px;padding:8px 18px;border-radius:12px;border:1.5px solid #f3b3ab;background:#fff;color:#8a2b1c;font-weight:900;text-decoration:none;touch-action:manipulation}.harbor-error button:disabled{opacity:.6}
+.harbor-footer{padding:8px 14px;text-align:center;background:rgba(255,255,255,.7);border-top:1px solid #fff;color:#44708a;font-size:12px}
+.harbor-root button:focus-visible{outline:4px solid #0a7799;outline-offset:3px}
 @media(max-width:850px){.harbor-episode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.harbor-episode-card{min-height:183px}.harbor-episode-icon{width:58px;height:58px;font-size:31px}}
 @media(max-width:560px){.harbor-cover{background-image:linear-gradient(to bottom,transparent,#0d578433),url('/assets/kids-islands/speaking_harbor_mobile.webp')}.harbor-stage{min-height:155px;gap:5px;padding:10px}.harbor-captain{min-width:96px;min-height:116px;font-size:69px}.harbor-stage-icon{font-size:26px}.harbor-bubble{padding:12px 10px;border-radius:17px}.harbor-bubble h2{font-size:17px;margin:6px 0}.harbor-listen{padding:8px;font-size:12px}.harbor-answer-grid{grid-template-columns:1fr}.harbor-answer{flex-direction:row;min-height:48px;justify-content:flex-start;padding:10px;text-align:left;font-size:13px}.harbor-talk-title{flex-direction:column;align-items:flex-start}.harbor-root .harbor-intro{margin-top:4px}.harbor-episode-grid{gap:10px}.harbor-episode-card{min-height:170px;padding:13px 7px}.harbor-episode-icon{width:53px;height:53px}}
 @media(prefers-reduced-motion:reduce){.harbor-root *{animation:none!important;transition:none!important}}
@@ -42,10 +42,10 @@
 /* Voice diagnostics: a microphone is not the same as a recognizer.
    These controls remain readable on small screens and without animations. */
 .harbor-mic-test,.harbor-recheck{border:1px solid #b2e7ec92;border-radius:14px;
- color:#d9f9ff;background:#0a5772a3;font-size:12px;font-weight:850;
+ color:#0f3b56;background:#ffffffd9;font-size:12px;font-weight:850;
  padding:12px 15px;min-height:44px}
 .harbor-mic-test:not(:disabled):hover,.harbor-recheck:not(:disabled):hover{
- border-color:#fff4b2;background:#14718c}
+ border-color:#7fd3ee;background:#e3f6fd}
 .harbor-recheck{margin:12px auto 0;display:block}
 .harbor-mic-live{position:relative;text-align:center;max-width:590px;
  margin:12px auto 0;padding:12px 14px;font-size:13px;font-weight:900;
@@ -57,7 +57,7 @@
 .harbor-model-progress progress::-webkit-progress-bar{background:#bfeee6;border-radius:999px}
 .harbor-model-progress progress::-webkit-progress-value{background:linear-gradient(90deg,#14718c,#2fb59a);border-radius:999px}
 .harbor-model-progress progress::-moz-progress-bar{background:linear-gradient(90deg,#14718c,#2fb59a);border-radius:999px}
-.harbor-model-progress small{font-size:12px;font-weight:700;color:#e9fbff;line-height:1.35}
+.harbor-model-progress small{font-size:12px;font-weight:700;color:#44708a;line-height:1.35}
 .harbor-mic-test:focus-visible,.harbor-recheck:focus-visible{
  outline:3px solid #fff1ae;outline-offset:2px}
 @media(max-width:560px){.harbor-microphone{flex-direction:column}
@@ -65,14 +65,14 @@
  .harbor-mic-live{font-size:12px}
  .harbor-mic-test,.harbor-recheck{width:100%}}
 
-.harbor-child-caption{font-size:13px!important;line-height:1.5;color:#ddf8e2!important;flex:1 1 190px!important}
+.harbor-child-caption{font-size:13px!important;line-height:1.5;color:#44708a!important;flex:1 1 190px!important}
 
 /* Guidance only when the current speech mode cannot evaluate English words.
    Never overlay the game stage or hide the always-available tap choices. */
 .harbor-speech-help{max-width:720px;margin:12px auto 0;padding:12px 16px;
  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;
- background:#103e60;border:1px solid #b7e2f190;border-radius:18px;
- box-shadow:0 7px 18px #00172c60;color:#edfaff}
+ background:rgba(255,253,246,.95);border:2px solid #fff;border-radius:18px;
+ box-shadow:0 7px 18px rgba(28,62,104,.16);color:#0f3b56}
 .harbor-speech-help p{flex:1 1 260px;margin:0;font-size:12px;line-height:1.65}
 .harbor-speech-help button{border:1px solid #aef5d4;
  border-radius:13px;background:#c9f4dd;color:#114d4f;font-weight:900;
@@ -87,28 +87,28 @@
 
 /* Parent-only speech settings live in an accessible, mobile-safe overlay. */
 .harbor-adult-entry{display:flex;justify-content:center;margin:16px auto 6px}
-.harbor-adult-open,.harbor-adult-help{min-height:44px;padding:10px 16px;border:1px solid #a8e7df8a;border-radius:14px;background:#0d4563;color:#ecfffb;font-size:12px;font-weight:850}
+.harbor-adult-open,.harbor-adult-help{min-height:44px;padding:10px 16px;border:1.5px solid #fff;border-radius:14px;background:#ffffffd9;color:#0f3b56;font-size:12px;font-weight:850}
 .harbor-adult-help{display:block;margin:12px auto 0}
 .harbor-adult-open:focus-visible,.harbor-adult-help:focus-visible{outline:3px solid #fff0b5;outline-offset:3px}
-.harbor-adult-overlay{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:16px;background:#04182def;backdrop-filter:blur(9px);overscroll-behavior:contain}
-.harbor-adult-dialog{width:min(100%,720px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;padding:clamp(18px,4vw,28px);display:flex;flex-direction:column;gap:16px;border:1px solid #9ddbd280;border-radius:26px;background:linear-gradient(155deg,#104461,#061e36);box-shadow:0 22px 80px #00101db8;color:#f1fdf9}
+.harbor-adult-overlay{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:16px;background:rgba(214,238,248,.86);backdrop-filter:blur(9px);overscroll-behavior:contain}
+.harbor-adult-dialog{width:min(100%,720px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;padding:clamp(18px,4vw,28px);display:flex;flex-direction:column;gap:16px;border:2px solid #fff;border-radius:26px;background:linear-gradient(180deg,#fffdf8,#eef8fb);box-shadow:0 22px 60px rgba(20,50,90,.3);color:#0f3b56}
 .harbor-adult-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .harbor-adult-header small{font-size:12px;color:#9defd0;font-weight:950;letter-spacing:.12em}
 .harbor-adult-header h2{font-size:clamp(20px,3vw,27px);font-weight:950;margin:5px 0}
-.harbor-adult-header p,.harbor-adult-card p{font-size:13px;line-height:1.65;color:#d5edee}
-.harbor-adult-close{flex:none;min-width:44px;min-height:44px;border-radius:14px;background:#ffffff1a;border:1px solid #bbf5ea76;font-size:23px;color:#fff}
+.harbor-adult-header p,.harbor-adult-card p{font-size:13px;line-height:1.65;color:#44708a}
+.harbor-adult-close{flex:none;min-width:44px;min-height:44px;border-radius:14px;background:#fff;border:1.5px solid #d6ecf2;font-size:23px;color:#0f3b56}
 .harbor-adult-card{display:flex;flex-direction:column;gap:11px;border:1px solid #b0e4da50;border-radius:19px;background:#ffffff0d;padding:16px}
-.harbor-adult-card h3{font-size:16px;font-weight:950;color:#effff2}
+.harbor-adult-card h3{font-size:16px;font-weight:950;color:#0f3b56}
 .harbor-adult-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .harbor-adult-actions button,.harbor-adult-server button{min-height:48px;padding:10px 14px;background:linear-gradient(125deg,#d3ffe5,#a9e5f2);border:1px solid #c4ecec;border-radius:14px;font-size:13px;font-weight:900;color:#073c4d}
-.harbor-adult-server{background:#eed89b18;border-color:#ffe4a07b}
+.harbor-adult-server{background:#fff7e0;border-color:#ffe08a}
 .harbor-adult-server button{width:100%;background:#fff1c7}
 .harbor-adult-dialog button:disabled{opacity:.55;cursor:not-allowed}
 .harbor-adult-status{border-left:3px solid #b6f6d7;padding:9px 12px;background:#ffffff12}
-.harbor-adult-technical{padding:12px;border-radius:14px;border:1px solid #bbddec6b;background:#041b2a}
+.harbor-adult-technical{padding:12px;border-radius:14px;border:1.5px solid #d6ecf2;background:#f3f9fc}
 .harbor-adult-technical summary{display:flex;align-items:center;min-height:42px;cursor:pointer;font-size:13px;font-weight:850}
-.harbor-adult-technical p,.harbor-adult-note{font-size:12px;color:#d3e8e8;line-height:1.55}
-.harbor-adult-technical code{display:block;margin-top:10px;overflow-wrap:anywhere;white-space:pre-wrap;background:#001122;padding:12px;border-radius:10px;font-size:12px;color:#c9f7e8}
+.harbor-adult-technical p,.harbor-adult-note{font-size:12px;color:#44708a;line-height:1.55}
+.harbor-adult-technical code{display:block;margin-top:10px;overflow-wrap:anywhere;white-space:pre-wrap;background:#e9f3f8;padding:12px;border-radius:10px;font-size:12px;color:#0f3b56}
 .harbor-adult-dialog button:focus-visible,.harbor-adult-technical summary:focus-visible{outline:3px solid #fff4b5;outline-offset:3px}
 @media(max-width:560px){.harbor-adult-overlay{align-items:end;padding:0}.harbor-adult-dialog{width:100%;max-height:calc(100dvh - 8px);border-radius:22px 22px 0 0;padding:18px 15px max(18px,env(safe-area-inset-bottom))}.harbor-adult-actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.harbor-adult-overlay{backdrop-filter:none}}

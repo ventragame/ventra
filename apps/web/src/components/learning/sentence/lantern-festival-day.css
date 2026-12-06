@@ -1,0 +1,52 @@
+/* Kids home V2 (2026-12-06): Fener Festivali (Cümle Meydanı mission 6) in the
+ * island's daylight. The painted night scene stays a night scene (the story
+ * lights it up); only the page and panels around it turn to daylight.
+ * Colour only; loaded last by LanternFestivalAdventure. */
+.lf-root{--lf-gold:#a86400;--lf-mint:#1b7d63;color:#2f2a5c;
+ background:radial-gradient(circle at 12% 4%,#ffffffc0,transparent 38%),radial-gradient(circle at 92% 30%,#ffd6ec8a,transparent 40%),
+  linear-gradient(168deg,#e2dbff,#f8e1f1 55%,#ffeedd)}
+.lf-root .lf-eyebrow{color:#6f52d9}
+.lf-root .lf-intro{border:2px solid #fff;box-shadow:0 14px 30px rgba(28,62,104,.16);
+ background:linear-gradient(90deg,rgba(255,253,246,.97) 0%,rgba(255,253,246,.9) 62%,rgba(255,253,246,.55) 100%)}
+.lf-root .lf-intro h2{color:#2f2a5c;text-shadow:none}
+.lf-root .lf-intro p{color:#5f5a8a}
+.lf-root .lf-intro-duration{border:1.5px solid #fff;background:#fff6dc;color:#7a4a00}
+.lf-root .lf-world{border:3px solid #fff;box-shadow:0 8px 0 #d9cff7,0 18px 34px rgba(28,62,104,.22)}
+.lf-root .lf-hotspot{background:rgba(255,255,255,.93);border-color:#fff;color:#2f2a5c;box-shadow:0 6px 18px rgba(10,20,50,.34),0 0 20px rgba(255,222,170,.6)}
+.lf-root .lf-hotspot[data-selected=true]{background:#e6f8ee;border-color:#7fd8a6;color:#145c3b}
+.lf-root .lf-scene-footer{background:rgba(255,253,246,.96);border-top:1px solid #fff;color:#2f2a5c}
+.lf-root .lf-scene-footer>span:first-child{color:#6f52d9}
+.lf-root .lf-panel{border:2px solid #fff;background:rgba(255,253,246,.95);color:#2f2a5c;box-shadow:0 14px 30px rgba(28,62,104,.16)}
+.lf-root .lf-panel h2{color:#2f2a5c;text-shadow:none}
+.lf-root .lf-panel p{color:#5f5a8a}
+.lf-root .lf-teacher{background:#fff8e8;border-color:#ffe2b0;color:#2f2a5c}
+.lf-root .lf-teacher span{color:#2f2a5c}
+.lf-root .lf-teacher small{color:#5f5a8a}
+.lf-root :is(.lf-stats>div,.lf-result-grid>div){background:#f6f2ff;border-color:#fff;color:#5f5a8a}
+.lf-root :is(.lf-stats,.lf-result-grid) strong{color:#6f52d9}
+.lf-root .lf-small{color:#5f5a8a!important}
+.lf-root .lf-status h2{color:#2f2a5c;text-shadow:none}
+.lf-root .lf-status p{color:#5f5a8a}
+.lf-root .lf-cue-wrap{background:#fff8e8;border-color:#ffe2b0;color:#2f2a5c}
+.lf-root .lf-cue{color:#2f2a5c}
+.lf-root .lf-cue-wrap p{color:#5f5a8a}
+.lf-root .lf-choice-block{background:#f6f2ff;border-color:#e7e0fb;color:#2f2a5c}
+.lf-root .lf-choice-block>strong{color:#6f52d9}
+.lf-root .lf-color-choice{background:#fff;border-color:#e3dcf8;color:#2f2a5c;box-shadow:0 4px 0 #d9cff7}
+.lf-root .lf-color-choice:hover:not(:disabled){border-color:#b39cff}
+.lf-root .lf-animal-choice{background:#fff;border-color:#e3dcf8;color:#2f2a5c}
+.lf-root .lf-animal-choice:hover:not(:disabled){border-color:#b39cff;filter:none}
+.lf-root .lf-instruction{border-color:#d9cff7;background:#fff;color:#5f5a8a}
+.lf-root .lf-builder{border:1.5px solid #e7e0fb;background:#f6f2ff}
+.lf-root .lf-builder-head{color:#5f5a8a}
+.lf-root .lf-slot{border:2px dashed #cbbdf4;background:#fff;color:#5f5a8a}
+.lf-root .lf-slot[data-error=true]{border-color:#f3b3ab;background:#fff1ee;color:#8a2b1c}
+.lf-root .lf-tile{border:2px solid #fff1ba;background:linear-gradient(145deg,#fffaf0,#f1ecff);color:#2f2a5c;box-shadow:0 4px 0 #d9cff7}
+.lf-root .lf-message{border:1.5px solid #b6e6c9;background:#e9f8ef;color:#145c3b}
+.lf-root .lf-message[data-error=true]{background:#fff1ee;border-color:#f3b3ab;color:#8a2b1c}
+.lf-root .lf-success{border:1.5px solid #9fe0bd;background:#e6f8ee;color:#145c3b}
+.lf-root .lf-place{background:#fff;border-color:#e3dcf8;color:#2f2a5c;box-shadow:0 4px 12px rgba(28,62,104,.14)}
+.lf-root .lf-place[data-selected=true]{background:#e6f8ee;border-color:#7fd8a6;color:#145c3b}
+.lf-root .lf-compact-help{background:#f6f2ff;color:#5f5a8a}
+.lf-root :is(button,summary,a):focus-visible{outline:4px solid #6f52d9;outline-offset:3px}
+.lf-root .lf-teacher strong{color:#a86400}

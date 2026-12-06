@@ -128,17 +128,17 @@ test('Every game closes its last chapter with the shared finale, only when the g
   'story/StoryForestAdventure.tsx':/\{episode===6&&<GameFinale /,
   'story/StorySequenceAdventure.tsx':/\{episode===6&&<GameFinale /,
   'story/StoryDetectiveAdventure.tsx':/\{chapter\.episode===6&&<GameFinale /,
-  'harbor/HarborSpeechAdventure.tsx':/\{episode===HARBOR_EPISODES\.length&&<GameFinale tone="dark" /,
-  'writing/WritingWorkshopAdventure.tsx':/\{chapter===WORKSHOP_CHAPTERS\.length&&<GameFinale tone="dark" /,
-  'academy/AcademyAdventure.tsx':/\{!reviewSkill&&zone===ACADEMY_ZONES\.length&&<GameFinale tone="dark" /,
+  'harbor/HarborSpeechAdventure.tsx':/\{episode===HARBOR_EPISODES\.length&&<GameFinale /,
+  'writing/WritingWorkshopAdventure.tsx':/\{chapter===WORKSHOP_CHAPTERS\.length&&<GameFinale /,
+  'academy/AcademyAdventure.tsx':/\{!reviewSkill&&zone===ACADEMY_ZONES\.length&&<GameFinale /,
   'alphabet/AlphabetGroveAdventure.tsx':/\{progress\.completed>=ALPHABET_TOTAL_LESSONS&&<GameFinale /,
   'themes/ThemeTownAdventure.tsx':/\{progress\.completed>=progress\.total&&<GameFinale /,
   'activities/FoodMarketAdventure.tsx':/\{aisle==='cafe'&&stage===5&&<GameFinale /,
-  'activities/FamilyVillageAdventure.tsx':/\{district==='routines'&&stage===5&&<GameFinale tone="dark" /,
+  'activities/FamilyVillageAdventure.tsx':/\{district==='routines'&&stage===5&&<GameFinale /,
   'activities/TempleAdventure.tsx':/\{chamber==='crown'&&stage===5&&<GameFinale /,
-  'activities/ColorGroveAdventure.tsx':/\{step === 3 && <GameFinale tone="dark" /,
-  'activities/AnimalMeadowAdventure.tsx':/\{stage===5&&<GameFinale tone="dark" /,
-  'sentence/LanternFestivalAdventure.tsx':/<GameFinale tone="dark" title="Cümle Meydanı tamamlandı!"/
+  'activities/ColorGroveAdventure.tsx':/\{step === 3 && <GameFinale /,
+  'activities/AnimalMeadowAdventure.tsx':/\{stage===5&&<GameFinale /,
+  'sentence/LanternFestivalAdventure.tsx':/<GameFinale title="Cümle Meydanı tamamlandı!"/
  };
  for(const [file,pattern] of Object.entries(games)){
   const code=src('components/learning/'+file);

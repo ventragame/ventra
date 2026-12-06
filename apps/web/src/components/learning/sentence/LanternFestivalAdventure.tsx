@@ -19,6 +19,7 @@ import {LANTERN_CHAPTERS,LANTERN_COLORS,LANTERN_PLACES,LANTERN_ANIMALS,
  from '@/lib/learning/lanternFestivalEngine';
 import './lantern-festival.css';
 import './sentence-clarity-v3.css';
+import './lantern-festival-day.css';
 import {gradeLevelLabel} from '@/lib/learning/gradeLabel';
 import {GameFinale} from '../GameFinale';
 import {GameTopBar,GameStepRail,GameResult} from '../game/GameFrame';
@@ -348,7 +349,7 @@ export function LanternFestivalAdventure({profileId,gradeLevel,englishLevel,hist
      <button type="button" className="gf-btn gf-btn--secondary" onClick={onExit}>Cümle Meydanı’na Dön</button>
     </>}>
     <SentenceQuestReward independent={independent}/>
-    <GameFinale tone="dark" title="Cümle Meydanı tamamlandı!"
+    <GameFinale title="Cümle Meydanı tamamlandı!"
      detail="Altı görevin hepsinde İngilizce cümleler kurdun."/>
     <div className="lf-result-grid">
      <div><strong>{total}</strong>İngilizce cümle</div><div><strong>{independent}</strong>bağımsız çözüm</div>

@@ -96,5 +96,5 @@ test('HUD tools and place in the shared top bar, 12px floor, phone fill, English
  assert.match(style,/\.fm7-screen \.fm4-activity>:is\(\.fm7-answers,\.fm5-word-choices\)\{width:100%;margin-top:auto\}/);
  // The legibility floor is still imported last.
  const imports=[...code.matchAll(/^import '\.\/([^']+\.css)';/gm)].map(m=>m[1]);
- assert.deepEqual(imports.slice(-3),['garden-quest-navigation.css','food-market-premium.css','garden-child-legibility.css']);
+ assert.deepEqual(imports.slice(-4),['garden-quest-navigation.css','food-market-premium.css','garden-games-day.css','garden-child-legibility.css']);
 });

@@ -19,6 +19,7 @@ import {MAGIC_VERBS,MOVEMENT_CHAPTERS,checkMagicAction,checkMagicPlace,
  from '@/lib/learning/movementMagicEngine';
 import './movement-magic.css';
 import './sentence-clarity-v3.css';
+import './movement-magic-day.css';
 import {gradeLevelLabel} from '@/lib/learning/gradeLabel';
 import {GameTopBar,GameStepRail,GameResult} from '../game/GameFrame';
 

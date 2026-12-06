@@ -1,0 +1,48 @@
+/* Kids home V2 (2026-12-06): Hareket Büyüsü (Cümle Meydanı mission 4) in the
+ * island's daylight. Colour only; loaded last by MovementMagicAdventure. */
+.mm-root{--mm-text:#2f2a5c;--mm-gold:#a86400;--mm-teal:#1b7d63;
+ background:radial-gradient(circle at 12% 4%,#ffffffc0,transparent 38%),radial-gradient(circle at 92% 30%,#ffd6ec8a,transparent 40%),
+  linear-gradient(168deg,#e2dbff,#f8e1f1 55%,#ffeedd);color:#2f2a5c}
+.mm-root .mm-eyebrow{color:#6f52d9}
+.mm-root .mm-section-title{color:#2f2a5c;text-shadow:none}
+.mm-root .mm-section-subtitle{color:#5f5a8a}
+.mm-root .mm-progress{border:1.5px solid #fff;color:#2f2a5c;background:rgba(255,255,255,.86);box-shadow:0 6px 14px rgba(28,62,104,.12)}
+.mm-root .mm-visual{border:3px solid #fff;box-shadow:0 8px 0 #d9cff7,0 18px 34px rgba(28,62,104,.2)}
+.mm-root .mm-hotspot{background:rgba(255,255,255,.93);border-color:#fff;color:#2f2a5c;box-shadow:0 6px 16px rgba(20,50,90,.26)}
+.mm-root .mm-hotspot[data-active=true]{background:#fff6dc;border-color:#ffd25e}
+.mm-root .mm-hotspot[data-wrong=true],.mm-root .mm-hotspot[data-wrong=true]:hover:not(:disabled){background:#fff1ee;border-color:#f3b3ab;color:#8a2b1c}
+.mm-root .mm-canvas-caption{border-top:1px solid #fff;background:rgba(255,253,246,.95);color:#2f2a5c}
+.mm-root .mm-caption-pulse{color:#6f52d9}
+.mm-root .mm-caption-text{color:#5f5a8a}
+.mm-root .mm-sidebar{border:2px solid #fff;background:rgba(255,253,246,.95);color:#2f2a5c;box-shadow:0 14px 30px rgba(28,62,104,.16)}
+.mm-root .mm-sidebar h3{color:#2f2a5c}
+.mm-root .mm-sidebar p{color:#5f5a8a}
+.mm-root .mm-lesson-block{border:1.5px solid #ffe2b0;background:#fff8e8;color:#2f2a5c}
+.mm-root .mm-lesson-block span{color:#2f2a5c}
+.mm-root .mm-lesson-block small{color:#5f5a8a}
+.mm-root .mm-challenge{border:1.5px solid #e7e0fb;background:#f6f2ff;color:#2f2a5c}
+.mm-root .mm-cue{color:#2f2a5c}
+.mm-root .mm-cue-sub{color:#5f5a8a}
+.mm-root .mm-verb{border:2px solid #e3dcf8;background:#fff;color:#2f2a5c;box-shadow:0 5px 0 #d9cff7}
+.mm-root .mm-verb:hover:not(:disabled){border-color:#b39cff}
+.mm-root .mm-verb[data-correct=true]{background:#e6f8ee;border-color:#7fd8a6;color:#145c3b}
+.mm-root .mm-verb[data-wrong=true],.mm-root .mm-verb[data-wrong=true]:hover:not(:disabled){background:#fff1ee;border-color:#f3b3ab;color:#8a2b1c}
+.mm-root .mm-verb-icon{background:#f1ecff;color:#6f52d9}
+.mm-root .mm-verb>span:last-child small{color:#5f5a8a}
+.mm-root .mm-inline-help{color:#5f5a8a}
+.mm-root .mm-repair-token[data-correct=true]{border-color:#7fd8a6;background:#e6f8ee;color:#145c3b}
+.mm-root .mm-builder{border:1.5px solid #e7e0fb;background:#f6f2ff;color:#2f2a5c}
+.mm-root .mm-slot{border:2px dashed #cbbdf4;background:#fff;color:#5f5a8a}
+.mm-root .mm-slot[data-error=true]{background:#fff1ee;color:#8a2b1c;border-color:#f3b3ab}
+.mm-root .mm-tile{border:2px solid #fff1ba;background:linear-gradient(145deg,#fffaf0,#f1ecff);color:#2f2a5c;box-shadow:0 4px 0 #d9cff7}
+.mm-root .mm-feedback{border:1.5px solid #b6e6c9;background:#e9f8ef;color:#145c3b}
+.mm-root .mm-feedback[data-error=true]{border-color:#f3b3ab;background:#fff1ee;color:#8a2b1c}
+.mm-root .mm-stat{border:1.5px solid #fff;background:#f6f2ff;color:#5f5a8a}
+.mm-root .mm-stat strong{color:#6f52d9}
+.mm-root .mm-hintword{border-color:#e3dcf8;background:#fff;color:#2f2a5c}
+.mm-root .mm-learning-summary div{border:1.5px solid #fff;background:#f6f2ff;color:#5f5a8a}
+.mm-root .mm-learning-summary strong{color:#6f52d9}
+.mm-root .mm-right-badge{border:1.5px solid #fff;background:#fff6dc;color:#7a4a00}
+.mm-root .mm-compact-help{background:#f6f2ff;color:#5f5a8a}
+.mm-root :is(button,summary,a):focus-visible{outline:4px solid #6f52d9;outline-offset:3px}
+.mm-root .mm-lesson-block strong{color:#a86400}

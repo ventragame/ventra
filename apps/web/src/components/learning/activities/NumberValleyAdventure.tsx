@@ -15,6 +15,7 @@ import './garden-game-foundation.css';
 import './number-valley.css';
 import './number-valley-v5.css';
 import './number-valley-premium.css';
+import './garden-games-day.css';
 import {useAutoQuestionAdvance} from '@/lib/learning/useAutoQuestionAdvance';
 import {GardenHelp} from '../GardenHelp';
 import {LearningMotion} from '@/components/learning/motion/LearningMotion';

@@ -1,26 +1,50 @@
 /* Island palettes, shared by the island home pages (.ih-root) and the in-game
  * frame (.gf-theme). One place decides what "Diyalog Limanı blue" or
- * "Hikâye Ormanı daylight" means, so a game never drifts from its island. */
+ * "Hikâye Ormanı daylight" means, so a game never drifts from its island.
+ * Since 2026-12-06 every island is a DAYLIGHT palette (kids home V2): light
+ * island tint, cream cards, dark ink; --ih-accent is a deep tone readable as
+ * text on cream. The base values below are only the fallback. */
 .ih-root,.gf-theme{
- --ih-bg1:#0b2340;--ih-bg2:#123f58;--ih-bg3:#0b2b3c;--ih-glow:#3fc1c855;--ih-glow2:#f7c46a2e;
- --ih-ink:#f8f6ec;--ih-muted:#c9dce4;--ih-line:#ffffff2e;
- --ih-card:#ffffff12;--ih-card-hover:#ffffff1c;--ih-card-ink:#fbfaf2;--ih-card-muted:#bfd5df;
- --ih-accent:#ffd978;--ih-ring:#ffe39a;--ih-chip:#ffffff17;--ih-mote:#fff3b8;
- --ih-cta1:#fff4c6;--ih-cta2:#c8f3d9;--ih-cta-ink:#173a35;
- --ih-hero-base:#071a2e;
+ --ih-cta-ink:#5b3300;--ih-shadow:0 14px 30px rgba(28,62,104,.16);
+ --ih-bg1:#d3efff;--ih-bg2:#ddf6e6;--ih-bg3:#fff2d6;--ih-glow:#ffffffc0;--ih-glow2:#fff2b880;
+ --ih-ink:#17463b;--ih-muted:#4c7268;--ih-line:#1d5a4a24;
+ --ih-card:#fffdf8;--ih-card-hover:#ffffff;--ih-card-ink:#17463b;--ih-card-muted:#557a6f;
+ --ih-accent:#1b7d63;--ih-ring:#8fdcb9;--ih-chip:#ffffffcc;--ih-mote:#fff6b0;
+ --ih-cta1:#ffd968;--ih-cta2:#ffbd2e;
+ --ih-hero-base:#f3fff7;
 }
-:is(.ih-root,.gf-theme)[data-island="sentence"]{--ih-bg1:#0a2a3d;--ih-bg2:#0f4a5c;--ih-bg3:#0b3442;--ih-glow:#39c6c25c;--ih-glow2:#ffd2702e;--ih-accent:#ffd36e;--ih-ring:#ffe08f;--ih-mote:#ffe9a6}
-:is(.ih-root,.gf-theme)[data-island="harbor"]{--ih-bg1:#06223f;--ih-bg2:#0b4a6d;--ih-bg3:#082c4d;--ih-glow:#3fd0e05e;--ih-glow2:#ffcf7a2a;--ih-accent:#ffd27a;--ih-ring:#ffe0a0;--ih-mote:#bff3ff}
-:is(.ih-root,.gf-theme)[data-island="writing"]{--ih-hero-base:#1b1640;--ih-bg1:#211d47;--ih-bg2:#3a3170;--ih-bg3:#272252;--ih-glow:#a78bff4d;--ih-glow2:#ffb86b33;--ih-accent:#ffbf7a;--ih-ring:#ffd3a3;--ih-mote:#ffd9b0;--ih-muted:#ddd6f5;--ih-card-muted:#d4cdef}
-:is(.ih-root,.gf-theme)[data-island="academy"]{--ih-hero-base:#0a1433;--ih-bg1:#0a1633;--ih-bg2:#18275a;--ih-bg3:#1d1c50;--ih-glow:#4f6be05c;--ih-glow2:#ffd98a26;--ih-accent:#ffd98a;--ih-ring:#ffe6ad;--ih-mote:#fff6cf;--ih-muted:#cfd8f6;--ih-card-muted:#c5cff0}
-/* Kelime Bahçesi: the deep meadow teal of the garden hub. */
-:is(.ih-root,.gf-theme)[data-island="garden"]{--ih-hero-base:#0b2f2c;--ih-bg1:#0d3a3a;--ih-bg2:#155a54;--ih-bg3:#0f4140;--ih-glow:#7fe0a65c;--ih-glow2:#ffe08a2e;--ih-accent:#ffd978;--ih-ring:#ffe9a8;--ih-mote:#e8ffb8;--ih-muted:#cfe6dd;--ih-card-muted:#c3dcd2}
+:is(.ih-root,.gf-theme)[data-island="sentence"]{
+ --ih-bg1:#e2dbff;--ih-bg2:#f8e1f1;--ih-bg3:#ffeedd;--ih-glow:#ffffffc0;--ih-glow2:#ffd6ec8a;
+ --ih-ink:#2f2a5c;--ih-muted:#5f5a8a;--ih-line:#3d2f7a24;
+ --ih-card:#fffdf8;--ih-card-hover:#ffffff;--ih-card-ink:#2f2a5c;--ih-card-muted:#67638e;
+ --ih-accent:#6f52d9;--ih-ring:#b39cff;--ih-chip:#ffffffcc;--ih-mote:#fff0b0;--ih-hero-base:#f7f2ff}
+:is(.ih-root,.gf-theme)[data-island="harbor"]{
+ --ih-bg1:#c3e8ff;--ih-bg2:#d8f6f2;--ih-bg3:#fff0d2;--ih-glow:#ffffffc0;--ih-glow2:#fff1b880;
+ --ih-ink:#0f3b56;--ih-muted:#44708a;--ih-line:#0f4a6a24;
+ --ih-card:#fffdf8;--ih-card-hover:#ffffff;--ih-card-ink:#0f3b56;--ih-card-muted:#517489;
+ --ih-accent:#0a7799;--ih-ring:#7fd3ee;--ih-chip:#ffffffcc;--ih-mote:#ffffff;--ih-hero-base:#f1fbff}
+:is(.ih-root,.gf-theme)[data-island="writing"]{
+ --ih-bg1:#ffe6cf;--ih-bg2:#fff2e2;--ih-bg3:#ece0ff;--ih-glow:#ffffffc0;--ih-glow2:#ffd2a880;
+ --ih-ink:#3b2648;--ih-muted:#73607c;--ih-line:#5a3a6a24;
+ --ih-card:#fffdf8;--ih-card-hover:#ffffff;--ih-card-ink:#3b2648;--ih-card-muted:#7a6783;
+ --ih-accent:#b35a0c;--ih-ring:#ffc18a;--ih-chip:#ffffffcc;--ih-mote:#ffd9a8;--ih-hero-base:#fff8f0}
+:is(.ih-root,.gf-theme)[data-island="academy"]{
+ --ih-bg1:#d5e1ff;--ih-bg2:#e8e1ff;--ih-bg3:#fff0d6;--ih-glow:#ffffffc0;--ih-glow2:#fff0b880;
+ --ih-ink:#1d2a5a;--ih-muted:#56638f;--ih-line:#2a3a7a24;
+ --ih-card:#fffdf8;--ih-card-hover:#ffffff;--ih-card-ink:#1d2a5a;--ih-card-muted:#5f6b96;
+ --ih-accent:#4257d0;--ih-ring:#a9b6ff;--ih-chip:#ffffffcc;--ih-mote:#ffe78a;--ih-hero-base:#f5f6ff}
+/* Kelime Bahçesi: spring meadow daylight. */
+:is(.ih-root,.gf-theme)[data-island="garden"]{
+ --ih-bg1:#d3efff;--ih-bg2:#ddf6e6;--ih-bg3:#fff2d6;--ih-glow:#ffffffc0;--ih-glow2:#fff2b880;
+ --ih-ink:#17463b;--ih-muted:#4c7268;--ih-line:#1d5a4a24;
+ --ih-card:#fffdf8;--ih-card-hover:#ffffff;--ih-card-ink:#17463b;--ih-card-muted:#557a6f;
+ --ih-accent:#1b7d63;--ih-ring:#8fdcb9;--ih-chip:#ffffffcc;--ih-mote:#fff6b0;--ih-hero-base:#f3fff7}
 /* Story Forest stays a daylight wood. */
 :is(.ih-root,.gf-theme)[data-island="story"]{
  --ih-bg1:#cfe9ff;--ih-bg2:#c6f0db;--ih-bg3:#a6dfca;--ih-glow:#ffffffa8;--ih-glow2:#fff2b05c;
  --ih-ink:#123f35;--ih-muted:#3f6a5d;--ih-line:#1d5a4a24;
  --ih-card:#fffdf6;--ih-card-hover:#ffffff;--ih-card-ink:#163e34;--ih-card-muted:#4d7166;
- --ih-accent:#2fae86;--ih-ring:#38b98d;--ih-chip:#ffffffb8;--ih-mote:#fff6b0;--ih-hero-base:#0d3a33;
+ --ih-accent:#1b7d63;--ih-ring:#38b98d;--ih-chip:#ffffffb8;--ih-mote:#fff6b0;--ih-hero-base:#f3fff7;
 }
 /* Daylight tone for light pages inside a dark island (Harf Korusu, Tema Kasabası):
  * same places, mint-and-cream colours, dark ink. */
@@ -30,29 +54,3 @@
  --ih-card:#fffdf6;--ih-card-hover:#ffffff;--ih-card-ink:#173f35;--ih-card-muted:#4f7368;
  --ih-accent:#2fae86;--ih-ring:#38b98d;--ih-chip:#ffffffc7;--ih-mote:#fff6b0;--ih-hero-base:#0d3a33;
 }
-/* Kids home V2 (2026-12-06): the island HOME pages share the archipelago's
- * bright sky. Each island keeps its own daylight identity; the in-game frame
- * (.gf-theme) keeps the island tones above. --ih-accent is a deep tone here,
- * readable as text on cream. */
-.ih-root{--ih-cta-ink:#5b3300;--ih-shadow:0 14px 30px rgba(28,62,104,.16)}
-.ih-root[data-island="sentence"]{
- --ih-bg1:#e2dbff;--ih-bg2:#f8e1f1;--ih-bg3:#ffeedd;--ih-glow:#ffffffc0;--ih-glow2:#ffd6ec8a;
- --ih-ink:#2f2a5c;--ih-muted:#5f5a8a;--ih-line:#3d2f7a24;
- --ih-card:#fffdf8;--ih-card-hover:#ffffff;--ih-card-ink:#2f2a5c;--ih-card-muted:#67638e;
- --ih-accent:#6f52d9;--ih-ring:#b39cff;--ih-chip:#ffffffcc;--ih-mote:#fff0b0;--ih-hero-base:#f7f2ff}
-.ih-root[data-island="story"]{--ih-hero-base:#f3fff7;--ih-accent:#1f8f6c}
-.ih-root[data-island="harbor"]{
- --ih-bg1:#c3e8ff;--ih-bg2:#d8f6f2;--ih-bg3:#fff0d2;--ih-glow:#ffffffc0;--ih-glow2:#fff1b880;
- --ih-ink:#0f3b56;--ih-muted:#44708a;--ih-line:#0f4a6a24;
- --ih-card:#fffdf8;--ih-card-hover:#ffffff;--ih-card-ink:#0f3b56;--ih-card-muted:#517489;
- --ih-accent:#0b7fa6;--ih-ring:#7fd3ee;--ih-chip:#ffffffcc;--ih-mote:#ffffff;--ih-hero-base:#f1fbff}
-.ih-root[data-island="writing"]{
- --ih-bg1:#ffe6cf;--ih-bg2:#fff2e2;--ih-bg3:#ece0ff;--ih-glow:#ffffffc0;--ih-glow2:#ffd2a880;
- --ih-ink:#3b2648;--ih-muted:#73607c;--ih-line:#5a3a6a24;
- --ih-card:#fffdf8;--ih-card-hover:#ffffff;--ih-card-ink:#3b2648;--ih-card-muted:#7a6783;
- --ih-accent:#c0620f;--ih-ring:#ffc18a;--ih-chip:#ffffffcc;--ih-mote:#ffd9a8;--ih-hero-base:#fff8f0}
-.ih-root[data-island="academy"]{
- --ih-bg1:#d5e1ff;--ih-bg2:#e8e1ff;--ih-bg3:#fff0d6;--ih-glow:#ffffffc0;--ih-glow2:#fff0b880;
- --ih-ink:#1d2a5a;--ih-muted:#56638f;--ih-line:#2a3a7a24;
- --ih-card:#fffdf8;--ih-card-hover:#ffffff;--ih-card-ink:#1d2a5a;--ih-card-muted:#5f6b96;
- --ih-accent:#4257d0;--ih-ring:#a9b6ff;--ih-chip:#ffffffcc;--ih-mote:#ffe78a;--ih-hero-base:#f5f6ff}

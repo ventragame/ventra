@@ -55,7 +55,8 @@ test('Feedback lives in the scene and the celebration never covers words or answ
  assert.match(css,/\.am-shell \.am3-choice\[data-wrong=true\]\{[^}]*animation:am3-shake/);
  // The legibility floor stays the last stylesheet.
  const imports=[...ui.matchAll(/^import '\.\/([^']+\.css)';/gm)].map(m=>m[1]);
- assert.deepEqual(imports.slice(-2),['animal-meadow-premium.css','garden-child-legibility.css']);
+ // The daylight colour layer (garden-games-day.css) sits just before the floor.
+ assert.deepEqual(imports.slice(-3),['animal-meadow-premium.css','garden-games-day.css','garden-child-legibility.css']);
 });
 
 test('Phones: help joins the HUD, the scene fills the screen and answers sit in the thumb zone',()=>{

@@ -3,32 +3,33 @@
 .writing-root{
  position:fixed;inset:0;z-index:83;display:flex;flex-direction:column;
  width:100%;height:100dvh;min-height:0;overflow:hidden;
- color:#fff9e8;background:#2f3056;font-family:inherit;isolation:isolate;
+ color:#3b2648;background:#fff2e2;font-family:inherit;isolation:isolate;
 }
 .writing-main{
  position:relative;overflow-y:auto;overflow-x:hidden;flex:1;min-height:0;
  padding:clamp(12px,2vw,26px) clamp(10px,3vw,30px)
   max(26px,env(safe-area-inset-bottom));
- background:radial-gradient(ellipse at 90% 0,#d29bd243,transparent 52%),
-  linear-gradient(175deg,#55518a,#333a66 55%,#2a294b);
+ background:radial-gradient(circle at 12% 4%,#ffffffc0,transparent 38%),
+  radial-gradient(circle at 92% 30%,#ffd2a880,transparent 40%),
+  linear-gradient(168deg,#ffe6cf,#fff2e2 55%,#ece0ff);
  overscroll-behavior:contain;
 }
 .writing-map,.writing-play{position:relative;z-index:1;max-width:1090px;margin:0 auto}
 .writing-hero{
  position:relative;display:flex;align-items:center;min-height:255px;
  border:2px solid #f6d4a6;border-radius:30px;overflow:hidden;
- background:linear-gradient(95deg,#24365ef5 0%,#36436ac9 53%,#203a5550 100%),
+ background:linear-gradient(95deg,rgba(255,253,246,.97) 0%,rgba(255,253,246,.88) 50%,rgba(255,253,246,.1) 100%),
   url('/assets/kids-islands/sentence_workshop.webp') center 46% / cover no-repeat;
- box-shadow:0 17px 30px #19203a7d;
+ box-shadow:0 17px 30px rgba(28,62,104,.18);
 }
 .writing-hero-copy{max-width:710px;padding:clamp(16px,3.2vw,32px)}
-.writing-hero-copy>span{font-size:12px;color:#ffe1a2;font-weight:950;letter-spacing:.13em}
+.writing-hero-copy>span{font-size:12px;color:#b35a0c;font-weight:950;letter-spacing:.13em}
 .writing-hero h2{font-size:clamp(24px,4vw,39px);line-height:1.18;font-weight:950;
  margin:8px 0 9px}
 .writing-hero p{font-size:clamp(13px,1.65vw,17px);line-height:1.5;
- color:#f3f9fd;font-weight:650}
+ color:#73607c;font-weight:650}
 .writing-level-pill{display:inline-flex;max-width:100%;margin-top:15px;flex-wrap:wrap;
- border:1px solid #f5debcb8;background:#1e4767bd;padding:7px 11px;
+ border:1.5px solid #fff;background:#fff4e6;color:#3b2648;padding:7px 11px;
  border-radius:99px;font-size:12px;font-weight:850}
 .writing-chapters{
  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
@@ -55,7 +56,7 @@
 .writing-chapter strong{font-size:clamp(14px,1.5vw,17px);line-height:1.2}
 .writing-chapter small{font-size:12px;line-height:1.4;color:#5d566b}
 .writing-chapter-status{font-size:12px;color:#6e4581;font-weight:900;margin-top:auto}
-.writing-privacy{color:#e2e5f9;font-size:12px;line-height:1.5;text-align:center;margin:18px auto}
+.writing-privacy{color:#73607c;font-size:12px;line-height:1.5;text-align:center;margin:18px auto}
 .writing-desk{
  position:relative;overflow:hidden;max-width:850px;margin:auto;padding:clamp(12px,2vw,22px);
  border:3px solid #f1ca8a;border-radius:29px;
@@ -131,11 +132,11 @@
 .writing-alert{
  display:flex;flex-direction:column;align-items:center;gap:9px;
  max-width:750px;margin:12px auto;padding:11px;
- background:#704044;color:#fff5ec;border:1px solid #ffadab;
+ background:#fff1ee;color:#8a2b1c;border:1.5px solid #f3b3ab;
  border-radius:13px;font-size:13px;font-weight:750;
 }
 .writing-alert button{padding:8px 11px;border-radius:9px;background:#fff2e6;color:#603934}
-.writing-skill-note{margin:14px auto;text-align:center;color:#e0e5f2;font-size:12px}
+.writing-skill-note{margin:14px auto;text-align:center;color:#73607c;font-size:12px}
 .writing-finale-stats{
  display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:17px auto;
 }
@@ -144,19 +145,19 @@
  background:#ffffff17;border:1px solid #fff1c36e;border-radius:16px;
  font-size:12px;
 }
-.writing-finale-stats strong{font-size:23px;color:#ffe2a0}
+.writing-finale-stats strong{font-size:23px;color:#b35a0c}
 .writing-creative{
  display:flex;flex-direction:column;gap:8px;text-align:left;
- padding:14px;margin:20px auto;background:#ffffff16;border:1px solid #ffe6b65b;border-radius:17px;
+ padding:14px;margin:20px auto;background:#fff8f0;border:1.5px solid #ffe2c2;border-radius:17px;color:#3b2648;
 }
 .writing-creative label{font-weight:950;font-size:13px}
 .writing-creative textarea{
  width:100%;min-height:82px;padding:12px;border-radius:11px;
  background:#fffdf5;color:#263b56;font-size:16px;line-height:1.5;resize:vertical;
 }
-.writing-creative small{font-size:12px;color:#f7e8d9}
+.writing-creative small{font-size:12px;color:#73607c}
 .writing-root button:focus-visible,
-.writing-root textarea:focus-visible{outline:3px solid #febf65;outline-offset:3px}
+.writing-root textarea:focus-visible{outline:4px solid #b35a0c;outline-offset:3px}
 @media(max-width:990px){
  .writing-chapters{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -164,7 +165,7 @@
  .writing-main{padding:10px 9px max(22px,env(safe-area-inset-bottom))}
  .writing-hero{
   min-height:216px;border-radius:22px;
-  background-image:linear-gradient(90deg,#26385adf 0%,#273c65ba 90%),
+  background-image:linear-gradient(180deg,rgba(255,253,246,.6) 0%,rgba(255,253,246,.95) 60%),
    url('/assets/kids-islands/sentence_workshop_mobile.webp');
   background-position:center center;background-size:cover;
  }
@@ -207,8 +208,8 @@
 .writing-replay-note{
  max-width:790px;margin:17px auto 7px;padding:12px 17px;
  text-align:center;font-weight:850;line-height:1.45;font-size:13px;
- border:1px solid #b7f0dfab;border-radius:16px;color:#edfff8;
- background:linear-gradient(110deg,#285e769e,#495887b8);
+ border:2px solid #fff;border-radius:16px;color:#3b2648;
+ background:rgba(255,253,246,.92);box-shadow:0 8px 18px rgba(28,62,104,.1);
 }
 @media(max-width:640px){
  .writing-replay-note{font-size:12px;padding:10px;margin:13px auto 8px}
@@ -217,8 +218,8 @@
 .writing-guided-clue{border-radius:14px;background:#fff8df;color:#705229;padding:10px 12px;line-height:1.45;font-size:13px;font-weight:700;margin:8px 0}
 
 /* Yazı Atölyesi P0 — CSS-drawn writing desk: three task identities, no unrelated emoji. */
-.writing-workbench{position:relative;isolation:isolate;width:min(100%,640px);height:clamp(128px,18vw,198px);margin:9px auto 16px;border-radius:27px;overflow:hidden;border:2px solid #ffe9ba;box-shadow:inset 0 1px 0 #ffffffaa,0 9px 22px #352f5260;background:linear-gradient(120deg,#35426777,#5545616a),url('/assets/kids-islands/sentence_workshop.webp') center 52% / cover no-repeat}
-.writing-workbench:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 60% 5%,#fbdc9a62,transparent 65%),linear-gradient(155deg,#432b4b8c,#263d5a70)}
+.writing-workbench{position:relative;isolation:isolate;width:min(100%,640px);height:clamp(128px,18vw,198px);margin:9px auto 16px;border-radius:27px;overflow:hidden;border:2px solid #ffe9ba;box-shadow:inset 0 1px 0 #ffffffaa,0 9px 22px rgba(28,62,104,.18);background:linear-gradient(120deg,#ffffff38,#fff2e21f),url('/assets/kids-islands/sentence_workshop.webp') center 52% / cover no-repeat}
+.writing-workbench:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 60% 5%,#fff3c470,transparent 65%),linear-gradient(155deg,#fff2e230,#ece0ff30)}
 .writing-workbench-glow{position:absolute;inset:0;background:linear-gradient(90deg,#68487124,transparent 70%);pointer-events:none}
 .writing-workbench-paper{position:absolute;left:25%;top:8%;height:84%;width:51%;display:flex;align-items:stretch;border-radius:9px 17px 18px 9px;transform:rotate(-5deg);background:#ecdbb5;box-shadow:6px 9px 2px #604a65a6,9px 14px 20px #1b23428f;border:2px solid #f5e4c1;overflow:hidden}
 .writing-workbench-binding{width:13%;background:repeating-linear-gradient(180deg,#845c83 0,#845c83 8px,#e5a18d 9px,#e5a18d 12px);border-right:2px solid #73567f}
@@ -239,7 +240,7 @@
 .writing-root[data-keyboard-open="true"] .writing-main{scroll-padding-bottom:calc(32px + var(--writing-keyboard-inset));padding-bottom:calc(24px + env(safe-area-inset-bottom) + var(--writing-keyboard-inset))}
 .writing-root[data-keyboard-open="true"] .writing-workbench{height:95px;margin:4px auto 9px}
 .writing-root[data-keyboard-open="true"] .writing-desk{scroll-margin-bottom:20px}
-@media(max-width:640px){.writing-workbench{height:118px;width:100%;margin:5px auto 10px;border-radius:19px;background-image:linear-gradient(120deg,#35426777,#5545616a),url('/assets/kids-islands/sentence_workshop_mobile.webp')}.writing-workbench-paper{width:53%;left:24%;top:8%;height:82%}.writing-workbench-page{gap:4px}.writing-workbench-ink{width:40px;height:40px;left:7%;bottom:20%;border-width:2px}.writing-workbench-pencil{width:45px;height:45px;right:7%;bottom:13%}.writing-workbench-pencil svg{width:25px;height:25px}.writing-workbench-ink svg{width:18px;height:18px}.writing-step-help{margin:8px 0;font-size:12px;padding:10px}.writing-keyboard-guidance{font-size:12px}}
+@media(max-width:640px){.writing-workbench{height:118px;width:100%;margin:5px auto 10px;border-radius:19px;background-image:linear-gradient(120deg,#ffffff38,#fff2e21f),url('/assets/kids-islands/sentence_workshop_mobile.webp')}.writing-workbench-paper{width:53%;left:24%;top:8%;height:82%}.writing-workbench-page{gap:4px}.writing-workbench-ink{width:40px;height:40px;left:7%;bottom:20%;border-width:2px}.writing-workbench-pencil{width:45px;height:45px;right:7%;bottom:13%}.writing-workbench-pencil svg{width:25px;height:25px}.writing-workbench-ink svg{width:18px;height:18px}.writing-step-help{margin:8px 0;font-size:12px;padding:10px}.writing-keyboard-guidance{font-size:12px}}
 @media(max-width:360px){.writing-workbench{height:101px}.writing-workbench-paper{width:56%;left:23%}}
 @media(prefers-reduced-motion:reduce){.writing-workbench *,.writing-step-help{transition:none!important;animation:none!important}}
 

@@ -17,6 +17,7 @@ import {MeadowPlayStage} from './MeadowPlayStage';
 import './garden-game-foundation.css';
 import './animal-meadow.css';
 import './animal-meadow-premium.css';
+import './garden-games-day.css';
 import './garden-child-legibility.css';
 import {gradeLevelLabel} from '@/lib/learning/gradeLabel';
 import {GameFinale} from '../GameFinale';
@@ -379,7 +380,7 @@ export function AnimalMeadowAdventure({ profileId, englishLevel, gradeLevel=null
               onClick={()=>speak(word)} disabled={!canSpeak(word)} aria-label={`${word.tr}, İngilizce ${word.id}, dinle`}>
               <img src={word.image} alt="" width={64} height={64} draggable={false}/><span lang="en">{word.id}</span></button>)}</div>
           </div>}
-          {stage===5&&<GameFinale tone="dark" title="Hayvan Çayırı tamamlandı!"
+          {stage===5&&<GameFinale title="Hayvan Çayırı tamamlandı!"
             detail="Beş görevin hepsinde hayvanların İngilizcesini çalıştın."/>}
         </GameResult>}
         {!loadError && valid && !completed && activePlan && (stage===1?(

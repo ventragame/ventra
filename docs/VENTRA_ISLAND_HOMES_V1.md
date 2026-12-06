@@ -130,4 +130,4 @@ Paletler `island-palette.css` içinde `.ih-root[data-island=…]` olarak durur. 
   - krem kartlar;
   - önerilen macerada kapak resminin üstünde krem panel ve altın "Oyna";
   - "Keşfet" düğmeleri açık altın.
-- **Açık kalan iş:** Meydan, Liman, Atölye ve Akademi oyunlarının kendi ekranları hâlâ koyu sahnelerde. Onların gündüze geçmesi, her oyun durumunun ayrı ayrı denenmesini gerektiren ayrı bir iş.
+- **Oyunlar da gündüzde (2026-12-06, ikinci adım):** bkz. [VENTRA_GAME_FRAME_V1.md](VENTRA_GAME_FRAME_V1.md) "Gündüz" bölümü.

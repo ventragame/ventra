@@ -82,5 +82,5 @@ test('HUD tools, honest reward with a tap-to-hear recap, English marked English,
  assert.match(style,/min-height:calc\(100dvh - var\(--tp8-chrome,260px\) - env\(safe-area-inset-bottom,0px\)\)/);
  assert.doesNotMatch(code,/gg-quest-location|tp8-scene-count/,'place and progress live in the shared top bar');
  const imports=[...code.matchAll(/^import '\.\/([^']+\.css)';/gm)].map(m=>m[1]);
- assert.deepEqual(imports.slice(-3),['garden-quest-navigation.css','temple-premium.css','garden-child-legibility.css']);
+ assert.deepEqual(imports.slice(-4),['garden-quest-navigation.css','temple-premium.css','garden-games-day.css','garden-child-legibility.css']);
 });

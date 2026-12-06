@@ -60,3 +60,34 @@ Geniş ekranda (≥1100 px) Akademi'de sahne solda sabit kalır, görev kartı s
 - **Eski CSS:** değiştirilen başlıklara, butonlara ve sonuç kartlarına ait oyun CSS'i silindi. Birden çok sürüm dosyası (v2…v9) olan oyunlarda gözden kaçan kurallar kalmış olabilir. Ortak görünümü bozan bir kural görülürse silinmeli, üzerine yazılmamalı.
 - **Kullanılmayan görsel:** Aile Köyü'nün tahta tabelası (`village-wooden-brand.webp`) artık hiçbir yerde kullanılmıyor; üst bar onun yerini aldı. Dosya silinmedi.
 - **Renk uyumu:** Harf Korusu ve Tema Kasabası gündüz renkli sayfalar, ama üst barları bahçenin koyu yeşilinde kalıyor. Bilerek böyle bırakıldı; adanın kimliği bardan okunuyor.
+
+## Gündüz (2026-12-06)
+
+Bütün oyunlar ana sayfanın ve ada sayfalarının aydınlık diline geçti. Hikâye Ormanı, Harf Korusu ve Tema Kasabası zaten gündüzdeydi; şimdi Kelime Bahçesi'nin altı oyunu, Cümle Meydanı'nın altı görevi, Diyalog Limanı, Yazı Atölyesi ve Keşif Akademisi de gündüzde.
+
+- **Palet:** `island-palette.css` içindeki altı ada paleti de gündüz: adanın açık tonu, krem kartlar, koyu mürekkep. `--ih-accent` krem üzerinde yazı olarak okunacak kadar koyu (WCAG 4,5:1, test denetler):
+  - Meydan: #6f52d9
+  - Liman: #0a7799
+  - Atölye: #b35a0c
+  - Akademi: #4257d0
+  - Bahçe ve Orman: #1b7d63
+- **Çerçeve:** `game-frame.css` artık tek bir gündüz ailesi:
+  - krem cam üst bar ve adım şeridi;
+  - altın, 3B gölgeli birincil düğme;
+  - krem sonuç kartı;
+  - adanın koyu vurgu renginde odak halkası.
+  - Hikâye Ormanı'na ve `tone="day"`'e özel eski kurallar silindi, çünkü gündüz artık varsayılan. `GameFinale` her oyunda açık tonda.
+- **Oyun sahneleri:**
+  - Liman, Atölye ve Akademi kendi dosyalarında, kurallar yerinde değiştirildi.
+  - Cümle Meydanı (yedi katman) ve üç festival oyunu, en son yüklenen renk katmanları kullanıyor: `sentence-plaza-day.css`, `movement-magic-day.css`, `wish-festival-day.css`, `lantern-festival-day.css`.
+  - Kelime Bahçesi'nin altı oyunu tek bir `activities/garden-games-day.css` kullanıyor. Kuralları `body` önekli, çünkü Next dinamik oyun paketlerinin CSS sırasını garanti etmiyor. Okunabilirlik tabanı (`garden-child-legibility.css`) yine en son yüklenir.
+  - Boyalı sahneler olduğu gibi kaldı. Fener Festivali'nin gece sahnesi hikâyenin parçası olduğu için gece kaldı; yalnızca çevresindeki sayfa ve paneller gündüz.
+- **Ortak parçalar:** ilk oyun rehberi (`FirstPlayGuide`), "öğreticiyi tekrar oynat" düğmesi ve oyun yardım paneli de krem.
+- **Nasıl denetlendi:** geçici bir tarayıcı profiline sahte ilerleme yazıldı (yalnızca test tarayıcısında) ve her oyunun her bölümü masaüstünde ve telefonda açıldı. Bir tarama aracı şunları listeledi:
+  - koyu zeminli büyük alanlar (sözde öğeler dahil);
+  - koyu zemin üstündeki açık yazılar;
+  - kontrastı 3'ün altındaki yazılar.
+  - Her bölümde birkaç düğmeye tıklanarak geri bildirim ve sonraki adım durumları da tarandı. Sonuçta kalan tek "koyu" alanlar boyalı sahnelerin kendisi (Liman suyu, Tapınak manzarası).
+- **Görülmeyen:**
+  - Bazı oyun sonu ve sonuç ekranları gerçek bir bölüm bitirilmeden açılamadığı için yalnızca ortak çerçeveyle değerlendirildi.
+  - Gerçek cihazda ve gerçek çocukla deneme yapılmadı.

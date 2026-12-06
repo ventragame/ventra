@@ -1,15 +1,15 @@
 /* Shared web-first reading-light controls for the six Word Garden games. */
-.wg-game-help{max-width:560px;margin-top:7px;color:#f9f6e9}
+.wg-game-help{max-width:560px;margin-top:7px;color:#17463b}
 .wg-game-help summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;
- width:44px;height:44px;border-radius:50%;border:2px solid #fff0b4;background:#234c62d9;
- color:#fff6c4;font-size:23px;font-weight:1000;box-shadow:0 3px 0 #0b3246;
+ width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:#ffffffd9;
+ color:#1b7d63;font-size:23px;font-weight:1000;box-shadow:0 4px 10px rgba(28,72,84,.16);
  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .wg-game-help summary::-webkit-details-marker{display:none}
-.wg-game-help summary:focus-visible{outline:3px solid #fff1a1;outline-offset:3px}
-.wg-game-help[open] summary{background:#436a66}
-.wg-game-help-body{margin:8px 0 2px;border:1px solid #d0e8cf80;border-radius:15px;
- padding:12px 14px;background:#102f41e8;color:#e8f7f0;font-size:13px;line-height:1.55;
- box-shadow:0 8px 19px #06253873}
+.wg-game-help summary:focus-visible{outline:4px solid #1b7d63;outline-offset:3px}
+.wg-game-help[open] summary{background:#e4f6ee}
+.wg-game-help-body{margin:8px 0 2px;border:2px solid #fff;border-radius:15px;
+ padding:12px 14px;background:rgba(255,253,246,.97);color:#17463b;font-size:13px;line-height:1.55;
+ box-shadow:0 10px 24px rgba(28,72,84,.18)}
 .wg-game-help-body p+p{margin-top:7px}
 @media(prefers-reduced-motion:reduce){.wg-game-help summary{transition:none}}
 

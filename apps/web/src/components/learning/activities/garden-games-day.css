@@ -1,0 +1,54 @@
+/* Kids home V2 (2026-12-06): Kelime Bahçesi's six games in the island's spring
+ * daylight (sky to meadow, cream panels, dark ink). Colour only: scenes,
+ * art, mechanics and progress stay in each game's own layers. Every rule is
+ * prefixed with `body` so it outranks the games' layered colour rules
+ * whatever order Next loads the chunks in, without !important. */
+body :is(.am-shell,.cg-shell.cg4-shell,.nv-root.nv5-root.nv6-root,.fm-screen.fm4-screen.fm6-screen,
+ .fv-screen.fv3-screen.fv4-screen.fv5-screen,.tp-screen.tp6-screen.tp7-screen){
+ --gg-focus-ring:#1b7d63;color:#17463b;
+ background:radial-gradient(circle at 12% 4%,#ffffffc0,transparent 38%),radial-gradient(circle at 92% 30%,#fff2b880,transparent 40%),
+  linear-gradient(168deg,#d3efff,#ddf6e6 55%,#fff2d6)}
+
+/* shared cream panel look */
+body .am-shell :is(.am-task,.am-story-guide,.am3-help-panel),
+body .cg-shell .cg-mission-prompt,
+body .nv-root .nv-panel{
+ background:rgba(255,253,246,.95);border:2px solid #fff;color:#17463b;box-shadow:0 14px 30px rgba(28,72,84,.15)}
+body .nv-root .nv5-panel{background:rgba(255,253,246,.95)!important}
+
+/* Hayvan Çayırı */
+body .am-shell .am-intro h1{color:#17463b;text-shadow:none}
+body .am-shell .am-intro p{color:#4c7268}
+body .am-shell .am-quest-area{background:rgba(255,255,255,.5);border-color:#fff}
+body .am-shell .am-quest-head{color:#1b7d63}
+body .am-shell .am-task-title{color:#17463b}
+body .am-shell .am-task-hint{color:#4c7268}
+body .am-shell .am-task-action{background:#fff;border:1.5px solid #d6e6e2;color:#17463b}
+body .am-shell .am-task-action:hover:not(:disabled){background:#f1f8f4}
+body .am-shell .am3-help-panel p{color:#4c7268}
+
+/* Renk Korusu */
+body .cg-shell .cg-mission-prompt :is(h2,p,span,button){color:#17463b}
+body .cg-shell :is(.cg4-scene-pill,.cg4-counter,.cg4-focus-label){background:rgba(255,253,246,.95);border-color:#fff;color:#17463b;
+ box-shadow:0 4px 10px rgba(28,72,84,.16)}
+
+/* Sayı Vadisi */
+body .nv-root .nv-sky-stars{color:#ffffff;opacity:.6}
+body .nv-root .nv5-scene-kicker{background:rgba(255,253,246,.95);border-color:#fff;color:#17463b}
+body .nv-root .nv-landscape.nv5-landscape::before{background:linear-gradient(180deg,transparent 60%,rgba(18,40,70,.2) 100%)}
+body .nv-root .text-amber-100{color:#a86400}
+
+/* Lezzet Pazarı */
+body .fm-screen :is(.fm-scene-label,.fm4-scene-label){background:rgba(255,253,246,.95);border-color:#fff;color:#17463b;box-shadow:0 6px 14px rgba(20,50,90,.24)}
+
+/* Aile Köyü: cream deck under the painted scene; flower corners stay */
+body .fv5-screen .fv5-card{border:3px solid #fff;background:#fffdf8;box-shadow:0 8px 0 #cfe7dc,0 18px 36px rgba(28,72,84,.18)}
+body .fv5-screen .fv5-panel{color:#17463b;border-top:3px solid #fff;
+ background:radial-gradient(ellipse 47% 35% at 50% 94%,#e9f8ee 0%,#fffdf8 70%,transparent 110%),linear-gradient(135deg,#fffdf8,#f4faf6)}
+body .fm-screen :is(.fm-scene-label,.fm4-scene-label) :is(strong,small,span){color:#17463b}
+body .cg-shell .cg-mission-top span{color:#1b7d63}
+/* the flower corners were painted on the old purple deck; on cream they read as purple wedges */
+body .fv5-screen .fv5-panel::before,body .fv5-screen .fv5-panel::after{display:none}
+body .fv-screen :is(.fv-scene,.fv3-scene)::after{background:linear-gradient(180deg,transparent 60%,rgba(18,40,70,.18) 100%)}
+body .tp-screen :is(.tp-scene-label,.tp6-scene-label){background:rgba(255,253,246,.95);border-color:#fff;color:#17463b;box-shadow:0 6px 14px rgba(20,50,90,.24)}
+body .tp-screen :is(.tp-scene-label,.tp6-scene-label) :is(strong,small,span){color:#17463b}

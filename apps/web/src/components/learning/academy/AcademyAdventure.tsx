@@ -509,7 +509,7 @@ export function AcademyAdventure({profileId,englishLevel,gradeLevel,onBack,onSav
        <span>{r.independent?'Bağımsız cevap':'Destekli çalışma'}</span></div>)}
      </div>
      <p className="academy-note">Bu görevler öğrenme alıştırmasıdır; resmî İngilizce seviye sınavı değildir.</p>
-     {!reviewSkill&&zone===ACADEMY_ZONES.length&&<GameFinale tone="dark" title="Yıldız Atlası tamamlandı!"
+     {!reviewSkill&&zone===ACADEMY_ZONES.length&&<GameFinale title="Yıldız Atlası tamamlandı!"
       detail="Keşif Akademisi’nin altı durağının hepsini aydınlattın."/>}
     </GameResult>
    </main>}

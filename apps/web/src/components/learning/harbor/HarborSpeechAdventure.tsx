@@ -595,7 +595,7 @@ export function HarborSpeechAdventure({profileId,englishLevel,gradeLevel,onBack,
       <span><strong>{summary?.score??0}%</strong> başarı</span>
      </div>
      <p className="harbor-finale-tip">Öğrendiğin ifadeleri günlük hayatta da kullanabilirsin.</p>
-     {episode===HARBOR_EPISODES.length&&<GameFinale tone="dark" title="Diyalog Limanı tamamlandı!"
+     {episode===HARBOR_EPISODES.length&&<GameFinale title="Diyalog Limanı tamamlandı!"
       detail="Beş bölümün bütün İngilizce diyaloglarını bitirdin."/>}
     </GameResult>
    </>}

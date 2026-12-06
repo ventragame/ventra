@@ -12,6 +12,7 @@ import './garden-game-foundation.css';
 import {GardenHelp} from '../GardenHelp';
 import { MobileColorGroveWorld } from './MobileColorGroveWorld';
 import './color-grove-premium.css';
+import './garden-games-day.css';
 import {LearningMotion} from '@/components/learning/motion/LearningMotion';
 import {GameFinale} from '../GameFinale';
 import {GameTopBar,GameStepRail,GameResult} from '../game/GameFrame';
@@ -360,7 +361,7 @@ export const ColorGroveAdventure: React.FC<Props> = ({ progress, onBack, onSave,
                 <span className="cg-recap-swatch" style={{ '--cg4-color': word.hex } as React.CSSProperties} aria-hidden="true"/>
                 <span lang="en">{word.id}</span></button>)}</div>
             </div>}
-            {step === 3 && <GameFinale tone="dark" title="Renk Korusu tamamlandı!"
+            {step === 3 && <GameFinale title="Renk Korusu tamamlandı!"
               detail="Üç görevin hepsinde İngilizce renkleri çalıştın." />}
           </GameResult>
         ) : !activePlan ? null : step === 1 ? (

@@ -18,6 +18,7 @@ import {WISH_CHAPTERS,WISH_GUESTS,WISH_FOODS,wishRoundsForGrade,planWishFestival
  from '@/lib/learning/wishFestivalEngine';
 import './wish-festival.css';
 import './sentence-clarity-v3.css';
+import './wish-festival-day.css';
 import {gradeLevelLabel} from '@/lib/learning/gradeLabel';
 import {GameTopBar,GameStepRail,GameResult} from '../game/GameFrame';
 

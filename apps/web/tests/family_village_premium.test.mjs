@@ -81,5 +81,5 @@ test('English marked English, place in the shared top bar, phone fill and 12px f
  assert.match(style,/min-height:calc\(100dvh - var\(--fv7-chrome,238px\) - env\(safe-area-inset-bottom,0px\)\)/);
  assert.match(style,/\.fv5-screen\.fv7-screen \.fv5-activity>\.fv5-answer-grid,\.fv5-screen\.fv7-screen \.fv5-activity>\.fv-grid-discover\{width:100%;margin-top:auto\}/);
  const imports=[...code.matchAll(/^import '\.\/([^']+\.css)';/gm)].map(m=>m[1]);
- assert.deepEqual(imports.slice(-3),['garden-quest-navigation.css','family-village-premium.css','garden-child-legibility.css']);
+ assert.deepEqual(imports.slice(-4),['garden-quest-navigation.css','family-village-premium.css','garden-games-day.css','garden-child-legibility.css']);
 });

@@ -1,0 +1,47 @@
+/* Kids home V2 (2026-12-06): İstekler Meydanı (Cümle Meydanı mission 5) in the
+ * island's daylight. Colour only; loaded last by WishFestivalAdventure. */
+.wf-root{--wf-cream:#2f2a5c;--wf-teal:#1b7d63;
+ background:radial-gradient(circle at 12% 4%,#ffffffc0,transparent 38%),radial-gradient(circle at 92% 30%,#ffd6ec8a,transparent 40%),
+  linear-gradient(168deg,#e2dbff,#f8e1f1 55%,#ffeedd);color:#2f2a5c}
+.wf-root .wf-overline{color:#6f52d9}
+.wf-root .wf-intro{background:linear-gradient(95deg,rgba(255,253,246,.97) 0%,rgba(255,253,246,.9) 60%,rgba(255,253,246,.55) 100%);
+ border-color:#fff;box-shadow:0 14px 30px rgba(28,62,104,.16)}
+.wf-root .wf-intro h2{color:#2f2a5c;text-shadow:none}
+.wf-root .wf-intro p{color:#5f5a8a}
+.wf-root .wf-duration{border:1.5px solid #fff;background:#fff6dc;color:#7a4a00}
+.wf-root .wf-duration strong{color:#a86400}
+.wf-root .wf-duration span{color:#7a5a2a}
+.wf-root .wf-world{border:3px solid #fff;box-shadow:0 8px 0 #d9cff7,0 18px 34px rgba(28,62,104,.2)}
+.wf-root .wf-guest-label{background:rgba(255,253,246,.96);border-color:#fff;color:#2f2a5c;box-shadow:0 5px 12px rgba(20,50,90,.24)}
+.wf-root .wf-guest-label small{color:#5f5a8a}
+.wf-root .wf-basket-title{background:rgba(255,253,246,.96);color:#2f2a5c;border-color:#fff}
+.wf-root .wf-panel{border:2px solid #fff;background:rgba(255,253,246,.95);color:#2f2a5c;box-shadow:0 14px 30px rgba(28,62,104,.16)}
+.wf-root .wf-panel h2{color:#2f2a5c;text-shadow:none}
+.wf-root .wf-panel p{color:#5f5a8a}
+.wf-root .wf-teacher{border:1.5px solid #ffe2b0;background:#fff8e8;color:#2f2a5c}
+.wf-root .wf-teacher span{color:#2f2a5c}
+.wf-root .wf-teacher small{color:#5f5a8a}
+.wf-root :is(.wf-preview-stats,.wf-summary) strong{color:#6f52d9}
+.wf-root .wf-fine{color:#5f5a8a!important}
+.wf-root .wf-status h2{color:#2f2a5c;text-shadow:none}
+.wf-root .wf-status p{color:#5f5a8a}
+.wf-root .wf-cue-wrap{background:#fff8e8;border-color:#ffe2b0;color:#2f2a5c}
+.wf-root .wf-cue{color:#2f2a5c}
+.wf-root .wf-cue-wrap p{color:#5f5a8a}
+.wf-root .wf-intent{border:1.5px solid #e7e0fb;background:#f6f2ff;color:#2f2a5c}
+.wf-root .wf-intent>strong{color:#6f52d9}
+.wf-root .wf-intent-choice{background:#fff;border-color:#e3dcf8;color:#2f2a5c;box-shadow:0 4px 0 #d9cff7}
+.wf-root .wf-intent-choice:hover:not(:disabled){border-color:#b39cff;filter:none}
+.wf-root .wf-intent-choice[data-selected=true]{background:#e6f8ee;border-color:#7fd8a6;color:#145c3b}
+.wf-root .wf-intent-choice small{color:#5f5a8a}
+.wf-root .wf-builder{border:1.5px solid #e7e0fb;background:#f6f2ff;color:#2f2a5c}
+.wf-root .wf-slot{border:2px dashed #cbbdf4;background:#fff;color:#5f5a8a}
+.wf-root .wf-slot[data-wrong=true]{background:#fff1ee!important;color:#8a2b1c!important;border-color:#f3b3ab}
+.wf-root .wf-tile{border:2px solid #fff1ba;background:linear-gradient(145deg,#fffaf0,#f1ecff);color:#2f2a5c;box-shadow:0 4px 0 #d9cff7}
+.wf-root :is(.wf-feedback,.wf-notice){border:1.5px solid #b6e6c9;background:#e9f8ef;color:#145c3b}
+.wf-root .wf-feedback[data-error=true]{background:#fff1ee;border-color:#f3b3ab;color:#8a2b1c}
+.wf-root .wf-notice{background:#eef4ff;border-color:#cfdcf6;color:#2f3f6a}
+.wf-root .wf-success{border:1.5px solid #9fe0bd;background:#e6f8ee;color:#145c3b}
+.wf-root .wf-compact-help{background:#f6f2ff;color:#5f5a8a}
+.wf-root :is(button,summary,a):focus-visible{outline:4px solid #6f52d9;outline-offset:3px}
+.wf-root .wf-teacher strong{color:#a86400}

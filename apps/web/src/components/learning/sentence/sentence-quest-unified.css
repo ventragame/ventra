@@ -4,7 +4,7 @@
  border:1px solid #bfd7c2;border-radius:14px;padding:10px 12px;
  background:linear-gradient(120deg,#fffdf2,#e6f6e8);color:#194e54}
 .sq-builder-heading strong{font-size:clamp(15px,2vw,18px);font-weight:950}
-.sq-builder-heading span{border-radius:11px;background:#15536b;padding:7px 10px;color:#fff;
+.sq-builder-heading span{border-radius:11px;background:#efeaff;padding:7px 10px;color:#4b36b0;
  font-size:13px;font-weight:850;font-variant-numeric:tabular-nums}
 /* The four scenes put the builder on light and on dark panels: the hint
    carries its own light pill so it stays readable on both. */

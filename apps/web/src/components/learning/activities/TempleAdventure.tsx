@@ -17,6 +17,7 @@ import './temple-v7.css';
 import {GardenQuestNavigator} from './GardenQuestNavigator';
 import './garden-quest-navigation.css';
 import './temple-premium.css';
+import './garden-games-day.css';
 import './garden-child-legibility.css';
 import {GardenHelp} from '../GardenHelp';
 import {LearningMotion} from '@/components/learning/motion/LearningMotion';
