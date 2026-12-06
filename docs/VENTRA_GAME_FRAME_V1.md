@@ -58,7 +58,7 @@ Geniş ekranda (≥1100 px) Akademi'de sahne solda sabit kalır, görev kartı s
   - Gerçek bir turun sonuna kadar oynanmadı.
 - **Cihaz ve kullanıcı:** gerçek Android/iOS cihazda ve gerçek çocuk kullanıcıyla deneme yapılmadı.
 - **Eski CSS:** değiştirilen başlıklara, butonlara ve sonuç kartlarına ait oyun CSS'i silindi. Birden çok sürüm dosyası (v2…v9) olan oyunlarda gözden kaçan kurallar kalmış olabilir. Ortak görünümü bozan bir kural görülürse silinmeli, üzerine yazılmamalı.
-- **Kullanılmayan görsel:** Aile Köyü'nün tahta tabelası (`village-wooden-brand.webp`) artık hiçbir yerde kullanılmıyor; üst bar onun yerini aldı. Dosya silinmedi.
+- **Kullanılmayan görsel:** Aile Köyü'nün tahta tabelası (`village-wooden-brand.webp`) artık hiçbir yerde kullanılmıyor; üst bar onun yerini aldı. Dosya silinmedi. Aynı durum, içinde boyanmış düğmeler bulunan manzara bandı (`village-landscape-masthead.webp`) için de geçerli: 2026-12-06'dan beri sonuç kartında da kullanılmıyor.
 - **Renk uyumu:** Harf Korusu ve Tema Kasabası gündüz renkli sayfalar, ama üst barları bahçenin koyu yeşilinde kalıyor. Bilerek böyle bırakıldı; adanın kimliği bardan okunuyor.
 
 ## Gündüz (2026-12-06)
@@ -105,4 +105,14 @@ Her oyunun bölüm sonu aynı `GameResult` kartını kullanır. Kart artık kutl
   - Tema Kasabası;
   - Hayvan Çayırı, Renk Korusu.
   - Sonuç ekranları masaüstünde ve telefonda (Liman) görüntülendi.
-  - Lezzet Pazarı, Aile Köyü, Keşif Tapınağı, Sayı Vadisi ve "Sonra Ne Oldu?" bu turda otomatik oynatıcıyla bitirilemedi; aynı ortak kartı kullanıyorlar ama sonuç ekranları ayrıca görülmedi.
+  - Lezzet Pazarı, Aile Köyü, Keşif Tapınağı, Sayı Vadisi ve "Sonra Ne Oldu?" ilk turda otomatik oynatıcıyla bitirilemedi. Sonradan ayrıca oynandılar (aşağıda).
+
+### Kalan beş oyun (2026-12-06)
+
+Bu beş oyun da bölüm sonuna kadar oynandı. Bahçe oyunları masaüstünde ve telefonda, "Sonra Ne Oldu?" masaüstünde. Görülen sorunlar düzeltildi:
+- **Okunmayan satırlar:** Aile Köyü ve Sayı Vadisi'nde "n doğru · n yanlış deneme" satırı ile "Bu görevin kelimeleri" başlığı eski koyu güvertenin açık renklerinde kalmıştı. Krem kartta neredeyse görünmüyorlardı. Artık koyu yeşil.
+- **Sahne şeridi:** Lezzet Pazarı, Aile Köyü ve Keşif Tapınağı'nda oyunun boyalı sahne şeridi kartın üstünde kalıyor, kartı ekranın altına itiyordu; düğmeler görünmüyordu. Kart açıkken şerit gizleniyor (`:has(+ … .gf-result)`, `garden-games-day.css`). Kartın kendi resmi aynı yeri zaten gösteriyor; tek kahraman kart.
+- **Aile Köyü resmi:** kart, içinde boyanmış düğmeler ve sayaçlar bulunan bir referans maket bandını (`village-landscape-masthead.webp`) kırpıp gösteriyordu; tilki logonun üstüne biniyordu. Artık tilki tek başına, daha büyük, kartın ışık huzmeleri üstünde. Maket bantları sonuç kartında kullanılmaz.
+- **Sayı Vadisi resmi:** kupa madalyası resmin sol üst köşesine sıkışmış ve kesilmişti; resim ince bir şeritti. Şimdi vadi resmi bandı dolduruyor ve kupa portalın tam ortasında.
+- **Sayı Vadisi hata notları:** "Soru oluşturulamadı" ve kayıt hatası notları da gündüz renginde (koyu kırmızı kutu / açık sarı yazı kalktı).
+- **Görülmeyen:** bahçe oyunlarının en son görevlerindeki `GameFinale` (bütün dünyanın bitişi) bu turda açılmadı. Gerçek cihaz ve çocukla deneme yapılmadı.

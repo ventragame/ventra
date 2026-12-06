@@ -303,8 +303,8 @@ test('V5 matching UI uses real responsive controls instead of a static screensho
  assert.match(ui,/<GardenHelp label="Nasıl Oynanır\?">/);
  assert.doesNotMatch(ui,/data:image\/png;base64|<canvas/);
  for(const name of [
-  'village-landscape-masthead.webp','village-flower-left.webp',
-  'village-flower-right.webp','village-ref-icons.webp'])
+  // The landscape masthead carries mock-up buttons and counters: kept on disk, never shown.
+  'village-flower-left.webp','village-flower-right.webp','village-ref-icons.webp'])
   assert.ok((css+premium).includes(name),name+' unused');
  for(const marker of ['fv5-prompt','fv5-answer-grid','fv5-scene'])
   assert.ok(css.includes(marker),marker);

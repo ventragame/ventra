@@ -71,9 +71,9 @@
 
 /* 6. Reward: honest result and a tap-to-hear recap with the word pictures. */
 .fv5-screen.fv7-screen .fv-guide-reward{width:118px;height:118px}
-.fv7-screen .fv7-win-stats{margin:4px 0 0;color:#fff4da;font-size:15px;font-weight:900}
+.fv7-screen .fv7-win-stats{margin:4px 0 0;color:#2d6555;font-size:15px;font-weight:900}
 .fv7-screen .fv7-recap{margin:12px auto 4px;max-width:700px}
-.fv7-screen .fv7-recap-title{margin-bottom:8px;color:#e9dcff;font-size:12px;font-weight:900;letter-spacing:.04em}
+.fv7-screen .fv7-recap-title{margin-bottom:8px;color:#5b7f6c;font-size:12px;font-weight:900;letter-spacing:.04em}
 .fv7-screen .fv7-recap-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .fv7-screen .fv7-recap-word{display:inline-flex;align-items:center;gap:6px;min-height:48px;
  padding:3px 14px 3px 4px;border-radius:999px;border:2px solid #ffe9b9;
@@ -83,7 +83,7 @@
 .fv7-screen .fv7-recap-art .fv3-word-art{width:40px;height:40px;max-width:40px;max-height:40px}
 .fv7-screen .fv7-recap-word:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #c68a88}
 .fv7-screen .fv7-recap-word:disabled{opacity:.8}
-.fv7-screen .fv7-recap-word:focus-visible{outline:3px solid #fff1a1;outline-offset:3px}
+.fv7-screen .fv7-recap-word:focus-visible{outline:3px solid #f4b83e;outline-offset:3px}
 /* Short screens: the next-mission button comes before the recap. */
 @media(max-height:940px){
  .fv7-screen .fv3-celebrate .fv7-recap{order:10;width:100%}
@@ -140,8 +140,9 @@
 .fv7-screen .fv-district-art-rooms{background-position:12.5% 50%}
 .fv7-screen .fv-district-art-objects{width:18px;background-size:1380% 100%;background-position:23.96% 50%}
 .fv7-screen .fv-district-art-routines{background-position:37.5% 50%}
-/* The reward card shows the painted village masthead behind the celebrating fox. */
-.fv7-screen .fv3-celebrate .gf-result-art{min-height:190px;background:url('/assets/family-village/reference-v5/village-landscape-masthead.webp') center 40%/cover no-repeat}
-.fv7-screen .fv3-celebrate .fv-guide-reward{margin:12px auto 0}
+/* The reward card: the celebrating fox alone on the frame's light rays. (The
+ * painted mastheads carry mock-up buttons and counters, so they never sit here.) */
+.fv7-screen .fv3-celebrate .gf-result-art{min-height:190px}
+.fv5-screen.fv7-screen .fv3-celebrate .fv-guide-reward{width:clamp(150px,16vw,176px);height:clamp(150px,16vw,176px);margin:8px auto 0}
 /* Phones: the feedback toast covers the place label while it shows. */
 @media(max-width:767px){.fv7-screen .fv5-scene:has(.fv7-toast) .fv3-place{visibility:hidden}}

@@ -505,8 +505,8 @@ export function NumberValleyAdventure({profileId,englishLevel,gradeLevel=null,pr
                 </div>}
             </div>}
           </section>
-           {stage!==1&&!current&&<p role="alert" className="mt-5 text-center text-amber-100">Soru oluşturulamadı. Önce Kristal Keşfi görevini tekrar oyna.</p>}
-          {saveError&&<p role="alert" className="mt-4 rounded-xl bg-rose-950/80 px-4 py-3 text-center text-sm">
+           {stage!==1&&!current&&<p role="alert" className="mt-5 rounded-xl border-2 border-amber-200 bg-amber-50 px-4 py-3 text-center font-bold text-amber-900">Soru oluşturulamadı. Önce Kristal Keşfi görevini tekrar oyna.</p>}
+          {saveError&&<p role="alert" className="mt-4 rounded-xl border-2 border-rose-200 bg-rose-50 px-4 py-3 text-center text-sm font-bold text-rose-900">
             {saveError} <button onClick={()=>void finish(answers,answers.length)}
               className="ml-2 font-black underline" disabled={saving}>Tekrar kaydet</button>
           </p>}

@@ -68,3 +68,21 @@ test('Result card celebrates: rays behind the art, readable empty stars, white s
  assert.match(css,/\.gf-result-confetti\{display:none\}/);
  assert.match(read('activities/animal-meadow-premium.css'),/\.am-shell \.am-done-best\{[^}]*color:#1b7d63\}/);
 });
+
+test('Garden result cards: dark readable stats and recap headings, the card is the one hero, honest art',()=>{
+ // Stats and "Bu görevin kelimeleri" lines sit on the cream card: never the old light-on-dark inks.
+ const family=read('activities/family-village-premium.css'),valley=read('activities/number-valley-premium.css');
+ assert.match(family,/\.fv7-win-stats\{[^}]*color:#2d6555/);
+ assert.match(family,/\.fv7-recap-title\{[^}]*color:#5b7f6c/);
+ assert.match(valley,/\.nv5-finale-stats\{[^}]*color:#2d6555;text-shadow:none/);
+ assert.match(valley,/\.nv5-recap-title\{[^}]*color:#5b7f6c/);
+ // The trophy sits in the middle of the portal, not in a corner.
+ assert.match(valley,/\.nv5-finale-medal\{position:absolute;left:50%;top:50%/);
+ // The painted mastheads carry mock-up buttons and counters: never behind the fox.
+ assert.doesNotMatch(family,/fv3-celebrate \.gf-result-art\{[^}]*masthead/);
+ // While the card is open the scene strip above it steps aside.
+ const garden=read('activities/garden-games-day.css');
+ for(const pair of ['\\.fm-scenery:has\\(\\+ \\.fm-workshop \\.gf-result\\)','\\.fv-scene:has\\(\\+ \\.fv-panel \\.gf-result\\)',
+  '\\.tp-scenery:has\\(\\+ \\.tp-workbench \\.gf-result\\)'])assert.match(garden,new RegExp(pair));
+ assert.doesNotMatch(read('activities/NumberValleyAdventure.tsx'),/bg-rose-950|text-amber-100/,'error notes are daylight too');
+});

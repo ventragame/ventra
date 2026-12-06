@@ -94,11 +94,12 @@
 
 /* 12. Reward screen: the celebration behind, honest result, tap-to-hear recap. */
 .nv6-root .nv5-finale .learning-motion{z-index:0}
-.nv6-root .nv5-finale-stage{width:100%;height:140px}
-.nv6-root .nv5-finale-medal{margin-top:22px}
-.nv6-root .nv5-finale-stats{margin:6px auto 0;font-size:15px;text-shadow:0 2px 0 #0b3b33,0 0 10px #0b3b33}
+/* The painted path fills the art band; the trophy sits in the middle of the portal. */
+.nv6-root .nv5-finale-stage{width:100%;height:clamp(170px,20vw,206px);margin:0;border:0;border-radius:0}
+.nv6-root .nv5-finale-medal{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%)}
+.nv6-root .nv5-finale-stats{margin:6px auto 0;font-size:15px;color:#2d6555;text-shadow:none}
 .nv6-root .nv5-recap{margin:14px auto 2px;max-width:640px}
-.nv6-root .nv5-recap-title{margin-bottom:8px;font-size:12px;font-weight:900;letter-spacing:.04em;color:#c9f3dd}
+.nv6-root .nv5-recap-title{margin-bottom:8px;font-size:12px;font-weight:900;letter-spacing:.04em;color:#5b7f6c}
 .nv6-root .nv5-recap-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .nv6-root .nv5-recap-word{display:inline-flex;align-items:center;gap:8px;min-height:46px;
  padding:5px 14px 5px 6px;border-radius:999px;border:2px solid #fff3c4;
@@ -109,7 +110,7 @@
  font-variant-numeric:tabular-nums}
 .nv6-root .nv5-recap-word:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #2b6e5bb0}
 .nv6-root .nv5-recap-word:disabled{opacity:.78}
-.nv6-root .nv5-recap-word:focus-visible{outline:3px solid #fff09d;outline-offset:3px}
+.nv6-root .nv5-recap-word:focus-visible{outline:3px solid #f4b83e;outline-offset:3px}
 /* Short screens: the next-chapter button comes before the recap. */
 @media(max-height:940px){
  .nv6-root .nv5-finale .nv5-recap{order:10}
@@ -150,8 +151,8 @@
  /* Auto side margins would shrink these flex items to their content. */
  .nv6-root .nv5-play>.nv5-answer-grid,.nv6-root .nv5-play>.nv5-crystals,
  .nv6-root .nv5-play>.nv5-word-forge,.nv6-root .nv5-play>.nv5-portal{width:100%;margin-top:auto!important}
- .nv6-root .nv5-finale-stage{height:112px}
- .nv6-root .nv5-finale-medal{width:68px;height:68px;margin-top:20px;font-size:30px}
+ .nv6-root .nv5-finale-stage{height:140px}
+ .nv6-root .nv5-finale-medal{width:68px;height:68px;margin:0;font-size:30px}
 }
 @media(prefers-reduced-motion:reduce){
  .nv6-root .nv5-toast,.nv6-root .nv5-answer[data-result],.nv6-root .nv5-forge-tile[data-wrong=true]{animation:none!important}
@@ -160,4 +161,4 @@
 /* Shared game frame (components/learning/game): two step rails, path then chapter. */
 .nv6-root .gf-bar{--gf-max:1080px}
 .nv6-root .nv5-bands,.nv6-root .nv5-chapters{max-width:1080px;margin:0 auto 10px}
-.nv6-root .nv5-finale .gf-result-art{min-height:150px}
+.nv6-root .nv5-finale .gf-result-art{min-height:0}

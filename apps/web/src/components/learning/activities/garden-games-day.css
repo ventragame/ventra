@@ -36,7 +36,6 @@ body .cg-shell :is(.cg4-scene-pill,.cg4-counter,.cg4-focus-label){background:rgb
 body .nv-root .nv-sky-stars{color:#ffffff;opacity:.6}
 body .nv-root .nv5-scene-kicker{background:rgba(255,253,246,.95);border-color:#fff;color:#17463b}
 body .nv-root .nv-landscape.nv5-landscape::before{background:linear-gradient(180deg,transparent 60%,rgba(18,40,70,.2) 100%)}
-body .nv-root .text-amber-100{color:#a86400}
 
 /* Lezzet Pazarı */
 body .fm-screen :is(.fm-scene-label,.fm4-scene-label){background:rgba(255,253,246,.95);border-color:#fff;color:#17463b;box-shadow:0 6px 14px rgba(20,50,90,.24)}
@@ -52,3 +51,10 @@ body .fv5-screen .fv5-panel::before,body .fv5-screen .fv5-panel::after{display:n
 body .fv-screen :is(.fv-scene,.fv3-scene)::after{background:linear-gradient(180deg,transparent 60%,rgba(18,40,70,.18) 100%)}
 body .tp-screen :is(.tp-scene-label,.tp6-scene-label){background:rgba(255,253,246,.95);border-color:#fff;color:#17463b;box-shadow:0 6px 14px rgba(20,50,90,.24)}
 body .tp-screen :is(.tp-scene-label,.tp6-scene-label) :is(strong,small,span){color:#17463b}
+
+/* Result card (2026-12-06): while a chapter's result card is open, the painted
+ * scene strip above it steps aside, so the card is the one hero (its art already
+ * shows the same place) and its buttons stay on screen. */
+body .fm-screen .fm-scenery:has(+ .fm-workshop .gf-result),
+body .fv-screen .fv-scene:has(+ .fv-panel .gf-result),
+body .tp-screen .tp-scenery:has(+ .tp-workbench .gf-result){display:none}
