@@ -449,7 +449,7 @@ export function StoryForestAdventure({profileId,gradeLevel,englishLevel,onBack,o
       <button type="button" className="gf-btn gf-btn--secondary" onClick={exitToChapters}>Hikâyeler</button>
      </>}>
      {rewardRecord&&<StoryRewardSummary stars={earnedStars} {...journeyEffort(rewardRecord)}/>}
-     {episode===6&&<GameFinale title="Hikâye Ormanı’nı baştan sona gezdin!"
+     {episode===6&&<GameFinale title="Bütün hikâye dünyalarını gezdin!"
       detail="Hikâyeyi Keşfet’in altı dünyasının hepsini tamamladın."/>}
     </GameResult>
     <StoryRewardLines rate={englishLevel==='Pre-A1'?.82:englishLevel==='A1'?.9:.96}

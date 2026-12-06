@@ -140,7 +140,8 @@ test('Every game closes its last chapter with the shared finale, only when the g
   'activities/AnimalMeadowAdventure.tsx':/\{stage===5&&<GameFinale /,
   // the whole valley: last chapter of the last path, every other path finished
   'activities/NumberValleyAdventure.tsx':/\{stage===5&&band===NUMBER_BANDS\[NUMBER_BANDS\.length-1\]\.id&&\n\s+NUMBER_BANDS\.every\(path=>path\.id===band\|\|progress\.completedByBand\[path\.id\]>=CHAPTERS\.length\)&&\n\s+<GameFinale /,
-  'sentence/LanternFestivalAdventure.tsx':/<GameFinale title="Cümle Meydanı tamamlandı!"/
+  // only Uyanan Meydan is published: the region is finished, never the whole island
+  'sentence/LanternFestivalAdventure.tsx':/<GameFinale title="Uyanan Meydan tamamlandı!"/
  };
  for(const [file,pattern] of Object.entries(games)){
   const code=src('components/learning/'+file);
@@ -152,4 +153,18 @@ test('Every game closes its last chapter with the shared finale, only when the g
  // Phones keep the last stop's two actions on the first screen next to the note.
  const academyCss=src('components/learning/academy/academy-adventure.css');
  assert.match(academyCss,/@media\(max-width:650px\)\{\n \.academy-finale \.academy-review\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}\n\}/);
+});
+
+test('Finales and final cards tell the truth and always offer one gold way on',()=>{
+ // A finale never claims more than the child finished.
+ const plaza=src('components/learning/sentence/LanternFestivalAdventure.tsx');
+ assert.doesNotMatch(plaza,/Cümle Meydanı tamamlandı/,'four Cümle Meydanı regions are still locked');
+ assert.match(plaza,/yeni bölgeleri yakında açılacak/);
+ assert.doesNotMatch(src('components/learning/story/StoryForestAdventure.tsx'),/Hikâye Ormanı’nı baştan sona gezdin/,
+  'Hikâyeyi Keşfet is one of the forest’s three games');
+ // The last chapter has no "next": the way back is the gold button, not two white ones.
+ assert.match(src('components/learning/harbor/HarborSpeechAdventure.tsx'),
+  /\{episode===HARBOR_EPISODES\.length&&<button type="button" className="gf-btn gf-btn--primary" onClick=\{backToMap\}>Bölüm Haritasına Dön<\/button>\}/);
+ assert.match(src('components/learning/writing/WritingWorkshopAdventure.tsx'),
+  /\{chapter===WORKSHOP_CHAPTERS\.length&&<button type="button" className="gf-btn gf-btn--primary" onClick=\{back\}>Bölüm Haritasına Dön<\/button>\}/);
 });

@@ -397,8 +397,10 @@ export function WritingWorkshopAdventure({profileId,englishLevel,gradeLevel,onBa
      {chapter<WORKSHOP_CHAPTERS.length&&<button type="button" className="gf-btn gf-btn--primary" onClick={()=>enter(chapter+1)}>
       Sonraki Bölüm →
      </button>}
+     {/* The last chapter has no "next": the way home is the one gold button. */}
+     {chapter===WORKSHOP_CHAPTERS.length&&<button type="button" className="gf-btn gf-btn--primary" onClick={back}>Bölüm Haritasına Dön</button>}
      <button type="button" className="gf-btn gf-btn--secondary" onClick={()=>enter(chapter)}>↻ Bu Bölümü Tekrar Oyna</button>
-     <button type="button" className="gf-btn gf-btn--secondary" onClick={back}>Bölüm Haritası</button>
+     {chapter<WORKSHOP_CHAPTERS.length&&<button type="button" className="gf-btn gf-btn--secondary" onClick={back}>Bölüm Haritası</button>}
     </>}>
     <div className="writing-finale-stats">
      <span><strong>{deck.length}</strong> görev</span>

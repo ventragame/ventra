@@ -129,3 +129,12 @@ Bir oyunun son bölümü bitince sonuç kartında çıkan `GameFinale` artık k�
 - **Okunmayan satırlar:** Hayvan Çayırı ve Renk Korusu'nun "Bu görevin kelimeleri" başlığı koyu oldu. Renk Korusu'nda gri soru paneli kreme döndü; lacivert üstünde koyu yazılı "Hatırlama" çipi açık bir çipe döndü. Hayvan Çayırı'nın lacivert "Pekiştirme" çipi de aynı açık çipe döndü.
 - **Kurdele resmi örtmesin:** Aile Köyü'nün tilkisi, Hayvan Çayırı'nın "Başardın!" kartı ve Renk Korusu'nun koru kartı, finalde kurdelenin üstünde kalacak kadar yukarı alındı.
 - **Nasıl denetlendi:** ilerleme yalnızca son bölüm kalacak şekilde test profiline yazıldı, son bölüm gerçekten oynandı, final ekranı açıldı ve görüntülendi. 15 finalin hepsi masaüstünde (1440×900) görüldü; Lezzet Pazarı, Diyalog Limanı ve Fener Festivali telefonda da (390×844). Sayı Vadisi için test profili A2 / 5. sınıf yapıldı ve önceki yolların keşif geçmişi yazıldı. Gerçek cihaz ve çocukla deneme yapılmadı.
+
+### Doğruluk ve tek altın düğme (2026-12-06)
+
+- **Final yazıları yalnızca bitenden söz eder:**
+  - Fener Festivali: "Uyanan Meydan tamamlandı!" (Cümle Meydanı'nın dört bölgesi hâlâ kilitli).
+  - Hikâyeyi Keşfet: "Bütün hikâye dünyalarını gezdin!" (orman üç oyundan biri, ormanın tamamı değil).
+- **Son bölümde altın düğme:** "Sonraki Bölüm" kalkınca Diyalog Limanı ve Yazı Atölyesi'nin son kartında iki beyaz düğme kalıyordu. Artık altın "Bölüm Haritasına Dön" var.
+- **Hayvan Çayırı açılışı incelendi:** oyun, bitmemiş ilk bölümden açılıyor; hata yok. Testlerde görülen "Keşfet"e dönüş, otomatik oynatıcının rail'e dokunmasıydı.
+

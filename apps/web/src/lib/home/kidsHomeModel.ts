@@ -15,7 +15,9 @@ import type {JourneyViewModel} from '@/lib/learning/englishCourseJourney';
 import type {TeachingSurfaceId} from '@/lib/learning/englishCurriculum';
 
 export type IslandLook='unknown'|'sleeping'|'awake'|'complete';
-export type IslandProgressRead={completed:number;total:number}|null;
+/** `upcoming`: the island still has locked, planned regions (Cümle Meydanı: only Uyanan
+ * Meydan is published), so finishing every open game is not finishing the island. */
+export type IslandProgressRead={completed:number;total:number;upcoming?:boolean}|null;
 
 export interface IslandHomeState{
  id:IslandId;
@@ -25,6 +27,8 @@ export interface IslandHomeState{
  completed:number|null;
  total:number|null;
  isNext:boolean;
+ /** More regions are still locked; never shown as a finished island. */
+ upcoming:boolean;
 }
 
 export function islandPercent(read:IslandProgressRead):number|null{
@@ -39,7 +43,8 @@ export function islandPercent(read:IslandProgressRead):number|null{
 
 export function islandLook(read:IslandProgressRead,isNext:boolean):IslandLook{
  if(!read||!(read.total>0))return 'unknown';
- if(read.completed>=read.total)return 'complete';
+ // An island with locked regions never gets the medal: its open part is done, not the island.
+ if(read.completed>=read.total)return read.upcoming?'awake':'complete';
  if(read.completed>0||isNext)return 'awake';
  return 'sleeping';
 }
@@ -51,7 +56,7 @@ export function islandHomeStates(
   const read=reads[island.id]??null;
   const isNext=island.id===next;
   return {id:island.id,look:islandLook(read,isNext),percent:islandPercent(read),
-   completed:read?read.completed:null,total:read?read.total:null,isNext};
+   completed:read?read.completed:null,total:read?read.total:null,isNext,upcoming:Boolean(read?.upcoming)};
  });
 }
 

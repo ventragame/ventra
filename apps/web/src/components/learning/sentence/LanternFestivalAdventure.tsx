@@ -349,8 +349,9 @@ export function LanternFestivalAdventure({profileId,gradeLevel,englishLevel,hist
      <button type="button" className="gf-btn gf-btn--secondary" onClick={onExit}>Cümle Meydanı’na Dön</button>
     </>}>
     <SentenceQuestReward independent={independent}/>
-    <GameFinale title="Cümle Meydanı tamamlandı!"
-     detail="Altı görevin hepsinde İngilizce cümleler kurdun."/>
+    {/* Only Uyanan Meydan is published: the region is done, never the whole island. */}
+    <GameFinale title="Uyanan Meydan tamamlandı!"
+     detail="Altı görevin hepsinde İngilizce cümleler kurdun. Cümle Meydanı’nın yeni bölgeleri yakında açılacak."/>
     <div className="lf-result-grid">
      <div><strong>{total}</strong>İngilizce cümle</div><div><strong>{independent}</strong>bağımsız çözüm</div>
      <div><strong>{bestStreak}</strong>en uzun seri</div><div><strong>{formatTime(seconds)}</strong>süre</div></div>

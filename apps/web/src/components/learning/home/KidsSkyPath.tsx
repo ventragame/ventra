@@ -21,6 +21,8 @@ type Props={
 export function islandStatusText(state:IslandHomeState):string{
  if(state.look==='unknown')return 'İlerleme okunamadı';
  if(state.look==='complete')return '✓ Tamamlandı';
+ if(state.upcoming&&state.completed!==null&&state.total!==null&&state.completed>=state.total)
+  return '✓ Açık bölge bitti · yenisi yakında';
  if(state.look==='sleeping')return 'Seni bekliyor ✨';
  if(state.isNext&&!state.completed)return 'Hadi başlayalım!';
  return '%'+String(state.percent??0)+' tamamlandı';

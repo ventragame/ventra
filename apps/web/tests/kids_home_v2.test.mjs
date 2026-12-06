@@ -16,6 +16,9 @@ test('An island sleeps until it is played; a failed read is never drawn as sleep
  assert.equal(islandLook({completed:2,total:5},false),'awake');
  assert.equal(islandLook({completed:5,total:5},false),'complete');
  assert.equal(islandLook({completed:0,total:0},false),'unknown');
+ // Cümle Meydanı: every open game done, four regions still locked: no medal, no "Tamamlandı".
+ assert.equal(islandLook({completed:6,total:6,upcoming:true},false),'awake');
+ assert.equal(islandLook({completed:3,total:6,upcoming:true},false),'awake');
  assert.equal(islandPercent(null),null);
  assert.equal(islandPercent({completed:1,total:73}),1);
  assert.equal(islandPercent({completed:1,total:400}),1,'a started island never rounds down to 0 %');
@@ -85,11 +88,24 @@ test('Map: sleeping is a look, never a lock; the beacon stays inside the island 
  assert.match(game,/islandStates: islandStatesRef\.current/);
  assert.match(game,/EventBus\.emit\('UPDATE_ISLAND_STATES',islandStatesRef\.current\)/);
  const page=src('app/kids/page.tsx');
- assert.match(page,/story_castle:plazaProgress\?\{completed:plazaProgress\.completedLevels,total:6\}:null/);
+ assert.match(page,/story_castle:plazaProgress\?\{completed:plazaProgress\.completedLevels,total:6,upcoming:true\}:null/);
  assert.match(page,/speaking_harbor:harborCompleted===null\?null:/);
  assert.match(page,/islandHomeStates\(islandReads, nextStep\?\.islandId \?\? null\)/);
  // A failed recommendation read is an honest error with a retry, not an empty card.
  assert.match(page,/catch\(err\)\{console\.warn\('Course journey could not be read',err\);nextJourney=\{status:'error'\};\}/);
  const path=src('components/learning/home/KidsSkyPath.tsx');
  assert.match(path,/if\(state\.look==='unknown'\)return 'İlerleme okunamadı';/);
+});
+
+test('An island with locked regions is never shown as finished',()=>{
+ const [plaza]=islandHomeStates({word_garden:null,story_castle:{completed:6,total:6,upcoming:true},listening_forest:null,
+  speaking_harbor:null,sentence_workshop:null,language_academy:null},null).filter(s=>s.id==='story_castle');
+ assert.equal(plaza.look,'awake');
+ assert.equal(plaza.upcoming,true);
+ const sky=src('components/learning/home/KidsSkyPath.tsx');
+ assert.match(sky,/return '✓ Açık bölge bitti · yenisi yakında';/);
+ const page=src('app/kids/page.tsx');
+ assert.match(page,/story_castle:plazaProgress\?\{completed:plazaProgress\.completedLevels,total:6,upcoming:true\}:null,/);
+ assert.match(page,/completed\?\(state\?\.upcoming\?'✓ Bölge bitti':'✓ Tamamlandı'\)/);
+ assert.match(page,/'Uyanan Meydan · '\+String\(plazaProgress\.completedLevels\)\+' \/ 6 görev tamamlandı'/);
 });

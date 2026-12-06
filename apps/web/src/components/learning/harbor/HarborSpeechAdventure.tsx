@@ -586,8 +586,10 @@ export function HarborSpeechAdventure({profileId,englishLevel,gradeLevel,onBack,
       </div></>}
      actions={<>
       {episode<HARBOR_EPISODES.length&&<button type="button" className="gf-btn gf-btn--primary" onClick={()=>start(episode+1)}>Sonraki Bölüm →</button>}
+      {/* The last chapter has no "next": the way home is the one gold button. */}
+      {episode===HARBOR_EPISODES.length&&<button type="button" className="gf-btn gf-btn--primary" onClick={backToMap}>Bölüm Haritasına Dön</button>}
       <button type="button" className="gf-btn gf-btn--secondary" onClick={()=>start(episode)}>↻ Bu Bölümü Tekrar Oyna</button>
-      <button type="button" className="gf-btn gf-btn--secondary" onClick={backToMap}>Bölüm Haritası</button>
+      {episode<HARBOR_EPISODES.length&&<button type="button" className="gf-btn gf-btn--secondary" onClick={backToMap}>Bölüm Haritası</button>}
      </>}>
      <div className="harbor-finale-stats" aria-label="Bölüm sonuçları">
       <span><strong>{script.length}/{script.length}</strong> öğrenme adımı</span>

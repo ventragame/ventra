@@ -481,7 +481,7 @@ export default function VentraKidsWorldPage() {
     :focusedIsland==='sentence_workshop'?Math.round(100*(workshopCompleted??0)/5)
     :focusedIsland==='language_academy'?Math.round(100*(academyCompleted??0)/6):wordGardenProgressPercent;
   const focusedCountText=focusedIsland==='story_castle'
-    ?(plazaProgress?String(plazaProgress.completedLevels)+' / 6 görev tamamlandı':'İlerleme okunamadı')
+    ?(plazaProgress?'Uyanan Meydan · '+String(plazaProgress.completedLevels)+' / 6 görev tamamlandı':'İlerleme okunamadı')
     :focusedIsland==='listening_forest'
     ?(forestProgress&&sequenceProgress&&detectiveProgress?String(forestProgress.completedLevels+sequenceProgress.completedLevels+detectiveProgress.completedLevels)+' / 18 hikâye görevi tamamlandı':'İlerleme okunamadı')
     :focusedIsland==='speaking_harbor'?(harborCompleted===null?'İlerleme okunamadı':String(harborCompleted)+' / 5 diyalog görevi tamamlandı')
@@ -492,7 +492,8 @@ export default function VentraKidsWorldPage() {
   // Kids home V2: every island's real progress (null = not read, never zero).
   const islandReads:Record<IslandId,IslandProgressRead>={
     word_garden:gardenOverall?{completed:gardenOverall.completed,total:gardenOverall.total}:null,
-    story_castle:plazaProgress?{completed:plazaProgress.completedLevels,total:6}:null,
+    // Only Uyanan Meydan is published; four planned regions are still locked.
+    story_castle:plazaProgress?{completed:plazaProgress.completedLevels,total:6,upcoming:true}:null,
     listening_forest:forestProgress&&sequenceProgress&&detectiveProgress
       ?{completed:forestProgress.completedLevels+sequenceProgress.completedLevels+detectiveProgress.completedLevels,total:18}:null,
     speaking_harbor:harborCompleted===null?null:{completed:harborCompleted,total:5},
@@ -706,7 +707,7 @@ export default function VentraKidsWorldPage() {
             </span>
             <span className="kids-dock-copy">
               <span className="kids-dock-title">{island.nameTr}</span>
-              <span className="kids-dock-status">{selected?'✓ Seçili':completed?'✓ Tamamlandı':state?.isNext?'★ Sıradaki':playable?'✦ Ada Seç':'🔒 Yakında'}</span>
+              <span className="kids-dock-status">{selected?'✓ Seçili':completed?(state?.upcoming?'✓ Bölge bitti':'✓ Tamamlandı'):state?.isNext?'★ Sıradaki':playable?'✦ Ada Seç':'🔒 Yakında'}</span>
             </span>
           </button>;
         })}

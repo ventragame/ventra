@@ -48,3 +48,15 @@ Altı ada konsepti korundu; değişen, sayfanın kuruluşu. Amaç: çocuğun ön
   - Telefonda altı ada durağı görünür.
   - Sayfa hatası yok.
 - **Yapılmayanlar:** gerçek Android/iOS cihaz, ekran okuyucu ve gerçek çocukla deneme. Tasarım kararları (uyuyan ada, sıradaki işareti) çocuklarla sınanmadı.
+
+## Kilitli bölgeleri olan ada (2026-12-06)
+
+Cümle Meydanı'nda yalnızca Uyanan Meydan yayında; dört bölge daha kilitli. Bu yüzden altı görevin hepsi bitse bile ada "bitti" sayılmaz:
+- **Model:** ilerleme okumasına `upcoming:true` eklendi. `islandLook` böyle bir adayı `complete` değil `awake` sayar.
+- **Haritada:** madalya çıkmaz.
+- **Gökyüzü yolunda:** "✓ Açık bölge bitti · yenisi yakında" yazar.
+- **Ada çubuğunda:** "✓ Bölge bitti" yazar.
+- **Ada kartında:** "Uyanan Meydan · n / 6 görev tamamlandı" yazar.
+
+Fener Festivali'nin finali de "Uyanan Meydan tamamlandı!" der, yeni bölgelerin yakında açılacağını söyler.
+
