@@ -41,19 +41,19 @@ test('UX V5 island dock labels selection honestly instead of suggesting it opens
  assert.match(page,/handleFocusIsland\(island.id\)/);
  assert.match(page,/handleOpenLearningPath\(focusedIsland\)/);
 });
-test('Touch-screen dock and island panel retain accessible semantics with no fabricated progression',()=>{
+test('Island dock and island card retain accessible semantics with no fabricated progression',()=>{
  assert.match(page,/aria-pressed=\{selected\}/);
  assert.match(page,/role="progressbar"/);
  assert.match(page,/gardenOverall\.completed/);
  assert.match(page,/onOpenLearningPath/);
- assert.match(style, /@media\(max-width:640px\)/);
+ assert.match(style,/@media \(max-width:640px\)/);
  assert.match(style,/safe-area-inset-bottom/);
- assert.match(style,/min-height:5[012]px/);
+ assert.match(style,/\.kids-dock-island\{[^}]*min-height:52px/);
  assert.doesNotMatch(page,/Seviye Haritasını Aç/);
 });
 
 test('R2 island nameplates have explicit anchors instead of overlapping the next artwork',async()=>{
- const {ARCHIPELAGO_DESKTOP_BADGES,archipelagoBadgeAnchor,archipelagoOpticalShiftPixels}=
+ const {ARCHIPELAGO_DESKTOP_BADGES,archipelagoBadgeAnchor,archipelagoOpticalShiftPixels,archipelagoLeftReservePixels}=
    await import('../src/lib/game/archipelagoPresentation.ts');
  const {ARCHIPELAGO_ISLANDS_ORDERED}=await import('../../../packages/shared/src/archipelago.ts');
  assert.equal(Object.keys(ARCHIPELAGO_DESKTOP_BADGES).length,6);
@@ -69,11 +69,15 @@ test('R2 island nameplates have explicit anchors instead of overlapping the next
      'island plaques must not overlap: '+a.id+' vs '+b.id);
  }
  assert.deepEqual(archipelagoBadgeAnchor('word_garden',true),{x:0,y:223});
+ // Kids home V2: ≤900 px has no Phaser map (sky path); wider, the panorama is
+ // centred in the space right of the "play next" card.
  assert.equal(archipelagoOpticalShiftPixels(390),0);
- assert.equal(archipelagoOpticalShiftPixels(960),0);
- assert.ok(archipelagoOpticalShiftPixels(1773)>=80);
- assert.ok(archipelagoOpticalShiftPixels(1440)<archipelagoOpticalShiftPixels(1773));
- assert.ok(archipelagoOpticalShiftPixels(3440)<=86);
+ assert.equal(archipelagoOpticalShiftPixels(900),0);
+ for(const width of [960,1280,1440,1920,3440]){
+  const reserve=archipelagoLeftReservePixels(width);
+  assert.ok(reserve>=370&&reserve<=430,'card column at '+width+': '+reserve);
+  assert.equal(archipelagoOpticalShiftPixels(width),Math.round((reserve-20)/2));
+ }
 });
 test('R2 independent islands use responsive labels, revised plaques and subtle fairy-dust routes',()=>{
  const map=fs.readFileSync(new URL('../src/lib/game/archipelagoPresentation.ts',import.meta.url),'utf8');
@@ -107,17 +111,28 @@ test('V2 mobile camera has distinct overview and focus framing with reserved UI 
  assert.match(scene,/const mode = this\.isPanoramaMode\(\)/);
  assert.match(scene,/this\.cameras\.main\.useBounds = !this\.isPanoramaMode\(\)/);
 });
-test('V2 mobile sheet, tools and viewport preserve access to six islands',()=>{
+test('Kids home V2: phones and tablets get the sky path, grown-up tools sit behind one button',()=>{
+ const path=fs.readFileSync(new URL('../src/components/learning/home/KidsSkyPath.tsx',import.meta.url),'utf8');
+ const menu=fs.readFileSync(new URL('../src/components/learning/home/KidsAdultMenu.tsx',import.meta.url),'utf8');
  assert.match(page,/height: '100dvh'/);
- assert.match(page,/kids-mobile-tools/);
- assert.match(page,/Ebeveyn ve bulut/);
- assert.match(page,/kids-island-detail--overview/);
- assert.match(page,/kids-island-expand/);
+ assert.match(page,/window\.matchMedia\('\(max-width: 900px\)'\)/);
+ // No Phaser below 900 px: the scrollable path replaces the one-island camera.
+ assert.match(page,/\{isCompactHome \? \(\s*<KidsSkyPath/);
+ assert.match(page,/onOpenIsland=\{\(id\) => handleOpenLearningPath\(id\)\}/);
+ assert.match(page,/inert=\{isCompactHome && isWorldLocked\}/);
  assert.match(page,/WORLD_OVERVIEW_CHANGED/);
+ assert.match(path,/states\.map\(/);
+ assert.match(path,/aria-label=\{islandLabel\(state\)\}/);
+ assert.match(path,/loading=\{index<2\|\|state\.isNext\?'eager':'lazy'\}/);
+ // Grown-up tools: one button; parent and cloud still open through the gate.
+ assert.match(page,/<KidsAdultMenu compact=\{isCompactHome\}/);
+ assert.match(page,/const openParentGate = \(\) => \{ soundService\.unlockAudio\(\); setIsParentGateOpen\(true\); \}/);
+ assert.match(menu,/Ebeveyn ve bulut/);
+ assert.match(menu,/Ebeveyn doğrulamasıyla açılır/);
+ assert.match(menu,/aria-expanded=\{open\}/);
+ assert.match(menu,/event\.key==='Escape'/);
  assert.match(style,/safe-area-inset-top/);
- assert.match(style,/kids-mobile-menu-backdrop/);
- assert.match(style,/kids-world-dock\{scroll-padding-inline/);
- assert.match(style,/kids-island-detail:not\(\.kids-island-detail--expanded\)/);
+ assert.match(style,/\.kids-world-canvas--path\{overflow-x:hidden;overflow-y:auto/);
 });
 
 test('V3 spotlight isolates selected island on phones and tablets',()=>{
@@ -137,12 +152,13 @@ test('V3 desktop keeps real island art and prevents permanently overlapping labe
  assert.match(style,/@media \(min-width:901px\)/);
  assert.match(page,/ARCHIPELAGO_ISLANDS_ORDERED\.map/);
 });
-test('V3 phone and tablet navigation remains reachable without giant dark panels',()=>{
- assert.match(style,/@media\(max-width:900px\)/);
- assert.match(style,/kids-island-detail-inner\{/);
- assert.match(style,/background:linear-gradient\(135deg,rgba\(250,255,248/);
+test('Kids home V2 is one bright sky: light cards, readable text, reduced motion honoured',()=>{
+ assert.match(style,/--kh-card:rgba\(255,253,246,\.95\)/);
  assert.match(style,/text-overflow:ellipsis/);
- assert.match(style,/max-width:420px/);
+ assert.doesNotMatch(style,/font-size:(?:[0-9]|1[01])(?:\.\d+)?px/,'no text below 12 px');
+ assert.match(style,/@media\(prefers-reduced-motion:reduce\)\{[^]*\.ksp-art/);
+ assert.doesNotMatch(page,/bg-\[#050914\]/,'boot screen uses the sky, not a dark page');
+ assert.match(page,/className="kids-boot"/);
  const nextCfg=fs.readFileSync(new URL('../next.config.mjs',import.meta.url),'utf8');
  assert.match(nextCfg,/devIndicators: false/);
 });
@@ -159,8 +175,8 @@ test('V3 six desktop islands have non-overlapping base illustration footprints',
  }
 });
 
-test('Desktop panorama centers all six islands and uses the available screen height',async()=>{
- const {archipelagoCameraFraming,archipelagoOpticalShiftPixels}=
+test('Desktop panorama keeps the card column free and the islands above the dock',async()=>{
+ const {archipelagoCameraFraming,archipelagoOpticalShiftPixels,archipelagoLeftReservePixels}=
    await import('../src/lib/game/archipelagoPresentation.ts');
  const {ARCHIPELAGO_ISLANDS_ORDERED}=await import('../../../packages/shared/src/archipelago.ts');
  const bounds={width:1640,height:1120,centerX:1210,centerY:760};
@@ -172,10 +188,11 @@ test('Desktop panorama centers all six islands and uses the available screen hei
      const screenX=width/2+(x-cameraX)*frame.zoom;
      const screenY=height/2+(y-frame.y)*frame.zoom;
      const radius=230*frame.zoom;
-     assert.ok(screenX-radius>=-1&&screenX+radius<=width+1,
-       island.id+' horizontal crop at '+width+'x'+height);
-     assert.ok(screenY-radius>=70&&screenY+radius<=height-65,
-       island.id+' vertical crop at '+width+'x'+height);
+     assert.ok(screenX-radius>=archipelagoLeftReservePixels(width)-1&&screenX+radius<=width+1,
+       island.id+' clear of the card at '+width+'x'+height);
+     // The dock (bottom right) is up to 138 px tall plus its margin.
+     assert.ok(screenY-radius>=70&&screenY+radius<=height-(height>=900?152:118),
+       island.id+' clear of HUD and dock at '+width+'x'+height);
    }
    if(width===1764) assert.ok(frame.zoom>=0.49,
      'Desktop islands should be legible instead of tiny');
@@ -299,13 +316,18 @@ test('Premium six-island skybridge ring: one hand-built timber material on every
  assert.match(scene,/const haloAura=this\.add\.ellipse\(/);
 });
 
-test('World HUD never overlaps: compact map button replaces the title on mid-size screens',()=>{
- assert.match(page,/className="kids-hud-icon kids-hud-map-compact" aria-label="Genel haritayı göster"/);
- assert.doesNotMatch(page,/kids-hud-icon lg:hidden/,'a Tailwind lg:hidden lost to .kids-hud-icon{display:flex}');
- assert.match(page,/\{isMuted\?'🔇':'🔊'\}/,'the sound button shows a speaker, not a slider glyph');
- assert.match(style,/\.kids-hud-icon\.kids-hud-map-compact\{display:none\}/);
- assert.match(style,/@media\(max-width:1879px\) and \(min-width:1561px\)\{\s*\.kids-world-hud\{grid-template-columns:auto minmax\(0,1fr\) auto\}/);
- assert.match(style,/@media\(max-width:1560px\) and \(min-width:901px\)\{\s*\.kids-world-hud\{grid-template-columns:1fr auto\}\s*\.kids-hud-title\{display:none\}\s*\.kids-hud-icon\.kids-hud-map-compact\{display:flex\}/);
+test('Child top bar: avatar, stars, passport, sound and one grown-up button; map button only when an island is pinned',()=>{
+ const hud=page.slice(page.indexOf('<header'),page.indexOf('</header>'));
+ assert.match(hud,/kh-chip--profile/);
+ assert.match(hud,/kh-chip--stars/);
+ assert.match(hud,/kh-chip--coins/);
+ assert.match(hud,/\{isMuted\?'🔇':'🔊'\}/,'the sound button shows a speaker, not a slider glyph');
+ assert.match(hud,/<KidsAdultMenu/);
+ assert.match(hud,/\{!isCompactHome && !isWorldOverview && isIslandPinned && \(/);
+ assert.match(hud,/aria-label="Genel haritayı göster"/);
+ // Grown-up destinations are no longer separate child-bar buttons.
+ assert.doesNotMatch(hud,/İngilizce Yolculuğum|Oyun Yolum|Ebeveyn & Bulut|href="\/"/);
+ assert.match(style,/\.kids-world-hud>\*\{pointer-events:auto\}/);
 });
 
 test('Profile picker uses illustrated, unlocked characters without weakening profile ownership',()=>{

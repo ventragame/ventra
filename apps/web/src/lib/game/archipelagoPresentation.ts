@@ -17,11 +17,20 @@ export function archipelagoBadgeAnchor(id:IslandId,portrait:boolean):Archipelago
   return portrait?{x:0,y:223}:ARCHIPELAGO_DESKTOP_BADGES[id];
 }
 
-/** Optical correction accounts for the heavy left info card without moving
- * island artwork or permanently biasing the narrow-screen focus camera. */
+/** Kids home V2: on wide screens the "play next" card sits bottom-left
+ * (kids-world-premium.css: width 340 px up to 1240 px, then 372 px, left
+ * margin clamp(14px,2.4vw,40px)). The panorama keeps that column free. */
+export function archipelagoLeftReservePixels(viewportWidth:number):number {
+  if(!Number.isFinite(viewportWidth)||viewportWidth<=900)return 0;
+  const card=viewportWidth<=1240?340:372;
+  const margin=Math.min(40,Math.max(14,viewportWidth*0.024));
+  return Math.round(card+margin+18);
+}
+
+/** The panorama is centred in the space right of the card, not on screen. */
 export function archipelagoOpticalShiftPixels(viewportWidth:number):number {
-  if(!Number.isFinite(viewportWidth)||viewportWidth<=1000)return 0;
-  return Math.min(86,Math.max(0,(viewportWidth-1000)*0.115));
+  const reserve=archipelagoLeftReservePixels(viewportWidth);
+  return reserve>0?Math.round((reserve-20)/2):0;
 }
 
 export interface ArchipelagoCameraFrameInput {
@@ -47,8 +56,10 @@ export function archipelagoCameraFraming({
   const top = desktopOverview
     ? Math.min(110, Math.max(84, height * 0.13))
     : narrow ? (shortLandscape ? 64 : 94) : 96;
+  // Desktop: the island dock (bottom right) is ~138 px tall, ~104 px below 900 px
+  // height (kids-world-premium.css); the bottom row of islands stays above it.
   const bottom = desktopOverview
-    ? Math.min(100, Math.max(80, height * 0.12))
+    ? (height >= 900 ? 156 : 122)
     : narrow ? (mode === 'overview' ? 86 : shortLandscape ? 88 : 230) : 240;
   const availableWidth = Math.max(160, width - (width <= 900 ? 36 : 160));
   const availableHeight = Math.max(110, height - top - bottom);
@@ -67,8 +78,11 @@ export function archipelagoCameraFraming({
     }
   } else {
     const inset = desktopOverview ? 100 : narrow ? 100 : 150;
-    zoom = Math.max(0.12, Math.min(1.15,
-      availableWidth / (bounds.width + inset),
+    // Desktop: the islands must also fit beside the left card (20 px air each side).
+    const fitWidth = desktopOverview
+      ? Math.max(160, width - archipelagoLeftReservePixels(width) - 40) / bounds.width
+      : availableWidth / (bounds.width + inset);
+    zoom = Math.max(0.12, Math.min(1.15, fitWidth,
       availableHeight / (bounds.height + inset)));
     x = bounds.centerX;
     y = bounds.centerY + (bottom - top) / (2 * zoom);

@@ -156,7 +156,9 @@ test('Course can actually route to ALL Word Garden subgames, Story Forest three 
  assert.match(kids,/onOpenSurface=\{handleOpenCourseSurface\}/);
  assert.match(kids,/initialSurface=\{journeySurface\}/);
  assert.match(kids,/initialGame=\{journeySurface==='forest.discovery'/);
- assert.match(kids,/kids-course-floating/);
+ // Kids home V2: the journey's primary recommendation is the home's one "Oyna".
+ assert.match(kids,/onPlay=\{handleOpenCourseSurface\}/);
+ assert.match(kids,/const nextStep = nextStepFrom\(journey\);/);
  assert.match(kids,/isJourneyOpen \|\|/);
  for(const section of ['alphabet','themes','animals','colors','numbers','food','family','sanctuary']){
   assert.match(garden,new RegExp("'"+section+"'"));

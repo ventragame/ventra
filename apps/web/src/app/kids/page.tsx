@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 // Remember the focused control before modals make the page inert (focus return).
 import '@/lib/a11y/focusMemory';
 import {
@@ -44,8 +43,12 @@ import { soundService } from '../../lib/audio/SoundService';
 import { AvatarPortrait } from '../../components/profile/AvatarPortrait';
 const AudioSettingsPanel = dynamic(() => import('../../components/audio/AudioSettingsPanel').then((module) => module.AudioSettingsPanel), { loading: () => <div role="status" className="text-center text-sm text-sky-100 p-6">Ventra bölümü yükleniyor…</div> });
 import { EventBus, setWorldInputLocked } from '../../lib/game/EventBus';
+import {loadJourneySnapshot,buildJourneyViewModel} from '../../lib/learning/englishCourseJourney';
+import {islandHomeStates,nextStepFrom,type HomeJourney,type IslandProgressRead} from '../../lib/home/kidsHomeModel';
+import {KidsNextStepCard,islandThumb} from '../../components/learning/home/KidsNextStepCard';
+import {KidsSkyPath} from '../../components/learning/home/KidsSkyPath';
+import {KidsAdultMenu} from '../../components/learning/home/KidsAdultMenu';
 import './kids-world-premium.css';
-import './kids-course-entry.css';
 
 /** The home island's art starts downloading with the page, before the map's
  * code arrives: the same file the map draws first (WorldScene uses the mobile
@@ -63,15 +66,12 @@ const DynamicPhaserGame = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div role="status" aria-live="polite" className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-[#07162d] via-[#0c3451] to-[#0b4b66] px-5 text-center text-white">
-        <div className="relative mb-5 flex h-24 w-24 items-center justify-center" aria-hidden="true">
-          <div className="absolute inset-1 rounded-full bg-sky-300/25 blur-2xl" />
-          <div className="relative grid h-20 w-20 place-items-center rounded-[25px] border border-emerald-200/40 bg-gradient-to-br from-sky-400/35 to-emerald-400/30 text-4xl shadow-xl shadow-sky-950/30">🏝️</div>
-          <span className="absolute -right-2 -top-1 text-2xl text-amber-200 motion-safe:animate-pulse">✦</span>
-        </div>
-        <p className="text-xs font-black tracking-[0.2em] text-amber-200">VENTRA · BÜYÜLÜ ADALAR</p>
-        <h2 className="mt-3 text-2xl font-black tracking-tight text-white sm:text-3xl">Maceran Başlıyor!</h2>
-        <p className="mt-2 max-w-sm text-sm font-semibold leading-relaxed text-sky-100">Sihirli adalar seni bekliyor. Birazdan keşfe çıkıyoruz!</p>
+      <div role="status" aria-live="polite" className="kids-boot kids-boot--inline">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="kids-boot-island" src="/assets/kids-islands/thumbs/word_garden-320.webp" alt="" width={320} height={320} />
+        <p className="kids-boot-eyebrow">VENTRA · BÜYÜLÜ ADALAR</p>
+        <h2 className="kids-boot-title">Maceran Başlıyor!</h2>
+        <p className="kids-boot-text">Sihirli adalar seni bekliyor. Birazdan keşfe çıkıyoruz!</p>
       </div>
     )
   }
@@ -109,9 +109,14 @@ export default function VentraKidsWorldPage() {
 
   // Aktif Seçili / Odaklanılan Ada (Navigasyon ve Detay Kartı İçin)
   const [focusedIsland, setFocusedIsland] = useState<IslandId>('word_garden');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isIslandDetailExpanded, setIsIslandDetailExpanded] = useState(false);
+  /** Desktop card: the next step, or an island the child picked in the dock. */
+  const [isIslandPinned, setIsIslandPinned] = useState(false);
   const [isWorldOverview, setIsWorldOverview] = useState(false);
+  /** The course journey's recommendation drives the one "play next" button. */
+  const [journey, setJourney] = useState<HomeJourney>({status:'loading'});
+  /** ≤900 px: the scrollable sky path (no Phaser); wider: the Phaser panorama. */
+  const [isCompactHome, setIsCompactHome] = useState<boolean>(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches);
 
   // Öğrenme Yolu ve Bulut Geçişi
   const [activeRegion, setActiveRegion] = useState<string | null>(null);
@@ -140,9 +145,16 @@ export default function VentraKidsWorldPage() {
   }, [isWorldLocked]);
 
   useEffect(() => {
+    const query = window.matchMedia('(max-width: 900px)');
+    const sync = () => setIsCompactHome(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
     const onOverviewChange = (overview: boolean) => {
       setIsWorldOverview(Boolean(overview));
-      if (overview) setIsIslandDetailExpanded(false);
     };
     EventBus.on('WORLD_OVERVIEW_CHANGED', onOverviewChange);
     if (new URLSearchParams(window.location.search).get('overview') === '1') {
@@ -150,29 +162,6 @@ export default function VentraKidsWorldPage() {
     }
     return () => EventBus.off('WORLD_OVERVIEW_CHANGED', onOverviewChange);
   }, []);
-
-  useEffect(() => {
-    setMobileMenuOpen(false);
-    setIsIslandDetailExpanded(false);
-    const dock = document.querySelector<HTMLElement>('.kids-world-dock');
-    const active = dock?.querySelector<HTMLElement>('[data-selected="true"]');
-    if (dock && active && window.matchMedia('(max-width: 900px)').matches) {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      dock.scrollTo({
-        left: Math.max(0, active.offsetLeft - (dock.clientWidth - active.clientWidth) / 2),
-        behavior: reduced ? 'instant' : 'smooth'
-      });
-    }
-  }, [focusedIsland]);
-
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const onEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMobileMenuOpen(false);
-    };
-    window.addEventListener('keydown', onEscape);
-    return () => window.removeEventListener('keydown', onEscape);
-  }, [mobileMenuOpen]);
 
   useEffect(() => {
     setIsMuted(soundService.getMuted());
@@ -216,6 +205,12 @@ export default function VentraKidsWorldPage() {
         getProgressRepository().getAllLevelProgress(ACADEMY_GAME_ID,profile.id)
       ]);
       const stars=await getProgressRepository().getTotalStars(profile.id);
+      // The "play next" recommendation; a failed read shows an honest error, never a guess.
+      let nextJourney:HomeJourney;
+      try{
+        const snapshot=await loadJourneySnapshot(getProgressRepository(),profile.id,profile.englishLevel??'Pre-A1',profile.gradeLevel??null);
+        nextJourney={status:'ready',model:buildJourneyViewModel(snapshot)};
+      }catch(err){console.warn('Course journey could not be read',err);nextJourney={status:'error'};}
       let passport:Awaited<ReturnType<typeof getPassport>>|null=null;
       try{passport=await getPassport(getProgressRepository(),profile.id);}
       catch(err){console.warn('P5 rewards could not be read',err);}
@@ -250,6 +245,7 @@ export default function VentraKidsWorldPage() {
       setCoinBalance(passport?passport.balance:null);
       setAvatarEquipment(passport?passport.economy.equipped:{});
       setWordGardenStatus(overview.completedWorlds===6?'blooming':'dormant');
+      setJourney(nextJourney);
     } catch (error) {
       console.error('Kelime Bahçesi ilerlemesi yüklenemedi:', error);
       if(stale())return;
@@ -263,6 +259,7 @@ export default function VentraKidsWorldPage() {
       setHarborCompleted(null);
       setWorkshopCompleted(null);
       setAcademyCompleted(null);
+      setJourney({status:'error'});
       showToast('İlerleme yüklenemedi. Lütfen tekrar deneyin.');
     }
   }, [showToast]);
@@ -339,6 +336,7 @@ export default function VentraKidsWorldPage() {
   const handleProfileSwitched = useCallback(
     async (newProf: PlayerProfile) => {
       setIsPassportOpen(false);
+      setJourney({status:'loading'});
       setActiveProfile(newProf);
       await loadProfileAndProgress(newProf);
       showToast(`Aktif Profil: ${newProf.nickname}`);
@@ -352,6 +350,8 @@ export default function VentraKidsWorldPage() {
     if (pendingRegionRef.current) return;
     pendingRegionRef.current = regionId;
     setJourneySurface(surfaceId??null);
+    // Back from a game, the card shows what to play next again.
+    setIsIslandPinned(false);
     soundService.unlockAudio();
     soundService.playSfx('island_portal',0.85);
     setIsTransitionActive(true);
@@ -396,6 +396,7 @@ export default function VentraKidsWorldPage() {
   const handleFocusIsland = useCallback(
     (islandId: IslandId) => {
       setIsWorldOverview(false);
+      setIsIslandPinned(true);
       setFocusedIsland(islandId);
       soundService.playSfx('tap', 0.5);
       EventBus.emit('FOCUS_ISLAND', islandId);
@@ -412,37 +413,40 @@ export default function VentraKidsWorldPage() {
 
   // Genel Harita Görünümüne Geç
   const handleShowWorldOverview = useCallback(() => {
-    setMobileMenuOpen(false);
     setIsWorldOverview(true);
-    setIsIslandDetailExpanded(false);
+    setIsIslandPinned(false);
     soundService.playSfx('whoosh', 0.6);
     EventBus.emit('ZOOM_WORLD_OVERVIEW');
-    showToast('🗺️ Takımada Genel Harita Görünümü');
-  }, [showToast]);
+  }, []);
+
+  const handleRetryJourney = useCallback(() => {
+    if (!activeProfile) return;
+    setJourney({status:'loading'});
+    void loadProfileAndProgress(activeProfile);
+  }, [activeProfile, loadProfileAndProgress]);
 
   // Render the entrance before mounting Phaser. First-time users must explicitly
   // create a profile, while existing players skip onboarding entirely.
   if (bootState === 'loading' || bootState === 'error') {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#050914] p-6 text-center text-white">
+      <div className="kids-boot">
         {ISLAND_PRELOAD}
-        <div className="max-w-sm space-y-4">
-          <div className="text-5xl" aria-hidden="true">🏝️</div>
-          <h1 className="text-2xl font-black">Ventra Kids</h1>
-          {bootState === 'loading' ? (
-            <p role="status" className="text-sm text-slate-300">Oyuncu bilgileri kontrol ediliyor…</p>
-          ) : (
-            <>
-              <p role="alert" className="text-sm text-rose-200">
-                Cihazdaki oyuncu kayıtlarına erişilemedi. Güvenliğin için yeni profil oluşturmuyoruz.
-                Tarayıcının yerel depolama izinlerini kontrol et.
-              </p>
-              <button onClick={handleRetryBoot} className="rounded-2xl bg-sky-500 px-6 py-3 font-bold text-white">
-                Yeniden Dene
-              </button>
-            </>
-          )}
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="kids-boot-island" src="/assets/kids-islands/thumbs/word_garden-320.webp" alt="" width={320} height={320} />
+        <h1 className="kids-boot-title">Ventra Kids</h1>
+        {bootState === 'loading' ? (
+          <p role="status" className="kids-boot-text">Oyuncu bilgileri kontrol ediliyor…</p>
+        ) : (
+          <>
+            <p role="alert" className="kids-boot-text kids-boot-text--alert">
+              Cihazdaki oyuncu kayıtlarına erişilemedi. Güvenliğin için yeni profil oluşturmuyoruz.
+              Tarayıcının yerel depolama izinlerini kontrol et.
+            </p>
+            <button onClick={handleRetryBoot} className="kids-boot-retry">
+              Yeniden Dene
+            </button>
+          </>
+        )}
       </div>
     );
   }
@@ -466,6 +470,7 @@ export default function VentraKidsWorldPage() {
   }
 
   const currentAvatar = getAvatarById(activeProfile?.avatarId || 'avatar_explorer');
+  const avatarId = activeProfile?.avatarId || 'avatar_explorer';
   const wordGardenProgressPercent = gardenOverall?.percent ?? 0;
   const currentIslandDef = ARCHIPELAGO_ISLANDS_CATALOG[focusedIsland];
   const focusedPercent = focusedIsland==='story_castle'
@@ -484,9 +489,31 @@ export default function VentraKidsWorldPage() {
     :focusedIsland==='language_academy'?(academyCompleted===null?'İlerleme okunamadı':String(academyCompleted)+' / 6 keşif bölgesi tamamlandı')
     :(gardenOverall?String(gardenOverall.completed)+' / '+String(gardenOverall.total)+' görev tamamlandı':'İlerleme okunamadı');
 
+  // Kids home V2: every island's real progress (null = not read, never zero).
+  const islandReads:Record<IslandId,IslandProgressRead>={
+    word_garden:gardenOverall?{completed:gardenOverall.completed,total:gardenOverall.total}:null,
+    story_castle:plazaProgress?{completed:plazaProgress.completedLevels,total:6}:null,
+    listening_forest:forestProgress&&sequenceProgress&&detectiveProgress
+      ?{completed:forestProgress.completedLevels+sequenceProgress.completedLevels+detectiveProgress.completedLevels,total:18}:null,
+    speaking_harbor:harborCompleted===null?null:{completed:harborCompleted,total:5},
+    sentence_workshop:workshopCompleted===null?null:{completed:workshopCompleted,total:5},
+    language_academy:academyCompleted===null?null:{completed:academyCompleted,total:6}
+  };
+  const nextStep = nextStepFrom(journey);
+  const islandStates = islandHomeStates(islandReads, nextStep?.islandId ?? null);
+  const islandStatesForMap = {
+    looks: Object.fromEntries(islandStates.map(state => [state.id, state.look])) as Record<IslandId, typeof islandStates[number]['look']>,
+    next: nextStep?.islandId ?? null
+  };
+  const journeyLoad = journey.status;
+  const openJourney = () => { setIsJourneyOpen(true); soundService.playSfx('tap', 0.5); };
+  const openParentGate = () => { soundService.unlockAudio(); setIsParentGateOpen(true); };
+  const openModeGate = () => { soundService.unlockAudio(); setIsModeGateOpen(true); };
+
   return (
     <div
       className="kids-world-root relative w-screen h-screen overflow-hidden flex flex-col select-none"
+      data-home={isCompactHome ? 'path' : 'map'}
       style={{
         position: 'fixed',
         inset: 0,
@@ -500,208 +527,123 @@ export default function VentraKidsWorldPage() {
       {ISLAND_PRELOAD}
       {!activeRegion&&<h1 className="sr-only">Ventra Kids · Adalar Evreni</h1>}
 
-      {/* 1. ÜST GEZİNME VE PROFİL ÇUBUĞU */}
+      {/* 1. ÇOCUĞUN ÜST ÇUBUĞU: avatar, yıldız, pasaport, ses; yetişkin araçları tek düğmede. */}
       <header
         aria-hidden={isWorldLocked}
         inert={isWorldLocked}
-        className={`kids-world-hud transition-all duration-300 ${
-          isWorldLocked
-            ? 'pointer-events-none opacity-0 invisible -translate-y-4'
-            : 'pointer-events-auto opacity-100 visible translate-y-0'
-        }`}
-
+        className={`kids-world-hud ${isWorldLocked ? 'kids-world-hud--hidden' : ''}`}
       >
-        {/* Sol: Ana Sayfa Bağlantısı & Profil Seçici */}
-        <div className="kids-hud-left">
-          <Link
-            href="/"
-            className="kids-hud-icon" aria-label="Ana sayfaya dön"
-            title="Ana Sayfaya Dön"
-          >
-            <span className="text-sm">🏠</span>
-          </Link>
-          <button
-            onClick={() => {
-              soundService.unlockAudio();
-              soundService.playSfx('tap');
-              setIsProfileModalOpen(true);
-            }}
-            className="kids-hud-glass kids-hud-profile"
-          >
-            <div
-              className="kids-profile-avatar"
-              style={{ backgroundColor: currentAvatar.bgColor }}
-            >
-              <AvatarPortrait id={activeProfile?.avatarId||'avatar_explorer'} size={38} className="h-full w-full"/>
-              {avatarEquipment.hat&&<span aria-hidden="true" className="absolute -right-2 -top-2 text-sm">
-                {<CosmeticArtwork id={avatarEquipment.hat} size={25}/>}
-              </span>}
-            </div>
-            <div className="text-left">
-              <div className="kids-profile-name text-sm font-extrabold text-white leading-tight">
-                {activeProfile?.nickname || 'Kaşif'}
-              </div>
-              <div className="kids-profile-label">
-                Profil Değiştir ▾
-              </div>
-            </div>
-          </button>
-        </div>
+        <button
+          onClick={() => {
+            soundService.unlockAudio();
+            soundService.playSfx('tap');
+            setIsProfileModalOpen(true);
+          }}
+          className="kh-chip kh-chip--profile"
+          aria-label={`${activeProfile?.nickname || 'Kaşif'}: profili veya avatarı değiştir`}
+        >
+          <span className="kh-profile-avatar" style={{ backgroundColor: currentAvatar.bgColor }}>
+            <AvatarPortrait id={activeProfile?.avatarId||'avatar_explorer'} size={40} className="h-full w-full"/>
+            {avatarEquipment.hat&&<span aria-hidden="true" className="kh-profile-hat">
+              {<CosmeticArtwork id={avatarEquipment.hat} size={24}/>}
+            </span>}
+          </span>
+          <span className="kh-profile-copy">
+            <strong>{activeProfile?.nickname || 'Kaşif'}</strong>
+            <small>Profil değiştir</small>
+          </span>
+        </button>
 
-        {/* Orta: Dünya Başlığı & Genel Harita Butonu */}
-        <div className="kids-hud-glass kids-hud-title hidden lg:flex">
-          <span className="text-2xl" aria-hidden="true">🏝️</span>
-          <div className="flex flex-col gap-0.5"><strong>VENTRA ADALAR EVRENİ</strong><span className="kids-world-name">6 ADA · BÜYÜLÜ KEŞİF</span></div>
-          <button
-            onClick={handleShowWorldOverview}
-            className="kids-hud-map-button"
-            title="Tüm Adaları Gör (Genel Harita)"
-          >
-            <span>🗺️</span>
-            <span>Genel Harita</span>
-          </button>
-        </div>
-
-        {/* Sağ: Yıldızlar, Ses & Ebeveyn Butonu */}
-        <div className="kids-hud-actions">
-          {/* Mobilde Genel Harita Butonu */}
-          <button
-            onClick={handleShowWorldOverview}
-            className="kids-hud-icon kids-hud-map-compact" aria-label="Genel haritayı göster"
-            title="Genel Harita"
-          >
-            🗺️
-          </button>
-
-          {/* Yıldız Bakiyesi */}
-          <div className="kids-hud-glass kids-hud-stat kids-hud-stars" aria-label={totalStars===null?'Yıldızlar okunamadı':`${totalStars} yıldız`}>
-            <span className="kids-stat-icon">⭐</span>
-            <span className="font-black">
-              {totalStars??'—'}
-            </span>
+        <div className="kh-hud-right">
+          {!isCompactHome && !isWorldOverview && isIslandPinned && (
+            <button
+              onClick={handleShowWorldOverview}
+              className="kh-chip kh-chip--icon" aria-label="Genel haritayı göster"
+              title="Bütün adalar"
+            >🗺️</button>
+          )}
+          <div className="kh-chip kh-chip--stars" aria-label={totalStars===null?'Yıldızlar okunamadı':`${totalStars} yıldız`}>
+            <span aria-hidden="true">⭐</span>
+            <span>{totalStars??'—'}</span>
           </div>
           <button onClick={()=>{soundService.playSfx('tap');setIsPassportOpen(true);}}
-            className="kids-hud-glass kids-hud-stat kids-hud-coins"
+            className="kh-chip kh-chip--coins"
+            aria-label={coinBalance===null?'Maceracı Pasaportu':`Maceracı Pasaportu: ${coinBalance} coin`}
             title="Maceracı Pasaportu, görevler ve kozmetik koleksiyonu">
-            <span className="kids-stat-icon" aria-hidden="true">🪙</span><span>{coinBalance??'—'}</span><span className="hidden xl:inline">Pasaport</span>
+            <span aria-hidden="true">🪙</span><span>{coinBalance??'—'}</span><span className="kh-chip-word">Pasaport</span>
           </button>
-
           {/* Ses stüdyosu: kullanıcı isteği olmadan müzik başlamaz. */}
           <button
             onClick={()=>{soundService.unlockAudio();setIsAudioSettingsOpen(true);}}
-            className="kids-hud-icon" aria-label="Ses ve müzik ayarlarını aç"
+            className="kh-chip kh-chip--icon" aria-label="Ses ve müzik ayarlarını aç"
             title="Ses ve Müzik Ayarları"
           >
             <span aria-hidden="true">{isMuted?'🔇':'🔊'}</span>
           </button>
-
-          <button type="button" onClick={()=>{setMobileMenuOpen(false);setIsJourneyOpen(true);soundService.playSfx('tap',0.5);}}
-            className="kids-hud-glass kids-hud-course hidden xl:flex" aria-label="İngilizce Yolculuğum öğrenme rehberini aç">
-            <span aria-hidden="true">📚</span><span>İngilizce Yolculuğum</span>
-          </button>
-          <button
-            onClick={() => { soundService.unlockAudio(); setIsModeGateOpen(true); }}
-            className="kids-hud-glass kids-hud-simple"
-            title="Oyun yolunu değiştir"
-            aria-label="Oyun yolunu değiştir">
-            <span>🧭</span><span className="hidden md:inline">Oyun Yolum</span>
-          </button>
-
-          {/* Ebeveyn Alanı & Bulut */}
-          <button
-            onClick={() => {
-              soundService.unlockAudio();
-              soundService.playSfx('tap');
-              setIsParentGateOpen(true);
-            }}
-            className="kids-hud-glass kids-hud-simple kids-hud-adult hidden sm:flex items-center gap-1.5"
-          >
-            <span>🛡️</span>
-            <span>Ebeveyn & Bulut</span>
-          </button>
+          <KidsAdultMenu compact={isCompactHome} onOpenJourney={openJourney}
+            onOpenMode={openModeGate} onOpenParent={openParentGate} />
         </div>
-        <div className="kids-mobile-actions">
-          <span className="kids-mobile-stars" aria-label={totalStars===null?'Yıldızlar okunamadı':`${totalStars} yıldız`}>⭐ {totalStars??'—'}</span>
-          <button className="kids-mobile-icon" type="button"
-            onClick={handleShowWorldOverview} aria-label="Altı adanın genel haritasını göster"
-            title="Genel harita">🗺️</button>
-          <button className="kids-mobile-icon" type="button"
-            onClick={() => setMobileMenuOpen((open) => !open)}
-            aria-expanded={mobileMenuOpen} aria-controls="kids-mobile-tools"
-            aria-label={mobileMenuOpen ? 'Araç menüsünü kapat' : 'Araç menüsünü aç'}
-            title="Araçlar">{mobileMenuOpen ? '✕' : '☰'}</button>
-        </div>
-        {mobileMenuOpen && !isWorldLocked && (
-          <div id="kids-mobile-tools" role="group" aria-label="Adalar Evreni araçları"
-            className="kids-mobile-menu">
-            <strong>Keşif araçları</strong>
-            <button type="button" onClick={()=>{setMobileMenuOpen(false);setIsJourneyOpen(true);soundService.playSfx('tap',0.5);}}>📚 <span>İngilizce Yolculuğum</span></button>
-            <button type="button" onClick={handleShowWorldOverview}>🗺️ <span>Genel harita</span></button>
-            <button type="button" onClick={() => { setMobileMenuOpen(false); setIsPassportOpen(true); }}>🪙 <span>Pasaport ve ödüller</span></button>
-            <button type="button" onClick={() => { setMobileMenuOpen(false); soundService.unlockAudio(); setIsAudioSettingsOpen(true); }}>🔊 <span>Ses ve müzik</span></button>
-            <button type="button" onClick={() => { setMobileMenuOpen(false); setIsModeGateOpen(true); }}>🧭 <span>Oyun yolum</span></button>
-            <button type="button" onClick={() => { setMobileMenuOpen(false); setIsParentGateOpen(true); }}>🛡️ <span>Ebeveyn ve bulut</span></button>
-          </div>
-        )}
       </header>
-      {mobileMenuOpen && !isWorldLocked && (
-        <button type="button" className="kids-mobile-menu-backdrop"
-          aria-label="Araç menüsünü kapat" onClick={() => setMobileMenuOpen(false)} />
-      )}
 
-      <div className="kids-world-caption" aria-hidden="true">Altı ada, sonsuz İngilizce macerası</div>
-      {!isWorldLocked&&<button type="button" className="kids-course-floating" aria-label="Şimdi ne öğrenmeliyim? İngilizce Yolculuğum'u aç"
-        onClick={()=>{setIsJourneyOpen(true);soundService.playSfx('tap',0.55);}}>
-        <span aria-hidden="true">📚</span>
-        <span><strong>Şimdi ne öğrenmeliyim?</strong><small>İngilizce Yolculuğum</small></span>
-        <span aria-hidden="true">→</span>
-      </button>}
-
-      {/* 2. ANA OYUN ALANI (PHASER ADALAR EVRENİ CANVAS) */}
+      {/* 2. ANA ALAN: geniş ekranda Phaser adalar haritası, telefonda/tablette gökyüzü yolu. */}
       <main
-        className="kids-world-canvas w-full h-full flex-1 relative overflow-hidden"
+        className={`kids-world-canvas w-full h-full flex-1 relative ${isCompactHome ? 'kids-world-canvas--path' : 'overflow-hidden'}`}
+        aria-hidden={isCompactHome && isWorldLocked ? true : undefined}
+        inert={isCompactHome && isWorldLocked}
         style={{
           position: 'absolute',
           inset: 0,
           width: '100%',
           height: '100%',
-          overflow: 'hidden'
+          overflow: isCompactHome ? undefined : 'hidden'
         }}
       >
-        <DynamicPhaserGame
-          wordGardenStatus={wordGardenStatus}
-          wordGardenCompletedLevels={gardenOverall?.completed??0}
-          wordGardenTotalLevels={gardenOverall?.total??73}
-          plazaCompletedLevels={plazaProgress?.completedLevels??0}
-          forestCompletedLevels={(forestProgress?.completedLevels??0)+(sequenceProgress?.completedLevels??0)+(detectiveProgress?.completedLevels??0)}
-          harborCompletedLevels={harborCompleted??0}
-          onOpenLearningPath={handleOpenLearningPath}
-          onToast={showToast}
-        />
+        {isCompactHome ? (
+          <KidsSkyPath states={islandStates} name={activeProfile?.nickname || ''} avatarId={avatarId}
+            onOpenIsland={(id) => handleOpenLearningPath(id)} />
+        ) : (
+          <DynamicPhaserGame
+            wordGardenStatus={wordGardenStatus}
+            wordGardenCompletedLevels={gardenOverall?.completed??0}
+            wordGardenTotalLevels={gardenOverall?.total??73}
+            plazaCompletedLevels={plazaProgress?.completedLevels??0}
+            forestCompletedLevels={(forestProgress?.completedLevels??0)+(sequenceProgress?.completedLevels??0)+(detectiveProgress?.completedLevels??0)}
+            harborCompletedLevels={harborCompleted??0}
+            islandStates={islandStatesForMap}
+            onOpenLearningPath={handleOpenLearningPath}
+            onToast={showToast}
+          />
+        )}
       </main>
 
-      {/* 3. Selected island: meaningful status, child-readable text and one primary action. */}
+      {/* 3. Sıradaki macera: bir büyük "Oyna"; ada şeridinden seçilen adanın kartı. */}
+      {isCompactHome ? (
+        <div aria-hidden={isWorldLocked} inert={isWorldLocked}
+          className={`kids-path-bar ${isWorldLocked ? 'kids-path-bar--hidden' : ''}`}>
+          <KidsNextStepCard variant="bar" name={activeProfile?.nickname || ''} avatarId={avatarId}
+            status={journeyLoad} next={nextStep} onPlay={handleOpenCourseSurface}
+            onOpenJourney={openJourney} onRetry={handleRetryJourney} />
+        </div>
+      ) : (
       <aside
         aria-hidden={isWorldLocked}
         inert={isWorldLocked}
-        aria-label="Seçili ada bilgisi"
-        className={`kids-island-detail ${isWorldOverview ? 'kids-island-detail--overview' : ''} ${isIslandDetailExpanded ? 'kids-island-detail--expanded' : ''} ${isWorldLocked
-          ? 'pointer-events-none opacity-0 invisible translate-y-6'
-          : 'opacity-100 visible translate-y-0'}`}
+        aria-label={isIslandPinned ? 'Seçili ada bilgisi' : 'Sıradaki macera'}
+        className={`kids-island-detail ${isWorldLocked ? 'kids-island-detail--hidden' : ''}`}
       >
-        <div className="kids-island-detail-inner" style={{borderColor:currentIslandDef.accentBorder}}>
-          <button type="button" className="kids-island-expand"
-            onClick={() => setIsIslandDetailExpanded((expanded) => !expanded)}
-            aria-expanded={isIslandDetailExpanded} aria-label={isIslandDetailExpanded ? 'Ada ayrıntılarını daralt' : 'Ada ayrıntılarını göster'}>
-            {isIslandDetailExpanded ? 'Daralt ⌄' : 'Detay ⌃'}
-          </button>
-          <div className="kids-island-eyebrow">
-            <span>✦ SEÇİLİ MACERA ADASI</span>
-            <span className="kids-island-state">{currentIslandDef.contentPublished?'● OYNANABİLİR':'◇ YAKINDA'}</span>
-          </div>
+        {!isIslandPinned ? (
+          <KidsNextStepCard variant="card" name={activeProfile?.nickname || ''} avatarId={avatarId}
+            status={journeyLoad} next={nextStep} onPlay={handleOpenCourseSurface}
+            onOpenJourney={openJourney} onRetry={handleRetryJourney} />
+        ) : (
+        <div className="kids-island-detail-inner" style={{['--island-accent' as string]:currentIslandDef.accentBorder}}>
+          <button type="button" className="kids-island-close"
+            onClick={handleShowWorldOverview} aria-label="Ada kartını kapat, sıradaki maceraya dön">✕</button>
           <div className="kids-island-heading">
-            <span className="kids-island-emoji" aria-hidden="true">{currentIslandDef.emoji}</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="kids-island-thumb" src={islandThumb(focusedIsland)} alt="" width={72} height={72} decoding="async" />
             <div>
+              <p className="kh-eyebrow">{currentIslandDef.emoji} Ada</p>
               <h2>{currentIslandDef.nameTr}</h2>
               <small>{currentIslandDef.subtitleTr}</small>
             </div>
@@ -713,14 +655,14 @@ export default function VentraKidsWorldPage() {
                 <span>{focusedCountText}</span>
                 <strong>%{focusedPercent}</strong>
               </div>
-              <div className="kids-island-meter" role="progressbar" aria-label="Seçili adanın öğrenme ilerlemesi"
+              <div className="kh-meter" role="progressbar" aria-label="Seçili adanın öğrenme ilerlemesi"
                 aria-valuemin={0} aria-valuemax={100} aria-valuenow={focusedPercent}>
-                <div style={{width:String(focusedPercent)+'%'}}/>
+                <span style={{width:String(focusedPercent)+'%'}}/>
               </div>
-              <button className="kids-island-action" onClick={()=>handleOpenLearningPath(focusedIsland)}>
-                <span>{focusedIsland==='speaking_harbor'?'⚓ Diyalog Limanı’na Gir':focusedIsland==='sentence_workshop'?'✏️ Yazı Atölyesi’ne Gir':focusedIsland==='language_academy'?'🌟 Keşif Akademisi’ne Gir':focusedIsland==='listening_forest'?'📖 Hikâye Ormanı’na Gir':focusedIsland==='story_castle'?'🏰 Uyanan Meydan’a Gir':
-                  gardenOverall?.completedWorlds===6?'🌸 Yeniden Keşfet':'✨ Kelime Bahçesi’ne Gir'}</span>
-                <span aria-hidden="true">→</span>
+              <button className="kh-play" onClick={()=>handleOpenLearningPath(focusedIsland)}>
+                <span className="kh-play-icon" aria-hidden="true">▶</span>
+                <span>{focusedIsland==='speaking_harbor'?'Diyalog Limanı’na Gir':focusedIsland==='sentence_workshop'?'Yazı Atölyesi’ne Gir':focusedIsland==='language_academy'?'Keşif Akademisi’ne Gir':focusedIsland==='listening_forest'?'Hikâye Ormanı’na Gir':focusedIsland==='story_castle'?'Uyanan Meydan’a Gir':
+                  gardenOverall?.completedWorlds===6?'Yeniden Keşfet':'Kelime Bahçesi’ne Gir'}</span>
               </button>
             </>
           ) : (
@@ -730,14 +672,18 @@ export default function VentraKidsWorldPage() {
             </div>
           )}
         </div>
+        )}
       </aside>
+      )}
 
-      {/* 4. Compact island dock: preserves all six selectable camera destinations. */}
+      {/* 4. Ada şeridi (geniş ekran): altı adanın resmi ve gerçek ilerleme halkası; klavyeyle de gezilir. */}
+      {!isCompactHome && (
       <nav aria-label="Altı ada arasında gezin" aria-hidden={isWorldLocked} inert={isWorldLocked}
-        className={`kids-world-dock ${isWorldLocked?'pointer-events-none opacity-0 invisible translate-y-6':'opacity-100 visible translate-y-0'}`}>
+        className={`kids-world-dock ${isWorldLocked ? 'kids-world-dock--hidden' : ''}`}>
         {ARCHIPELAGO_ISLANDS_ORDERED.map(island=>{
-          const selected=focusedIsland===island.id;
+          const selected=isIslandPinned&&focusedIsland===island.id;
           const playable=island.contentPublished;
+          const state=islandStates.find(item=>item.id===island.id);
           const completed=playable&&(island.id==='story_castle'?plazaProgress?.completedLevels===6:
             island.id==='listening_forest'?(forestProgress?.completedLevels??0)+(sequenceProgress?.completedLevels??0)+(detectiveProgress?.completedLevels??0)===18:
             island.id==='speaking_harbor'?harborCompleted===5:
@@ -750,15 +696,22 @@ export default function VentraKidsWorldPage() {
             title={`${island.nameTr}: adayı seç, maceraya bilgi kartından gir`}
             data-selected={selected}
             data-available={playable}
+            data-look={state?.look??'unknown'}
+            data-next={state?.isNext?'true':'false'}
             className="kids-dock-island">
-            <span className="kids-dock-icon" aria-hidden="true">{island.emoji}</span>
+            <span className="kids-dock-ring" style={{'--p':String(state?.percent??0)} as React.CSSProperties} aria-hidden="true">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={islandThumb(island.id)} alt="" width={56} height={56} decoding="async" />
+              {state?.isNext&&<span className="kids-dock-star">★</span>}
+            </span>
             <span className="kids-dock-copy">
               <span className="kids-dock-title">{island.nameTr}</span>
-              <span className="kids-dock-status">{selected?'✓ Seçili':completed?'✓ Tamamlandı':playable?'✦ Ada Seç':'🔒 Yakında'}</span>
+              <span className="kids-dock-status">{selected?'✓ Seçili':completed?'✓ Tamamlandı':state?.isNext?'★ Sıradaki':playable?'✦ Ada Seç':'🔒 Yakında'}</span>
             </span>
           </button>;
         })}
       </nav>
+      )}
 
       {/* 5. BULUT GEÇİŞ ANİMASYONU */}
       <CloudTransition

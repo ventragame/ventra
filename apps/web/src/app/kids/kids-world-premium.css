@@ -1,23 +1,34 @@
-/* Ventra Archipelago: lightweight cinematic atmosphere and coherent child-first HUD.
-   Only /kids uses these styles. No assets, profile storage or learning UI overridden. */
+/* Ventra Kids home V2 (2026-12-06): one bright sky world.
+   Wide screens: the Phaser archipelago with a "play next" card and an island
+   dock. ≤900 px: a scrollable sky path (components/learning/home/KidsSkyPath).
+   The child's bar shows avatar, stars, passport and sound; grown-up tools sit
+   behind one button. Only /kids uses these styles. docs/VENTRA_KIDS_HOME_V2.md */
 .kids-world-root{
-  --kw-ink:#0b2943;
-  --kw-cream:#fff6dc;
-  --kw-line:rgba(224,249,255,.45);
-  font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;
-  isolation:isolate;
-  background:#79c7ef;
-  color:white;
+  --kh-ink:#163a4a;
+  --kh-ink-soft:#4b6c78;
+  --kh-teal:#1f8a78;
+  --kh-gold:#ffc44d;
+  --kh-gold-deep:#df8f0c;
+  --kh-card:rgba(255,253,246,.95);
+  --kh-glass:rgba(255,255,255,.84);
+  --kh-edge:rgba(255,255,255,.96);
+  --kh-shadow:0 18px 44px rgba(18,74,108,.22);
+  --kh-shadow-soft:0 8px 22px rgba(18,74,108,.16);
+  height:100vh;height:100dvh;
+  font-family:ui-rounded,"Nunito","Trebuchet MS",system-ui,sans-serif;
+  isolation:isolate;background:#79c7ef;color:var(--kh-ink);
 }
+
+/* ---------- Sky ---------- */
 .kids-world-atmosphere{
   position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
   background:
-    radial-gradient(ellipse 60% 43% at 18% 17%,rgba(255,248,199,.56),transparent 72%),
-    radial-gradient(ellipse 50% 54% at 78% 41%,rgba(210,243,255,.42),transparent 82%),
-    linear-gradient(180deg,#3b98dc 0%,#6cb7eb 37%,#9bd4f3 71%,#e0eef0 100%);
+    radial-gradient(ellipse 60% 43% at 18% 14%,rgba(255,246,196,.62),transparent 72%),
+    radial-gradient(ellipse 50% 54% at 80% 38%,rgba(214,244,255,.45),transparent 82%),
+    linear-gradient(180deg,#3d99dd 0%,#6db8ec 36%,#9fd6f4 70%,#e3f1f1 100%);
 }
 .kids-world-atmosphere:before{
-  content:"";position:absolute;inset:-35% -25%;opacity:.22;
+  content:"";position:absolute;inset:-35% -25%;opacity:.24;
   background:
     radial-gradient(ellipse 21% 8% at 16% 38%,#fff 8%,transparent 72%),
     radial-gradient(ellipse 30% 7% at 73% 29%,#fff 8%,transparent 71%),
@@ -25,364 +36,324 @@
   animation:kw-drift 75s linear infinite;
 }
 .kids-world-atmosphere:after{
-  content:"";position:absolute;inset:0;opacity:.32;
-  background:linear-gradient(180deg,transparent 66%,rgba(238,249,246,.27) 92%,rgba(238,249,246,.5));
+  content:"";position:absolute;inset:0;opacity:.35;
+  background:linear-gradient(180deg,transparent 66%,rgba(238,249,246,.3) 92%,rgba(238,249,246,.55));
 }
 @keyframes kw-drift{from{transform:translate3d(-3%,0,0)}to{transform:translate3d(3%,0,0)}}
 .kids-world-canvas{z-index:1}
+
+/* ---------- Child's top bar ---------- */
 .kids-world-hud{
-  position:absolute;top:0;left:0;right:0;z-index:40;
-  display:grid;grid-template-columns:minmax(175px,1fr) auto minmax(175px,1fr);
-  align-items:center;column-gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) clamp(12px,2vw,32px) 15px;
-  background:linear-gradient(180deg,rgba(5,30,58,.94),rgba(11,50,78,.78) 69%,rgba(11,50,78,0));
-  filter:drop-shadow(0 5px 11px rgba(6,33,56,.15));
-  transition:opacity .2s,transform .2s,visibility .2s;
+  position:absolute;top:0;left:0;right:0;z-index:40;pointer-events:none;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  padding:calc(12px + env(safe-area-inset-top,0px)) clamp(12px,2.4vw,34px) 0;
+  transition:opacity .22s,transform .22s,visibility .22s;
 }
-.kids-hud-left,.kids-hud-actions{display:flex;align-items:center;gap:9px;min-width:0}
-.kids-hud-actions{justify-content:flex-end}
-.kids-hud-glass{
-  border:1px solid rgba(222,249,255,.35);
-  background:linear-gradient(145deg,rgba(10,43,72,.95),rgba(12,52,75,.85));
-  color:#f4fbff;
-  box-shadow:inset 0 1px rgba(255,255,255,.14),0 8px 24px rgba(6,35,63,.18);
-  backdrop-filter:blur(15px);
+.kids-world-hud>*{pointer-events:auto}
+.kids-world-hud--hidden{opacity:0;visibility:hidden;transform:translateY(-14px);pointer-events:none}
+.kh-hud-right{display:flex;align-items:center;gap:8px;min-width:0}
+.kh-chip{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:50px;min-width:50px;padding:0 15px;border-radius:19px;
+  background:var(--kh-glass);border:1.5px solid var(--kh-edge);color:var(--kh-ink);
+  font-size:15px;font-weight:900;white-space:nowrap;line-height:1;
+  box-shadow:inset 0 1px #fff,var(--kh-shadow-soft);backdrop-filter:blur(14px);
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
 }
-.kids-hud-icon{
-  min-width:45px;min-height:45px;display:flex;align-items:center;justify-content:center;
-  border-radius:16px;flex-shrink:0;font-size:19px;
-  border:1px solid rgba(218,247,255,.32);
-  background:rgba(10,40,66,.78);
-  box-shadow:inset 0 1px rgba(255,255,255,.15),0 7px 20px rgba(5,31,54,.17);
+button.kh-chip,a.kh-chip{cursor:pointer}
+button.kh-chip:hover,a.kh-chip:hover{transform:translateY(-2px);background:#fff;box-shadow:inset 0 1px #fff,0 12px 26px rgba(18,74,108,.2)}
+button.kh-chip:active{transform:translateY(1px)}
+.kh-chip--icon{padding:0;font-size:21px}
+.kh-chip--stars{color:#8a5200;background:linear-gradient(180deg,#fff7d8,#ffe7a1);border-color:#fff3c4}
+.kh-chip--stars>span:first-child,.kh-chip--coins>span:first-child{font-size:21px}
+.kh-chip--adult{color:var(--kh-ink-soft);font-size:14px}
+.kh-chip--adult>span:first-child{font-size:18px}
+.kh-chip--profile{padding:5px 16px 5px 5px;gap:10px;border-radius:24px;min-height:56px}
+.kh-profile-avatar{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+  border:3px solid #fff;box-shadow:0 3px 10px rgba(18,74,108,.22);overflow:visible}
+.kh-profile-avatar>svg{border-radius:50%}
+.kh-profile-hat{position:absolute;right:-8px;top:-9px}
+.kh-profile-copy{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.kh-profile-copy strong{font-size:16px;font-weight:1000;letter-spacing:-.01em;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.kh-profile-copy small{font-size:12px;font-weight:800;color:var(--kh-ink-soft)}
+.kh-chip:focus-visible,.kh-play:focus-visible,.kh-speak:focus-visible,.kh-journey-link:focus-visible,
+.kh-retry:focus-visible,.kh-bar-journey:focus-visible,.kh-adult-item:focus-visible,
+.kids-dock-island:focus-visible,.kids-island-close:focus-visible,.ksp-island:focus-visible{
+  outline:4px solid #fff0a0;outline-offset:3px;
 }
-.kids-hud-profile{
-  min-height:48px;border-radius:17px;display:flex;align-items:center;gap:10px;
-  padding:5px 15px 5px 6px;text-align:left;
+
+/* Grown-up menu */
+.kh-adult{position:relative}
+.kh-adult-menu{
+  position:absolute;right:0;top:calc(100% + 10px);z-index:45;width:min(300px,calc(100vw - 24px));
+  display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:24px;
+  background:var(--kh-card);border:1.5px solid var(--kh-edge);box-shadow:var(--kh-shadow);
+  backdrop-filter:blur(18px);animation:kh-pop .18s ease-out;
 }
-.kids-hud-profile .kids-profile-avatar{
-  position:relative;min-width:37px;min-height:37px;
-  border:1px solid rgba(255,255,255,.45);
-  display:flex;align-items:center;justify-content:center;border-radius:12px;
+.kh-adult-head{padding:6px 10px 8px;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--kh-teal)}
+.kh-adult-item{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:16px;
+  text-align:left;color:var(--kh-ink);background:transparent;border:0;text-decoration:none}
+.kh-adult-item:hover{background:#eaf6f3}
+.kh-adult-item>span:first-child{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#eef6fb;font-size:20px;flex-shrink:0}
+.kh-adult-item strong{display:block;font-size:14px;font-weight:950}
+.kh-adult-item small{display:block;font-size:12px;font-weight:700;color:var(--kh-ink-soft);margin-top:2px}
+@keyframes kh-pop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+
+/* ---------- Shared card pieces ---------- */
+.kh-eyebrow{margin:0;font-size:12px;font-weight:950;letter-spacing:.13em;text-transform:uppercase;color:var(--kh-teal)}
+.kh-speak{display:grid;place-items:center;flex-shrink:0;width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(180deg,#eaf7ff,#cfeafc);border:2px solid #fff;font-size:21px;cursor:pointer;
+  box-shadow:0 4px 12px rgba(18,74,108,.18);transition:transform .15s}
+.kh-speak:hover{transform:scale(1.07)}
+.kh-meter{height:10px;border-radius:99px;background:#e1ede8;overflow:hidden;box-shadow:inset 0 1px 2px rgba(22,58,74,.12)}
+.kh-meter>span{display:block;height:100%;min-width:0;border-radius:99px;
+  background:linear-gradient(90deg,#5fd0a5,#9be37b,#ffd35a)}
+.kh-play{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;
+  min-height:62px;margin-top:14px;padding:0 22px;border-radius:22px;border:2px solid #fff3c2;cursor:pointer;
+  background:linear-gradient(180deg,#ffd968 0%,#ffbd2e 100%);color:#5b3300;
+  font-size:21px;font-weight:1000;letter-spacing:-.01em;
+  box-shadow:0 6px 0 var(--kh-gold-deep),0 16px 28px rgba(223,143,12,.32),inset 0 2px rgba(255,255,255,.7);
+  transition:transform .14s ease,box-shadow .14s ease,filter .14s ease;
 }
-.kids-hud-profile .kids-profile-label{font-size:12px;color:#b9edf1;line-height:1.3}
-.kids-hud-title{
-  min-height:53px;align-items:center;justify-content:center;gap:11px;
-  padding:6px 16px;border-radius:19px;
-}
-.kids-hud-title strong{font-size:14px;letter-spacing:.08em;white-space:nowrap}
-.kids-hud-title .kids-world-name{font-size:12px;letter-spacing:.09em;color:#f9e1aa;font-weight:800}
-.kids-hud-map-button{min-height:36px;border:1px solid rgba(255,255,255,.27);border-radius:11px;padding:5px 11px;font-size:12px;font-weight:800;background:rgba(255,255,255,.09);white-space:nowrap}
-.kids-hud-stat{
-  min-height:46px;display:flex;align-items:center;justify-content:center;gap:7px;
-  padding:8px 13px;border-radius:15px;font-weight:900;font-size:14px;white-space:nowrap;
-}
-.kids-hud-stat .kids-stat-icon{font-size:21px}
-.kids-hud-stat.kids-hud-stars{color:#ffe1a0;border-color:rgba(255,221,138,.57)}
-.kids-hud-stat.kids-hud-coins{color:#e8fbf5}
-.kids-hud-simple{min-height:46px;border-radius:15px;padding:9px 12px;font-size:12px;font-weight:900;white-space:nowrap}
-.kids-hud-simple.kids-hud-adult{border-color:rgba(186,170,244,.43);color:#f0e5ff}
-.kids-hud-icon:hover,.kids-hud-profile:hover,.kids-hud-map-button:hover,.kids-hud-simple:hover{background:rgba(27,81,113,.92)}
-.kids-hud-icon:focus-visible,.kids-hud-profile:focus-visible,.kids-hud-map-button:focus-visible,.kids-hud-simple:focus-visible,
-.kids-hud-stat:focus-visible,.kids-island-action:focus-visible,.kids-dock-island:focus-visible,.kids-island-detail button:focus-visible{
-  outline:3px solid #f8eaa7;outline-offset:3px;
-}
-.kids-world-caption{
-  position:absolute;top:92px;left:50%;z-index:3;transform:translateX(-50%);
-  display:flex;align-items:center;gap:9px;pointer-events:none;white-space:nowrap;
-  color:#164967;font-size:12px;font-weight:900;letter-spacing:.08em;
-  text-shadow:0 1px 12px rgba(255,255,255,.8);
-}
-.kids-world-caption:before,.kids-world-caption:after{content:"✦";color:#fcf1ca;font-size:16px;text-shadow:0 2px 7px #4ba8cf}
+.kh-play:hover{transform:translateY(-2px);filter:brightness(1.04);
+  box-shadow:0 8px 0 var(--kh-gold-deep),0 20px 32px rgba(223,143,12,.36),inset 0 2px rgba(255,255,255,.7)}
+.kh-play:active{transform:translateY(4px);box-shadow:0 2px 0 var(--kh-gold-deep),0 8px 16px rgba(223,143,12,.3)}
+.kh-play-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;
+  color:#f29c11;font-size:16px;padding-left:3px;box-shadow:0 2px 6px rgba(140,80,0,.25)}
+.kh-retry{min-height:44px;padding:0 16px;border-radius:14px;border:1.5px solid #bfe1d9;background:#fff;
+  color:var(--kh-teal);font-size:14px;font-weight:900;cursor:pointer}
+
+/* ---------- Wide screens: "play next" card ---------- */
 .kids-island-detail{
-  position:absolute;bottom:106px;left:clamp(12px,2.5vw,42px);z-index:26;
-  width:min(350px,calc(100vw - 24px));max-width:350px;
+  position:absolute;z-index:26;left:clamp(14px,2.4vw,40px);bottom:clamp(16px,3vh,34px);
+  width:min(372px,calc(100vw - 28px));
   transition:opacity .25s,transform .25s,visibility .25s;
 }
-.kids-island-detail-inner{
-  border:1px solid rgba(246,239,190,.7)!important;
-  border-radius:23px;padding:14px 17px 15px;
-  background:linear-gradient(148deg,rgba(16,57,80,.96),rgba(10,37,62,.96));
-  box-shadow:0 12px 40px rgba(9,51,74,.24),inset 0 1px rgba(255,255,255,.18)!important;
-  backdrop-filter:blur(19px);
-  pointer-events:auto;
+.kids-island-detail--hidden{opacity:0;visibility:hidden;transform:translateY(18px);pointer-events:none}
+.kh-next,.kids-island-detail-inner{
+  position:relative;padding:16px 18px 14px;border-radius:30px;color:var(--kh-ink);
+  background:var(--kh-card);border:2px solid var(--kh-edge);
+  box-shadow:var(--kh-shadow),inset 0 1px #fff;backdrop-filter:blur(18px);
+  animation:kh-rise .35s ease-out;
 }
-.kids-island-eyebrow{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-bottom:8px;
-  font-size:12px;letter-spacing:.13em;font-weight:900;color:#ddf3ef}
-.kids-island-eyebrow .kids-island-state{padding:5px 9px;border:1px solid #fce5aa78;border-radius:100px;
-  letter-spacing:.025em;color:#fce3ad;background:#fce3ad16}
-.kids-island-heading{display:flex;align-items:center;gap:11px;margin-bottom:8px}
-.kids-island-heading .kids-island-emoji{display:grid;place-items:center;flex:0 0 45px;width:45px;height:45px;font-size:27px;border-radius:15px;
-  border:1px solid rgba(249,243,216,.48);background:linear-gradient(145deg,#438e95,#165e82)}
-.kids-island-heading h2{font-size:21px;line-height:1.16;font-weight:1000;letter-spacing:-.03em}
-.kids-island-heading small{display:block;font-size:12px;color:#b6eaef;margin-top:2px;font-weight:800}
-.kids-island-description{font-size:12px;line-height:1.48;color:#d3eaf2;margin:8px 0 12px}
-.kids-island-meter-label{display:flex;justify-content:space-between;gap:9px;font-size:12px;font-weight:900;color:#e5f4f5}
-.kids-island-meter{margin-top:8px;height:10px;border:1px solid #c4f4da3a;border-radius:20px;background:#061f34;overflow:hidden}
-.kids-island-meter>div{height:100%;border-radius:20px;background:linear-gradient(90deg,#adea9d,#66dfc5,#c8f5d5);box-shadow:0 0 10px #b8ffcb5c}
-.kids-island-action{
-  width:100%;min-height:51px;border-radius:15px;margin-top:14px;
-  display:flex;align-items:center;justify-content:center;gap:12px;
-  background:linear-gradient(105deg,#c9f68f,#76e4c7);border:2px solid #ebffcf;
-  color:#124a48;font-size:15px;font-weight:1000;
-  box-shadow:0 6px 0 rgba(14,66,67,.4),0 10px 24px rgba(100,239,177,.16);
-  transition:transform .17s,filter .17s;
-}
-.kids-island-action:hover{filter:brightness(1.05);transform:translateY(-2px)}
-.kids-island-action:active{transform:translateY(2px);box-shadow:0 3px 0 #124a48}
-.kids-island-locked{border-radius:13px;border:1px solid #fcde9970;background:rgba(255,234,179,.1);padding:11px;font-size:12px;
-  font-weight:800;color:#ffebb9;line-height:1.4}
+@keyframes kh-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.kh-greet{display:flex;align-items:center;gap:11px}
+.kh-greet-avatar{flex-shrink:0;width:64px;height:64px;border-radius:50%;overflow:hidden;
+  border:3px solid #fff;box-shadow:0 0 0 3px var(--kh-gold),0 6px 14px rgba(18,74,108,.22);background:#fff}
+.kh-bubble{position:relative;flex:1;min-width:0;padding:9px 12px;border-radius:18px;background:#fff;
+  box-shadow:0 3px 10px rgba(18,74,108,.1)}
+.kh-bubble:before{content:"";position:absolute;left:-7px;top:50%;width:14px;height:14px;background:#fff;
+  transform:translateY(-50%) rotate(45deg);border-radius:3px}
+.kh-bubble-en{position:relative;margin:0;font-size:16px;font-weight:1000;line-height:1.2;color:var(--kh-ink)}
+.kh-bubble-tr{position:relative;margin:3px 0 0;font-size:12px;font-weight:750;line-height:1.3;color:var(--kh-ink-soft)}
+.kh-next-body{display:flex;align-items:center;gap:13px;margin-top:14px;padding-top:14px;border-top:1.5px dashed #d8e7e2}
+.kh-next-thumb{flex-shrink:0;width:84px;height:84px;object-fit:contain;border-radius:22px;
+  background:radial-gradient(circle at 50% 40%,#e6f6ff,#c4e6f7);filter:drop-shadow(0 6px 8px rgba(18,74,108,.18))}
+.kh-next-copy{min-width:0}
+.kh-next-title{margin:3px 0 0;font-size:25px;font-weight:1000;line-height:1.08;letter-spacing:-.025em;color:var(--kh-ink)}
+.kh-next-meta{margin:5px 0 0;font-size:13px;font-weight:800;color:var(--kh-ink-soft)}
+.kh-next-reason{margin:11px 0 10px;font-size:14px;font-weight:700;line-height:1.4;color:var(--kh-ink-soft)}
+.kh-next-wait{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:16px;border-radius:20px;
+  background:#f1f7f6;font-size:14px;font-weight:800;color:var(--kh-ink-soft)}
+.kh-next-wait--error{background:#fff4e8;color:#7b4a12}
+.kh-shimmer{width:22px;height:22px;border-radius:50%;border:3px solid #cde6df;border-top-color:var(--kh-teal);animation:kh-spin 1s linear infinite}
+@keyframes kh-spin{to{transform:rotate(360deg)}}
+.kh-next-done{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px;border-radius:20px;background:#fff7dc;font-size:14px;line-height:1.4}
+.kh-next-done>span{font-size:34px}
+.kh-next-done p{margin:0;color:#6a4a10}
+.kh-journey-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:8px;
+  border:0;border-radius:14px;background:transparent;color:#24707c;font-size:14px;font-weight:900;cursor:pointer}
+.kh-journey-link:hover{background:#eef7f6}
+.kh-arrow{transition:transform .15s}.kh-journey-link:hover .kh-arrow{transform:translateX(3px)}
+
+/* Island the child picked in the dock */
+.kids-island-detail-inner{border-top:6px solid var(--island-accent,#34d399)}
+.kids-island-close{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+  border:1.5px solid #e1ece8;background:#fff;color:var(--kh-ink-soft);font-size:18px;font-weight:900;cursor:pointer}
+.kids-island-heading{display:flex;align-items:center;gap:13px;padding-right:46px}
+.kids-island-thumb{flex-shrink:0;width:76px;height:76px;object-fit:contain;border-radius:20px;
+  background:radial-gradient(circle at 50% 40%,#e6f6ff,#c4e6f7)}
+.kids-island-heading h2{margin:3px 0 0;font-size:23px;font-weight:1000;line-height:1.1;letter-spacing:-.02em}
+.kids-island-heading small{display:block;margin-top:4px;font-size:13px;font-weight:800;color:var(--kh-ink-soft);line-height:1.3}
+.kids-island-description{margin:12px 0;font-size:14px;line-height:1.45;font-weight:650;color:var(--kh-ink-soft)}
+.kids-island-meter-label{display:flex;justify-content:space-between;gap:9px;margin-bottom:7px;font-size:13px;font-weight:900;color:var(--kh-ink-soft)}
+.kids-island-meter-label strong{color:var(--kh-teal)}
+.kids-island-locked{margin-top:12px;border-radius:16px;background:#f1f7f6;padding:12px;font-size:14px;font-weight:800;color:var(--kh-ink-soft)}
+
+/* ---------- Wide screens: island dock ---------- */
 .kids-world-dock{
-  position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);
-  z-index:32;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 28px);padding:6px;
-  border-radius:21px;border:1px solid rgba(244,249,235,.46);
-  background:rgba(13,47,73,.76);box-shadow:inset 0 1px rgba(255,255,255,.20),0 13px 29px rgba(8,45,68,.2);
-  backdrop-filter:blur(20px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+  position:absolute;z-index:32;right:clamp(14px,2.4vw,40px);bottom:clamp(16px,3vh,34px);
+  display:flex;align-items:flex-end;gap:4px;padding:10px 10px 8px;border-radius:30px;
+  background:rgba(255,255,255,.72);border:2px solid var(--kh-edge);
+  box-shadow:var(--kh-shadow-soft);backdrop-filter:blur(16px);
+  transition:opacity .25s,transform .25s,visibility .25s;
 }
-.kids-world-dock::-webkit-scrollbar{display:none}
+.kids-world-dock--hidden{opacity:0;visibility:hidden;transform:translateY(18px);pointer-events:none}
 .kids-dock-island{
-  display:flex;min-height:48px;min-width:128px;align-items:center;justify-content:center;gap:8px;
-  white-space:nowrap;border:1px solid rgba(206,233,245,.19);border-radius:16px;
-  background:rgba(12,41,65,.68);padding:6px 11px;
-  transition:background .18s,transform .18s,border-color .18s;
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;min-height:52px;
+  padding:4px 2px 5px;border:0;border-radius:20px;background:transparent;color:var(--kh-ink);cursor:pointer;
+  transition:transform .16s ease,background .16s ease;
 }
-.kids-dock-island:hover{transform:translateY(-2px);border-color:rgba(244,248,212,.54);background:#24587a}
-.kids-dock-island[data-selected="true"]{
-  background:linear-gradient(130deg,#1d907e,#0a7667);border-color:#d7f8c7;
-  box-shadow:0 4px 15px rgba(104,225,176,.25),inset 0 1px rgba(255,255,255,.28);
+.kids-dock-island:hover{transform:translateY(-4px);background:rgba(255,255,255,.7)}
+.kids-dock-island[data-selected="true"]{background:#fff;box-shadow:0 6px 16px rgba(18,74,108,.16)}
+.kids-dock-ring{
+  position:relative;display:grid;place-items:center;width:68px;height:68px;border-radius:50%;
+  background:conic-gradient(var(--kh-teal) calc(var(--p,0) * 1%),rgba(22,58,74,.12) 0);
+  box-shadow:0 4px 12px rgba(18,74,108,.2);
 }
-.kids-dock-island[data-available="false"]{color:#b8d1df}
-.kids-dock-island .kids-dock-icon{font-size:22px;line-height:1}
-.kids-dock-copy{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
-.kids-dock-title{font-size:12px;line-height:1.15;font-weight:1000}
-.kids-dock-status{font-size:12px;color:#d5ecf2;font-weight:800}
-.kids-dock-island[data-selected="true"] .kids-dock-status{color:#ddffe3}
-.kids-world-sidehint{
-  position:absolute;z-index:4;right:23px;bottom:104px;pointer-events:none;
-  padding:8px 11px;border-radius:12px;background:#14496a63;color:#ecf9ff;
-  font-size:12px;font-weight:800;text-shadow:0 1px 3px #13466b;
+.kids-dock-ring:before{content:"";position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#f3fbff,#cde9f8)}
+.kids-dock-ring img{position:relative;width:60px;height:60px;object-fit:contain;transition:filter .2s}
+.kids-dock-island[data-look="complete"] .kids-dock-ring{background:conic-gradient(var(--kh-gold) 100%,transparent 0)}
+.kids-dock-island[data-look="sleeping"] .kids-dock-ring img{filter:saturate(.38) brightness(1.1)}
+.kids-dock-island[data-next="true"] .kids-dock-ring{box-shadow:0 0 0 4px #fff2b8,0 6px 18px rgba(223,143,12,.4)}
+.kids-dock-star{position:absolute;right:-4px;top:-4px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  background:var(--kh-gold);color:#fff;font-size:15px;border:2px solid #fff;box-shadow:0 2px 6px rgba(140,80,0,.3)}
+.kids-dock-copy{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;text-align:center}
+.kids-dock-title{font-size:12px;font-weight:950;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.kids-dock-status{font-size:12px;font-weight:800;color:var(--kh-ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.kids-dock-island[data-next="true"] .kids-dock-status{color:#a86400}
+@media (min-width:901px) and (max-width:1240px){
+ .kids-dock-island{width:80px}
+ .kids-dock-ring{width:58px;height:58px}.kids-dock-ring img{width:50px;height:50px}
+ .kids-dock-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .kids-island-detail{width:min(340px,calc(100vw - 28px))}
 }
-@media(max-width:1350px){
- .kids-world-hud{grid-template-columns:1fr auto;row-gap:6px}
- .kids-hud-title{display:none}
- .kids-world-caption{top:81px}
- .kids-world-dock{gap:5px}
- .kids-dock-island{min-width:120px;padding:8px}
+@media (min-width:901px) and (max-height:899px){
+ .kids-world-dock{padding:8px 8px 6px}
+ .kids-dock-island{gap:4px}
+ .kids-dock-ring{width:58px;height:58px}.kids-dock-ring img{width:50px;height:50px}
+ .kids-dock-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 }
-@media(max-width:900px){
- .kids-hud-adult{display:none}
- .kids-world-hud{padding:calc(9px + env(safe-area-inset-top,0px)) 12px 14px}
- .kids-hud-left,.kids-hud-actions{gap:6px}
- .kids-hud-simple{padding:9px 10px}
- .kids-hud-stat{padding:7px 9px}
- .kids-world-caption{top:78px;font-size:12px}
- .kids-world-sidehint{display:none}
-}
-@media(max-width:640px){
- .kids-world-hud{grid-template-columns:1fr auto;padding:calc(7px + env(safe-area-inset-top,0px)) 9px 12px;gap:5px}
- .kids-hud-icon{min-height:44px;min-width:44px;padding:0}
- .kids-hud-profile{min-height:44px;padding:4px 8px 4px 4px;gap:7px}
- .kids-hud-profile .kids-profile-avatar{min-width:34px;min-height:34px}
- .kids-hud-profile .kids-profile-label{display:none}
- .kids-hud-profile .kids-profile-name{font-size:12px;max-width:77px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .kids-hud-stat{min-height:44px;min-width:46px;border-radius:13px;padding:5px 8px;font-size:12px}
- .kids-hud-stat .kids-stat-icon{font-size:17px}
- .kids-hud-simple{min-width:44px;min-height:44px;padding:8px 10px;border-radius:13px}
- .kids-world-caption{display:none}
- .kids-island-detail{left:10px;bottom:calc(87px + env(safe-area-inset-bottom,0px));width:calc(100vw - 20px);max-width:390px}
- .kids-island-detail-inner{padding:10px 13px 12px;border-radius:18px}
- .kids-island-eyebrow{margin-bottom:5px;font-size:12px}
- .kids-island-heading{margin-bottom:5px}
- .kids-island-heading .kids-island-emoji{width:34px;height:34px;flex-basis:34px;font-size:22px;border-radius:11px}
- .kids-island-heading h2{font-size:17px}
+@media (min-width:901px) and (max-height:720px){
+ .kh-next-reason{display:none}
+ .kh-next,.kids-island-detail-inner{padding:12px 14px 10px}
+ .kh-next-body{margin-top:10px;padding-top:10px}
+ .kh-next-thumb{width:64px;height:64px}
+ .kh-next-title{font-size:21px}
+ .kh-play{min-height:54px;font-size:19px;margin-top:10px}
  .kids-island-description{display:none}
- .kids-island-meter-label{font-size:12px}
- .kids-island-meter{margin-top:5px;height:7px}
- .kids-island-action{min-height:45px;margin-top:9px;font-size:13px}
- .kids-island-locked{font-size:12px;padding:8px}
- .kids-world-dock{left:9px;right:9px;max-width:none;transform:none;padding:6px;bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:6px;border-radius:18px}
- .kids-dock-island{min-height:48px;min-width:124px}
- .kids-dock-title{font-size:12px}
- .kids-dock-status{font-size:12px}
 }
-@media(max-width:390px){
- .kids-hud-profile .kids-profile-name{display:none}
- .kids-hud-profile{padding-right:5px}
- .kids-hud-icon{min-width:40px;min-height:40px}
- .kids-hud-stat{min-width:41px;padding:4px 6px}
-}
-@media(max-height:670px) and (min-width:641px){.kids-world-caption{display:none}.kids-island-detail{bottom:89px}.kids-island-detail-inner{padding:10px 15px}.kids-island-description{display:none}.kids-world-dock{bottom:6px}}
-@media(prefers-reduced-motion:reduce){
- .kids-world-atmosphere:before{animation:none}
- .kids-dock-island,.kids-island-action{transition:none}
-}
+@media (min-width:901px) and (max-height:600px){.kh-greet{display:none}.kh-next-body{margin-top:0;padding-top:0;border-top:0}}
 
+/* ---------- ≤900 px: the sky path ---------- */
+.kids-world-canvas--path{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding-top:90px}
+.kids-world-root[data-home="path"] .kids-world-hud{
+  padding-bottom:16px;
+  background:linear-gradient(180deg,rgba(61,153,221,.92) 0%,rgba(61,153,221,.72) 62%,rgba(61,153,221,0) 100%);
+}
+.ksp{position:relative;max-width:620px;margin:0 auto;
+  padding:calc(88px + env(safe-area-inset-top,0px)) 16px calc(128px + env(safe-area-inset-bottom,0px))}
+.ksp-hello{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 12px;border-radius:26px;
+  background:var(--kh-card);border:2px solid var(--kh-edge);box-shadow:var(--kh-shadow-soft);animation:kh-rise .35s ease-out}
+.ksp-hello-avatar{flex-shrink:0;width:58px;height:58px;border-radius:50%;overflow:hidden;border:3px solid #fff;
+  box-shadow:0 0 0 3px var(--kh-gold),0 5px 12px rgba(18,74,108,.2);background:#fff}
+.ksp-hello-copy{flex:1;min-width:0}
+.ksp-hello-en{margin:0;font-size:17px;font-weight:1000;line-height:1.2;color:var(--kh-ink)}
+.ksp-hello-tr{margin:3px 0 0;font-size:13px;font-weight:750;color:var(--kh-ink-soft)}
+.ksp-path{list-style:none;margin:34px 0 0;padding:0}
+.ksp-stop{--isl:min(66vw,330px);--x:34%;position:relative}
+.ksp-stop[data-side="right"]{--x:66%}
+.ksp-island{
+  position:relative;display:block;width:var(--isl);margin-left:calc(var(--x) - var(--isl) / 2);
+  padding:0;border:0;background:none;cursor:pointer;border-radius:36px;
+  -webkit-tap-highlight-color:transparent;transition:transform .16s ease;
+}
+.ksp-island:active{transform:scale(.97)}
+.ksp-art{position:relative;z-index:1;display:block;width:100%;height:auto;
+  filter:drop-shadow(0 18px 20px rgba(18,74,108,.24));animation:ksp-float 6.4s ease-in-out infinite}
+.ksp-stop:nth-child(2n) .ksp-art{animation-delay:-2.1s}
+.ksp-stop:nth-child(3n) .ksp-art{animation-delay:-4.2s}
+@keyframes ksp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.ksp-glow{position:absolute;z-index:0;inset:8% 4% 16%;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,rgba(255,236,160,.85),rgba(255,236,160,0) 70%)}
+.ksp-stop[data-next="true"] .ksp-glow{opacity:1;animation:ksp-breathe 2.8s ease-in-out infinite}
+@keyframes ksp-breathe{0%,100%{transform:scale(.96);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+.ksp-stop[data-look="sleeping"] .ksp-art{filter:saturate(.38) brightness(1.1) drop-shadow(0 14px 18px rgba(18,74,108,.16))}
+.ksp-mist{position:absolute;z-index:2;left:-6%;right:-6%;bottom:14%;height:42%;pointer-events:none;
+  background:radial-gradient(ellipse 50% 50% at 50% 60%,rgba(255,255,255,.78),rgba(255,255,255,0) 72%);
+  animation:ksp-mist 7s ease-in-out infinite}
+@keyframes ksp-mist{0%,100%{transform:translateX(-3%)}50%{transform:translateX(3%)}}
+.ksp-pin{position:absolute;z-index:3;top:-2%;left:50%;display:flex;flex-direction:column;align-items:center;gap:4px;
+  transform:translateX(-50%);animation:ksp-bob 1.6s ease-in-out infinite}
+@keyframes ksp-bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-9px)}}
+.ksp-pin-avatar{width:60px;height:60px;border-radius:50%;overflow:hidden;background:#fff;border:4px solid #fff;
+  box-shadow:0 0 0 4px var(--kh-gold),0 10px 20px rgba(140,80,0,.3)}
+.ksp-pin-label{padding:5px 12px;border-radius:99px;background:linear-gradient(180deg,#ffd968,#ffb92a);color:#5b3300;
+  font-size:13px;font-weight:1000;border:2px solid #fff;box-shadow:0 4px 10px rgba(140,80,0,.25)}
+.ksp-medal{position:absolute;z-index:3;top:9%;right:8%;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#ffe58a,#f2b52c);color:#8a5200;font-size:24px;font-weight:1000;
+  border:3px solid #fff;box-shadow:0 6px 14px rgba(140,80,0,.3)}
+.ksp-plate{position:absolute;z-index:3;left:50%;bottom:3%;display:flex;align-items:center;gap:9px;max-width:112%;
+  padding:6px 14px 6px 6px;border-radius:99px;transform:translateX(-50%);white-space:nowrap;
+  background:var(--kh-card);border:2px solid var(--kh-edge);box-shadow:var(--kh-shadow-soft)}
+.ksp-ring{position:relative;display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:50%;
+  background:conic-gradient(var(--kh-teal) calc(var(--p,0) * 1%),rgba(22,58,74,.13) 0)}
+.ksp-ring:before{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff}
+.ksp-ring>span{position:relative;font-size:20px;line-height:1}
+.ksp-stop[data-look="complete"] .ksp-ring{background:conic-gradient(var(--kh-gold) 100%,transparent 0)}
+.ksp-plate-copy{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;text-align:left}
+.ksp-plate-copy strong{font-size:16px;font-weight:1000;color:var(--kh-ink);line-height:1.1}
+.ksp-plate-copy small{font-size:12px;font-weight:800;color:var(--kh-ink-soft)}
+.ksp-stop[data-next="true"] .ksp-plate-copy small{color:#a86400}
+.ksp-link{display:block;width:100%;height:clamp(54px,12vw,80px);margin:-6px 0;overflow:visible;pointer-events:none}
+.ksp-link path{fill:none;stroke:rgba(255,255,255,.95);stroke-width:7;stroke-linecap:round;stroke-dasharray:.5 15;
+  vector-effect:non-scaling-stroke;filter:drop-shadow(0 2px 3px rgba(18,74,108,.25))}
+.ksp-link[data-lit="true"] path{stroke:#ffd45e;filter:drop-shadow(0 0 6px rgba(255,212,94,.9))}
+.ksp-end{margin:18px 0 0;text-align:center;font-size:13px;font-weight:900;color:rgba(22,58,74,.6)}
+@media (min-width:600px){.ksp-stop{--isl:min(50vw,360px)}}
 
-/* Archipelago V2: explicit responsive controls instead of squeezing desktop HUD. */
-.kids-world-root{height:100vh;height:100dvh}
-.kids-mobile-actions,.kids-mobile-menu,.kids-mobile-menu-backdrop,.kids-island-expand{display:none}
-.kids-world-dock{scroll-padding-inline:14px;scroll-snap-type:x proximity}
-.kids-dock-island{scroll-snap-align:center}
-.kids-island-expand:focus-visible,.kids-mobile-icon:focus-visible,.kids-mobile-menu button:focus-visible{
- outline:3px solid #fff4a6;outline-offset:3px
-}
-@media(max-width:900px){
- .kids-world-hud{display:flex;justify-content:space-between;align-items:center;
-   padding:calc(7px + env(safe-area-inset-top,0px)) 10px 11px;gap:8px}
- .kids-hud-left{flex:0 1 auto;min-width:0;gap:7px}
- .kids-hud-actions,.kids-hud-title{display:none!important}
- .kids-mobile-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-shrink:0}
- .kids-mobile-stars{display:flex;align-items:center;gap:4px;min-height:42px;
-   padding:0 8px;border-radius:14px;background:rgba(7,39,65,.78);
-   border:1px solid rgba(252,231,164,.5);color:#ffe9ac;font-weight:900;font-size:13px;white-space:nowrap}
- .kids-mobile-icon{display:grid;place-items:center;min-width:44px;min-height:44px;
-   border-radius:14px;border:1px solid rgba(226,252,255,.43);
-   background:linear-gradient(140deg,rgba(12,58,87,.95),rgba(6,36,64,.94));
-   color:#fff;font-size:21px;box-shadow:0 5px 15px rgba(10,36,57,.2)}
- .kids-mobile-menu-backdrop{display:block;position:fixed;inset:0;z-index:39;
-   background:rgba(7,28,49,.3);border:0}
- .kids-mobile-menu{display:flex;position:absolute;right:10px;
-   top:calc(59px + env(safe-area-inset-top,0px));
-   width:min(290px,calc(100vw - 20px));z-index:43;flex-direction:column;
-   max-height:calc(100dvh - 76px - env(safe-area-inset-top,0px));
-   overflow-y:auto;padding:12px;gap:5px;border-radius:19px;
-   background:linear-gradient(155deg,rgba(12,52,78,.99),rgba(7,37,63,.99));
-   border:1px solid rgba(221,248,239,.5);box-shadow:0 22px 55px rgba(4,29,53,.42)}
- .kids-mobile-menu>strong{padding:5px 8px 8px;color:#fce8a9;font-size:12px;letter-spacing:.035em}
- .kids-mobile-menu button{display:flex;align-items:center;gap:11px;width:100%;
-   min-height:45px;padding:9px 11px;border-radius:12px;text-align:left;
-   background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.11);
-   color:#f5fcff;font-size:13px;font-weight:800}
- .kids-mobile-menu button:active{background:rgba(112,219,188,.25)}
- .kids-island-detail--overview{display:none}
- .kids-island-detail{left:10px;bottom:calc(89px + env(safe-area-inset-bottom,0px));
-   width:calc(100vw - 20px);max-width:none}
- .kids-island-detail-inner{position:relative;padding:10px 13px 12px;
-   max-height:min(52dvh,440px);overflow-y:auto;overscroll-behavior:contain}
- .kids-island-expand{display:flex;align-items:center;justify-content:center;
-   position:absolute;right:10px;top:10px;min-width:62px;min-height:38px;
-   padding:7px;border-radius:11px;color:#e9fafc;background:rgba(255,255,255,.11);
-   border:1px solid rgba(255,255,255,.3);font-size:12px;font-weight:900}
- .kids-island-heading{padding-right:72px;min-height:40px}
- .kids-island-heading small{display:-webkit-box;-webkit-box-orient:vertical;
-   -webkit-line-clamp:2;overflow:hidden;line-height:1.25}
- .kids-island-detail:not(.kids-island-detail--expanded) .kids-island-eyebrow,
- .kids-island-detail:not(.kids-island-detail--expanded) .kids-island-description,
- .kids-island-detail:not(.kids-island-detail--expanded) .kids-island-meter-label,
- .kids-island-detail:not(.kids-island-detail--expanded) .kids-island-meter{display:none}
- .kids-island-detail--expanded .kids-island-eyebrow{margin-top:43px}
- .kids-island-detail--expanded .kids-island-description{display:block}
- .kids-island-action{min-height:45px;margin-top:8px}
- .kids-world-dock{left:9px;right:9px;max-width:none;transform:none;
-   bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:6px;
-   overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;touch-action:pan-x}
- .kids-dock-island{min-height:49px;min-width:122px}
-}
-@media(max-width:360px){
- .kids-hud-profile{min-width:44px;padding:4px}
- .kids-hud-profile .kids-profile-name{display:none}
- .kids-mobile-actions{gap:5px}
- .kids-mobile-stars{padding:0 6px}
- .kids-mobile-icon{min-width:41px;min-height:41px}
- .kids-dock-island{min-width:114px}
-}
-@media(min-width:641px) and (max-width:900px) and (max-height:520px){
- .kids-island-detail{width:min(315px,43vw);left:8px;bottom:82px}
- .kids-world-dock{bottom:5px}
- .kids-island-detail-inner{max-height:calc(100dvh - 145px)}
- .kids-island-description{display:none}
- .kids-world-caption{display:none}
-}
-@media(max-height:560px) and (max-width:640px){
- .kids-island-detail-inner{max-height:35dvh}
- .kids-island-detail--expanded .kids-island-eyebrow{margin-top:33px}
-}
-@media(prefers-reduced-motion:reduce){
- .kids-mobile-menu,.kids-mobile-icon,.kids-island-expand,.kids-world-dock{scroll-behavior:auto;transition:none}
-}
+/* Sticky "play next" bar */
+.kids-path-bar{position:absolute;z-index:34;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  display:flex;justify-content:center;transition:opacity .25s,transform .25s,visibility .25s}
+.kids-path-bar--hidden{opacity:0;visibility:hidden;transform:translateY(18px);pointer-events:none}
+.kh-bar{display:flex;align-items:center;gap:10px;width:100%;max-width:560px;padding:8px 8px 8px 9px;border-radius:28px;
+  background:var(--kh-card);border:2px solid var(--kh-edge);box-shadow:var(--kh-shadow);backdrop-filter:blur(18px)}
+.kh-bar-avatar{flex-shrink:0;width:50px;height:50px;border-radius:50%;overflow:hidden;background:#fff;border:3px solid #fff;
+  box-shadow:0 0 0 3px var(--kh-gold)}
+.kh-bar-copy{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.kh-bar-copy .kh-eyebrow{font-size:12px;letter-spacing:.08em}
+.kh-bar-copy strong{font-size:17px;font-weight:1000;color:var(--kh-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kh-play--bar{width:auto;min-height:56px;margin:0;padding:0 18px 0 10px;font-size:18px;border-radius:20px;flex-shrink:0;gap:9px}
+.kh-play--bar .kh-play-icon{width:34px;height:34px;font-size:14px}
+.kh-bar-journey{display:grid;place-items:center;flex-shrink:0;width:48px;height:48px;border-radius:50%;border:2px solid #fff;
+  background:#eaf6f3;font-size:21px;cursor:pointer}
 
+@media (max-width:640px){
+ .kh-chip{min-height:48px;min-width:48px;padding:0 11px;font-size:14px;border-radius:17px}
+ .kh-chip--icon{padding:0}
+ .kh-chip-word,.kh-profile-copy small{display:none}
+ .kh-chip--profile{padding:4px 12px 4px 4px;min-height:52px}
+ .kh-profile-avatar{width:42px;height:42px}
+ .kh-profile-copy strong{font-size:14px;max-width:84px}
+ .kh-hud-right{gap:6px}
+}
+@media (max-width:400px){
+ .kids-world-hud{padding-left:10px;padding-right:10px;gap:6px}
+ .kh-profile-copy{display:none}
+ .kh-chip--profile{padding:4px}
+ .kh-chip{padding:0 9px}
+ .kh-chip--icon{padding:0}
+ .kh-play--bar{padding:0 14px 0 8px;font-size:17px}
+ .kh-bar-journey{width:44px;height:44px}
+ .ksp{padding-left:12px;padding-right:12px}
+}
+@media (max-width:340px){.kh-bar-avatar{display:none}}
 
-/* V3 visual hierarchy: one illustrated world, one compact action, no map labels
-   crossing over waterfalls and neighboring islands. */
-@media (max-width:900px){
- .kids-world-caption,.kids-world-sidehint{display:none}
- .kids-island-detail-inner{
-   border:1px solid rgba(236,255,250,.98)!important;
-   background:linear-gradient(135deg,rgba(250,255,248,.97),rgba(231,253,249,.97));
-   box-shadow:0 13px 32px rgba(15,61,77,.18),inset 0 1px rgba(255,255,255,.95)!important;
-   backdrop-filter:blur(16px);
- }
- .kids-island-heading{gap:9px}
- .kids-island-heading h2{color:#103d4b;font-size:18px;line-height:1.16}
- .kids-island-heading small{color:#3f6971;font-size:12px;line-height:1.3}
- .kids-island-heading .kids-island-emoji{
-   border:1px solid rgba(73,157,146,.18);
-   background:linear-gradient(145deg,#d9f9e5,#baede3);
-   box-shadow:inset 0 1px 1px #fff;
- }
- .kids-island-expand{
-   color:#265b62;border:1px solid rgba(78,139,131,.23);
-   background:rgba(84,165,144,.1);font-size:12px
- }
- .kids-island-eyebrow{color:#43747b}
- .kids-island-eyebrow .kids-island-state{color:#17625a;background:#d9f5e7;border-color:#bce5d1}
- .kids-island-description,.kids-island-meter-label{color:#436971}
- .kids-island-meter{background:#b9d9d1;border-color:#acd3c9}
- .kids-island-action{
-   margin-top:8px;min-height:45px;border:1px solid rgba(72,186,135,.55);
-   background:linear-gradient(110deg,#b9f5b4,#6fdfc3);color:#0c4740;
-   border-radius:13px;box-shadow:inset 0 1px #e8ffe9,0 4px 8px rgba(20,105,78,.12);
-   font-size:13px;letter-spacing:.005em
- }
- .kids-island-locked{background:#eaf4f1;border-color:#c8e5dd;color:#315c62}
- .kids-world-dock{
-   border:1px solid rgba(211,255,249,.52);
-   background:rgba(10,52,70,.84);box-shadow:0 8px 20px rgba(4,40,59,.25);
-   backdrop-filter:blur(22px)
- }
- .kids-dock-island{min-width:129px;max-width:149px;min-height:52px;
-   gap:6px;padding:7px 9px}
- .kids-dock-copy{min-width:0;flex:1}
- .kids-dock-title{
-   font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;
-   white-space:nowrap;line-height:1.3;text-align:left
- }
- .kids-dock-status{
-   font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;
-   white-space:nowrap;text-align:left
- }
- .kids-dock-icon{flex-shrink:0}
-}
-@media (min-width:641px) and (max-width:900px) and (min-height:521px){
- .kids-island-detail{
-   left:calc((100vw - min(420px, 100vw - 24px))/2);
-   width:min(420px,calc(100vw - 24px));max-width:420px
- }
- .kids-world-dock{width:max-content;max-width:calc(100vw - 24px)}
-}
-@media (min-width:901px){
- /* Desktop is a real world map: selected-island card no longer obscures a
-    third of the scenery while the island dock remains entirely reachable. */
- .kids-island-detail{width:310px;max-width:310px;bottom:100px}
- .kids-island-detail-inner{padding:12px 14px;border-radius:20px}
- .kids-island-eyebrow,.kids-island-description{display:none}
- .kids-island-heading h2{font-size:18px}
- .kids-island-heading .kids-island-emoji{width:38px;height:38px;flex-basis:38px;font-size:23px}
- .kids-island-action{min-height:46px;margin-top:10px;font-size:13px}
-}
-
-/* HUD fit: the right-hand controls are ~680px wide. The world title is centred
-   on screen only when both sides fit beside it; on mid-size screens it is
-   centred in the free space between the groups; below that a compact map
-   button replaces it. The groups never overlap (they did at 1351-1919px). */
-.kids-hud-icon.kids-hud-map-compact{display:none}
-@media(max-width:1879px) and (min-width:1561px){
- .kids-world-hud{grid-template-columns:auto minmax(0,1fr) auto}
- .kids-hud-title{justify-self:center}
-}
-@media(max-width:1560px) and (min-width:901px){
- .kids-world-hud{grid-template-columns:1fr auto}
- .kids-hud-title{display:none}
- .kids-hud-icon.kids-hud-map-compact{display:flex}
-}
+/* ---------- Boot and loading screens: the same bright sky ---------- */
+.kids-boot{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;padding:24px;text-align:center;color:#163a4a;font-family:ui-rounded,"Nunito","Trebuchet MS",system-ui,sans-serif;
+  background:radial-gradient(ellipse 60% 43% at 20% 14%,rgba(255,246,196,.62),transparent 72%),
+    linear-gradient(180deg,#3d99dd 0%,#6db8ec 36%,#9fd6f4 70%,#e3f1f1 100%)}
+.kids-boot--inline{min-height:0;height:100%;width:100%}
+.kids-boot-island{width:min(62vw,260px);height:auto;filter:drop-shadow(0 22px 26px rgba(8,42,74,.25));animation:ventra-poster-float 4.8s ease-in-out infinite}
+.kids-boot-eyebrow{margin:10px 0 0;font-size:12px;font-weight:950;letter-spacing:.2em;color:#fff8d6;text-shadow:0 1px 6px rgba(18,74,108,.4)}
+.kids-boot-title{margin:4px 0 0;font-size:clamp(26px,5vw,36px);font-weight:1000;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 14px rgba(18,74,108,.45)}
+.kids-boot-text{max-width:360px;margin:4px 0 0;font-size:15px;font-weight:750;line-height:1.45;color:#f2fbff;text-shadow:0 1px 8px rgba(18,74,108,.45)}
+.kids-boot-text--alert{padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.92);color:#8a2b1c;text-shadow:none}
+.kids-boot-retry{margin-top:10px;min-height:52px;padding:0 26px;border-radius:18px;border:2px solid #fff3c2;cursor:pointer;
+  background:linear-gradient(180deg,#ffd968,#ffbd2e);color:#5b3300;font-size:17px;font-weight:1000;box-shadow:0 5px 0 #df8f0c}
 
 /* The home island holds its place while the map's art downloads, then fades
    into the live scene (PhaserGame.tsx). Decorative: never takes input. */
@@ -392,15 +363,10 @@
 .ventra-world-poster img{width:min(88vw,560px,62vh);height:auto;filter:drop-shadow(0 26px 34px rgba(8,42,74,.28)) saturate(1.04);
  animation:ventra-poster-float 4.8s ease-in-out infinite}
 @keyframes ventra-poster-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@media (prefers-reduced-motion:reduce){.ventra-world-poster img{animation:none}.ventra-world-poster{transition:none}}
 
-/* Readability and touch floor for the archipelago (premium pass, 2026-11-24):
-   no text below 12 px, every control at least 44 px, and island names in the
-   dock may take two lines instead of being cut off. */
-.kids-hud-icon,.kids-mobile-icon{min-width:44px;min-height:44px}
-.kids-island-expand{min-height:44px;min-width:44px}
-.kids-dock-island{min-height:56px}
-.kids-dock-title{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
- overflow:hidden;text-overflow:clip;line-height:1.2}
-@media(max-width:640px){.kids-dock-island{max-width:156px}}
-@media(min-width:641px){.kids-dock-island{min-width:150px}.kids-dock-title,.kids-dock-status{text-align:left}}
+@media(prefers-reduced-motion:reduce){
+ .kids-world-atmosphere:before,.ksp-art,.ksp-glow,.ksp-mist,.ksp-pin,.kh-next,.kids-island-detail-inner,.ksp-hello,
+ .kh-adult-menu,.kh-shimmer,.kids-boot-island,.ventra-world-poster img{animation:none}
+ .kh-chip,.kh-play,.kh-speak,.kids-dock-island,.ksp-island,.kids-world-hud,.kids-island-detail,.kids-world-dock,
+ .kids-path-bar,.ventra-world-poster{transition:none}
+}

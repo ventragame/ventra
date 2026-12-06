@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState, memo } from 'react';
 import Phaser from 'phaser';
-import { WorldScene } from './scenes/WorldScene';
+import { WorldScene, type IslandStatesUpdate } from './scenes/WorldScene';
 import { EventBus, isWorldInputLocked } from '@/lib/game/EventBus';
 
 interface PhaserGameProps {
@@ -12,6 +12,8 @@ interface PhaserGameProps {
   plazaCompletedLevels?: number;
   forestCompletedLevels?: number;
   harborCompletedLevels?: number;
+  /** Kids home V2: sleeping / awake / complete islands and the next one. */
+  islandStates?: IslandStatesUpdate;
   onOpenLearningPath: (regionId: string) => void;
   onToast: (msg: string) => void;
 }
@@ -23,6 +25,7 @@ const PhaserGameComponent: React.FC<PhaserGameProps> = ({
   plazaCompletedLevels = 0,
   forestCompletedLevels = 0,
   harborCompletedLevels = 0,
+  islandStates,
   onOpenLearningPath,
   onToast
 }) => {
@@ -34,6 +37,9 @@ const PhaserGameComponent: React.FC<PhaserGameProps> = ({
   const [posterGone, setPosterGone] = useState(false);
 
   const callbacksRef = useRef({ onOpenLearningPath, onToast });
+  // The scene reads the latest island looks when it starts (it may start after they arrive).
+  const islandStatesRef = useRef(islandStates);
+  islandStatesRef.current = islandStates;
   callbacksRef.current = { onOpenLearningPath, onToast };
 
   useEffect(() => {
@@ -104,7 +110,8 @@ const PhaserGameComponent: React.FC<PhaserGameProps> = ({
         (window as any).__EVENT_BUS__ = EventBus;
       }
 
-      game.scene.start('WorldScene', { wordGardenStatus, wordGardenCompletedLevels,wordGardenTotalLevels,plazaCompletedLevels,forestCompletedLevels,harborCompletedLevels });
+      game.scene.start('WorldScene', { wordGardenStatus, wordGardenCompletedLevels,wordGardenTotalLevels,plazaCompletedLevels,forestCompletedLevels,harborCompletedLevels,
+        islandStates: islandStatesRef.current });
       applyFrameBudget();
     }, 16);
 
@@ -163,6 +170,10 @@ const PhaserGameComponent: React.FC<PhaserGameProps> = ({
   useEffect(()=>{
     EventBus.emit('UPDATE_ISLAND_PROGRESS',{islandId:'speaking_harbor',completed:harborCompletedLevels,total:5});
   },[harborCompletedLevels]);
+  const islandStatesKey = islandStates ? JSON.stringify(islandStates) : '';
+  useEffect(()=>{
+    if(islandStatesRef.current)EventBus.emit('UPDATE_ISLAND_STATES',islandStatesRef.current);
+  },[islandStatesKey]);
 
   return (
     <>
@@ -203,7 +214,8 @@ export const PhaserGame = memo(PhaserGameComponent, (prev, next) => {
     prev.wordGardenTotalLevels === next.wordGardenTotalLevels &&
     prev.plazaCompletedLevels === next.plazaCompletedLevels &&
     prev.forestCompletedLevels === next.forestCompletedLevels &&
-    prev.harborCompletedLevels === next.harborCompletedLevels
+    prev.harborCompletedLevels === next.harborCompletedLevels &&
+    JSON.stringify(prev.islandStates ?? null) === JSON.stringify(next.islandStates ?? null)
   );
 });
 

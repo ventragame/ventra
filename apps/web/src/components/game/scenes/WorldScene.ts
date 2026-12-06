@@ -10,6 +10,12 @@ import {
   type IslandId,
   type IslandDefinition
 } from '@ventra/shared';
+import type {IslandLook} from '@/lib/home/kidsHomeModel';
+
+export interface IslandStatesUpdate {
+  looks: Partial<Record<IslandId, IslandLook>>;
+  next: IslandId | null;
+}
 
 export interface WorldSceneConfig {
   wordGardenStatus: 'dormant' | 'blooming';
@@ -18,6 +24,7 @@ export interface WorldSceneConfig {
   plazaCompletedLevels?: number;
   forestCompletedLevels?: number;
   harborCompletedLevels?: number;
+  islandStates?: IslandStatesUpdate;
 }
 
 interface IslandEntity {
@@ -44,6 +51,13 @@ interface IslandEntity {
   isHovered: boolean;
   isUnlocked: boolean;
   contentPublished: boolean;
+  /** Kids home V2: how the island looks for this child (kidsHomeModel.ts). */
+  look: IslandLook;
+  haloAura: Phaser.GameObjects.Ellipse;
+  sleepFilter?: Phaser.Filters.ColorMatrix;
+  beacon?: Phaser.GameObjects.Container;
+  medal?: Phaser.GameObjects.Container;
+  haloTween?: Phaser.Tweens.Tween;
 }
 
 export class WorldScene extends Phaser.Scene {
@@ -65,6 +79,8 @@ export class WorldScene extends Phaser.Scene {
   private plazaCompletedLevels:number=0;
   private forestCompletedLevels:number=0;
   private harborCompletedLevels:number=0;
+  private islandLooks: Partial<Record<IslandId, IslandLook>> = {};
+  private nextIsland: IslandId | null = null;
   private isTransitioning: boolean = false;
   private isOverviewMode: boolean = false;
   private isDesktopFocused: boolean = false;
@@ -89,6 +105,7 @@ export class WorldScene extends Phaser.Scene {
   private focusIslandListener?: (islandId: IslandId) => void;
   private worldOverviewListener?: () => void;
   private inputLockListener?: (locked: boolean) => void;
+  private islandStatesListener?: (data: IslandStatesUpdate) => void;
   private canvasMouseLeaveListener?: () => void;
   private windowBlurListener?: () => void;
 
@@ -107,6 +124,7 @@ export class WorldScene extends Phaser.Scene {
     if(typeof data.plazaCompletedLevels==='number')this.plazaCompletedLevels=data.plazaCompletedLevels;
     if(typeof data.forestCompletedLevels==='number')this.forestCompletedLevels=data.forestCompletedLevels;
     if(typeof data.harborCompletedLevels==='number')this.harborCompletedLevels=data.harborCompletedLevels;
+    if(data.islandStates){this.islandLooks={...data.islandStates.looks};this.nextIsland=data.islandStates.next;}
     this.isTransitioning = false;
     // Honour a lock sent before this scene existed (an island may already be open).
     this.isInputLocked = isWorldInputLocked();
@@ -143,6 +161,7 @@ export class WorldScene extends Phaser.Scene {
 
     // 4. Altı Bağımsız Adayı İnşa Et (Kompakt Dairesel/Oval Düzen)
     this.createAllIslands();
+    this.applyIslandLooks();
 
     // 5. Ön Plan Yumuşak Bulutlar
     this.createAtmosphericClouds(false);
@@ -457,11 +476,10 @@ export class WorldScene extends Phaser.Scene {
       const worldY = def.defaultWorldPos.y;
 
       const container = this.add.container(worldX, worldY).setDepth(20);
-      const focusHalo=this.add.ellipse(0,38,460,320,def.id==='word_garden'?0xfff0b4:0xd8eafb,
-        def.id==='word_garden'?0.14:0.055);
+      // The next island's halo turns warm and breathes (applyIslandLooks).
+      const focusHalo=this.add.ellipse(0,38,460,320,0xd8eafb,0.055);
       // A soft two-step aura (no hard outline ring crossing the bridges).
-      const haloAura=this.add.ellipse(0,38,540,380,def.id==='word_garden'?0xfff0b4:0xd8eafb,
-        def.id==='word_garden'?0.07:0.025);
+      const haloAura=this.add.ellipse(0,38,540,380,0xd8eafb,0.025);
       container.add([haloAura,focusHalo]);
 
       // Ada Altı Doğal Şelale Sisi / Bulut Halesi (Arka Katman)
@@ -612,14 +630,12 @@ export class WorldScene extends Phaser.Scene {
         baseScale,
         isHovered: false,
         isUnlocked: def.isUnlockedDefault,
-        contentPublished: def.contentPublished
+        contentPublished: def.contentPublished,
+        look: 'unknown',
+        haloAura
       };
 
       this.renderIslandBadgeProgress(entity);
-      if((def.id==='word_garden'||def.id==='story_castle')&&!reducedMotion){
-        this.tweens.add({targets:focusHalo,alpha:0.21,scaleX:1.045,scaleY:1.06,
-          duration:3500,yoyo:true,repeat:-1,ease:'Sine.easeInOut'});
-      }
 
       // KUSURSUZ HOVER ETKİLEŞİMİ (KESİNLİKLE BÜYÜME BİRİKMESİ YAPMAZ)
       hitZone.on('pointerover', () => {
@@ -640,6 +656,102 @@ export class WorldScene extends Phaser.Scene {
 
       this.islands.set(def.id, entity);
     });
+  }
+
+  // --- 3.1 KIDS HOME V2: SLEEPING, AWAKE, COMPLETE AND NEXT ISLANDS ---
+  /** Sleeping is a look, never a lock: every island stays tappable. An
+   * 'unknown' look (progress not read) is drawn like a normal island. */
+  private applyIslandLooks(): void {
+    const reduced=this.isReducedMotion();
+    this.islands.forEach((entity,id)=>{
+      const isNext=this.nextIsland===id;
+      const look:IslandLook=this.islandLooks[id]??'unknown';
+      entity.look=look;
+      this.setIslandSleeping(entity,look==='sleeping');
+      // Warm breathing halo under the next island; cool and still elsewhere.
+      if(entity.haloTween){entity.haloTween.stop();this.tweens.remove(entity.haloTween);entity.haloTween=undefined;}
+      const halo=entity.focusHalo;
+      if(halo){
+        halo.setScale(1);
+        halo.setFillStyle(isNext?0xffe6a0:look==='complete'?0xfff3c8:0xd8eafb,
+          isNext?0.2:look==='complete'?0.12:0.055);
+        entity.haloAura.setFillStyle(isNext?0xffe6a0:0xd8eafb,isNext?0.1:0.025);
+        if(isNext&&!reduced){
+          entity.haloTween=this.tweens.add({targets:halo,alpha:0.32,scaleX:1.05,scaleY:1.07,
+            duration:2600,yoyo:true,repeat:-1,ease:'Sine.easeInOut'});
+        }
+      }
+      if(isNext)this.ensureBeacon(entity).setVisible(true);
+      else entity.beacon?.setVisible(false);
+      if(look==='complete')this.ensureMedal(entity).setVisible(true);
+      else entity.medal?.setVisible(false);
+    });
+  }
+
+  private setIslandSleeping(entity:IslandEntity,sleeping:boolean):void{
+    const webgl=this.game.renderer?.type===Phaser.WEBGL;
+    if(webgl){
+      if(sleeping&&!entity.sleepFilter){
+        try{
+          entity.sprite.enableFilters();
+          const filter=entity.sprite.filters?.internal.addColorMatrix();
+          if(filter){
+            // Paler, dreamier colours: the island is waiting to be woken up
+            // (stronger settings turned it a sad grey; measured side by side).
+            filter.colorMatrix.saturate(-0.62).brightness(1.1,true);
+            entity.sleepFilter=filter;
+          }
+        }catch{/* filters unavailable: the mist alone marks a sleeping island */}
+      }
+      if(entity.sleepFilter)entity.sleepFilter.active=sleeping;
+    }else if(entity.definition.isUnlockedDefault){
+      // Canvas renderer: no colour matrix, a light cool tint instead.
+      if(sleeping)entity.sprite.setTint(0xe6edf4);else entity.sprite.clearTint();
+    }
+  }
+
+  /** A golden star pin with a "SIRADAKİ" sign bobs on top of the next island.
+   * It stays inside the island's own footprint (plus ~20 px), so the camera
+   * framing that keeps islands clear of the HUD keeps the pin clear too. */
+  private ensureBeacon(entity:IslandEntity):Phaser.GameObjects.Container{
+    if(entity.beacon)return entity.beacon;
+    const top=-this.ISLAND_TARGET_DISPLAY_SIZE/2+30;
+    const beacon=this.add.container(0,top);
+    const glow=this.add.circle(0,0,64,0xfff0b0,0.34);
+    const pointer=this.add.triangle(0,50,-15,0,15,0,0,24,0xffc44d,1);
+    const disc=this.add.circle(0,0,40,0xffc44d,1).setStrokeStyle(5,0xffffff,1);
+    const star=this.add.text(0,1,'★',{fontFamily:'system-ui, sans-serif',fontSize:'48px',fontStyle:'bold',color:'#fffdf2'})
+      .setOrigin(0.5,0.5).setShadow(0,2,'#c77a09',4,false,true);
+    const plate=this.add.graphics();
+    plate.fillStyle(0x15524a,0.96);plate.fillRoundedRect(46,-23,176,46,23);
+    plate.lineStyle(3,0xfff1b8,1);plate.strokeRoundedRect(46,-23,176,46,23);
+    const label=this.add.text(134,0,'SIRADAKİ',{fontFamily:'system-ui, -apple-system, sans-serif',fontSize:'24px',
+      fontStyle:'bold',color:'#fff6cf'}).setOrigin(0.5,0.5);
+    beacon.add([glow,pointer,disc,star,plate,label]);
+    entity.container.add(beacon);
+    if(!this.isReducedMotion()){
+      this.tweens.add({targets:beacon,y:top-12,duration:1300,yoyo:true,repeat:-1,ease:'Sine.easeInOut'});
+      this.tweens.add({targets:glow,alpha:0.12,scale:1.25,duration:1300,yoyo:true,repeat:-1,ease:'Sine.easeInOut'});
+    }
+    entity.beacon=beacon;
+    return beacon;
+  }
+
+  /** A finished island wears a gold medal. */
+  private ensureMedal(entity:IslandEntity):Phaser.GameObjects.Container{
+    if(entity.medal)return entity.medal;
+    const medal=this.add.container(168,-150);
+    const ribbon=this.add.graphics();
+    ribbon.fillStyle(0x2f8f7c,1);
+    ribbon.fillTriangle(-24,14,-6,14,-22,58);ribbon.fillTriangle(24,14,6,14,22,58);
+    const disc=this.add.circle(0,0,36,0xf5c03f,1).setStrokeStyle(5,0xfffbe8,1);
+    const inner=this.add.circle(0,0,26,0xffd96a,1);
+    const tick=this.add.text(0,1,'✓',{fontFamily:'system-ui, sans-serif',fontSize:'38px',fontStyle:'bold',color:'#8a5200'})
+      .setOrigin(0.5,0.5);
+    medal.add([ribbon,disc,inner,tick]);
+    entity.container.add(medal);
+    entity.medal=medal;
+    return medal;
   }
 
   // --- 4. GÜVENLİ VE DETERMİNİSTİK HOVER YÖNETİMİ ---
@@ -679,7 +791,7 @@ export class WorldScene extends Phaser.Scene {
         hovered?0xfff0b5:entity.contentPublished?0xf3d898:0xb7cee3,hovered?1:0.8);
       entity.plateBg.strokeRoundedRect(-127,-43,254,94,17);
     }
-    if(entity.focusHalo&&entity.id!=='word_garden')entity.focusHalo.setAlpha(hovered?0.19:0.055);
+    if(entity.focusHalo&&!entity.haloTween)entity.focusHalo.setAlpha(hovered?0.19:0.055);
 
     if(this.isReducedMotion()){entity.sprite.setScale(targetScale);return;}
     entity.scaleTween = this.tweens.add({
@@ -1165,10 +1277,18 @@ export class WorldScene extends Phaser.Scene {
     };
     EventBus.on('UPDATE_ISLAND_PROGRESS', this.islandProgressListener);
 
+    this.islandStatesListener = (data: IslandStatesUpdate) => {
+      if (!data) return;
+      this.islandLooks = { ...data.looks };
+      this.nextIsland = data.next;
+      this.applyIslandLooks();
+    };
+    EventBus.on('UPDATE_ISLAND_STATES', this.islandStatesListener);
+
     this.focusIslandListener = (islandId: IslandId) => {
       this.activeFocusedIslandId = islandId;
       this.islands.forEach((item,id)=>{
-        if(item.focusHalo&&id!=='word_garden')item.focusHalo.setAlpha(id===islandId?0.19:0.055);
+        if(item.focusHalo&&!item.haloTween)item.focusHalo.setAlpha(id===islandId?0.19:0.055);
       });
       this.focusCameraOnIsland(islandId,this.isReducedMotion()?0:550);
     };
@@ -1211,6 +1331,10 @@ export class WorldScene extends Phaser.Scene {
     if (this.islandProgressListener) {
       EventBus.off('UPDATE_ISLAND_PROGRESS', this.islandProgressListener);
       this.islandProgressListener = undefined;
+    }
+    if (this.islandStatesListener) {
+      EventBus.off('UPDATE_ISLAND_STATES', this.islandStatesListener);
+      this.islandStatesListener = undefined;
     }
     if (this.focusIslandListener) {
       EventBus.off('FOCUS_ISLAND', this.focusIslandListener);
