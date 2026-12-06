@@ -40,7 +40,7 @@ test('Result card and stars: one layout, calm for reduced motion',()=>{
  assert.match(frame,/role="img" aria-label=\{total\+' yıldızdan '\+earned\}/);
  assert.match(frame,/<div className="gf-result-actions">\{actions\}<\/div>/);
  assert.match(css,/\.gf-btn\{[^}]*min-height:50px/);
- assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\n \.gf-bar,\.gf-result,\.gf-star,\.gf-step-mark\{animation:none!important\}/);
+ assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\n \.gf-bar,\.gf-result,\.gf-star,\.gf-step-mark,\.gf-result-rays\{animation:none!important\}/);
 });
 
 test('Harbor, Writing and Academy play on the shared frame',()=>{

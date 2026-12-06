@@ -88,6 +88,21 @@ Bütün oyunlar ana sayfanın ve ada sayfalarının aydınlık diline geçti. Hi
   - koyu zemin üstündeki açık yazılar;
   - kontrastı 3'ün altındaki yazılar.
   - Her bölümde birkaç düğmeye tıklanarak geri bildirim ve sonraki adım durumları da tarandı. Sonuçta kalan tek "koyu" alanlar boyalı sahnelerin kendisi (Liman suyu, Tapınak manzarası).
-- **Görülmeyen:**
-  - Bazı oyun sonu ve sonuç ekranları gerçek bir bölüm bitirilmeden açılamadığı için yalnızca ortak çerçeveyle değerlendirildi.
-  - Gerçek cihazda ve gerçek çocukla deneme yapılmadı.
+- **Görülmeyen:** gerçek cihazda ve gerçek çocukla deneme yapılmadı.
+
+## Sonuç kartı (2026-12-06)
+
+Her oyunun bölüm sonu aynı `GameResult` kartını kullanır. Kart artık kutlamalı ve premium:
+- **Üst şerit ve resim alanı:** kartın üstünde altın–ada–yeşil bir şerit var. Resim alanının arkasında adanın tonunda, çok yavaş dönen ışık huzmeleri (`gf-result-rays`) dönüyor.
+- **Konfeti:** kart açılırken bir kez düşüyor (`gf-result-confetti`). Yalnızca süs; ekran okuyucudan gizli, "hareketi azalt" ayarında hiç görünmez, huzmeler de durur.
+- **Yıldızlar:** altın bir "madalya tepsisinde" duruyor.
+  - **Hata düzeltmesi:** kazanılmamış yıldızlar eskiden krem karta karışıyordu. 3 üzerinden 1 yıldız, ortadan kaymış tek bir yıldız gibi görünüyordu. Artık boş yıldızlar altın kenarlı.
+- **Düğmeler:** birincil düğme altın; ikincil düğmeler beyaz çip.
+- **Hayvan Çayırı:** "en iyi sonuç" ve istatistik satırları krem üzerinde okunur renge geçti.
+- **Nasıl denetlendi:** geçici test profilleriyle şu oyunlar gerçekten oynanıp bölüm sonuna kadar götürüldü:
+  - Liman, Atölye, Akademi (bütün adanın finali dahil), Meydan;
+  - Hikâye Ormanı'nın Keşif ve Dedektif oyunları;
+  - Tema Kasabası;
+  - Hayvan Çayırı, Renk Korusu.
+  - Sonuç ekranları masaüstünde ve telefonda (Liman) görüntülendi.
+  - Lezzet Pazarı, Aile Köyü, Keşif Tapınağı, Sayı Vadisi ve "Sonra Ne Oldu?" bu turda otomatik oynatıcıyla bitirilemedi; aynı ortak kartı kullanıyorlar ama sonuç ekranları ayrıca görülmedi.

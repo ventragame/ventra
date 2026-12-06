@@ -97,8 +97,8 @@ button.gf-step:disabled{cursor:not-allowed}
 
 /* ---------- stars ---------- */
 .gf-stars{display:flex;justify-content:center;gap:clamp(6px,1.4vw,12px);margin:2px 0}
-.gf-star{font-size:clamp(40px,6vw,56px);line-height:1;color:color-mix(in srgb,var(--ih-card-muted) 30%,#fff);
- text-shadow:0 2px 0 rgba(28,62,104,.12);animation:gf-star-in .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.25s + var(--i)*.16s)}
+.gf-star{font-size:clamp(40px,6vw,56px);line-height:1;color:#fffaf0;
+ -webkit-text-stroke:2px #e8c66e;paint-order:stroke fill;text-shadow:0 2px 0 rgba(223,143,12,.12);animation:gf-star-in .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.25s + var(--i)*.16s)}
 .gf-star[data-earned="true"]{color:#ffc93c;text-shadow:0 3px 0 #d48a1a,0 0 22px #ffd76a99}
 
 /* ---------- result card ---------- */
@@ -118,6 +118,40 @@ button.gf-step:disabled{cursor:not-allowed}
 .gf-result-message{margin:0;max-width:560px;font-size:15px;font-weight:700;line-height:1.5;color:var(--ih-card-muted)}
 .gf-result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px;width:100%}
 .gf-result-actions>.gf-btn{flex:0 1 auto;min-width:min(100%,180px)}
+
+/* Result card celebration (2026-12-06): rays behind the art, a medal tray for
+ * the stars, one confetti burst, white secondary chips. Decorative only. */
+.gf-result{position:relative;isolation:isolate}
+.gf-result::before{content:"";position:absolute;inset:0 0 auto;height:8px;z-index:2;
+ background:linear-gradient(90deg,#ffd968,var(--ih-ring),#9be37b,#ffd968)}
+.gf-result-art{isolation:isolate;background:radial-gradient(circle at 50% 46%,#fffaf0 0%,color-mix(in srgb,var(--ih-bg1) 70%,#fff) 70%)}
+.gf-result-rays{position:absolute;left:50%;top:50%;z-index:-1;width:150%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;opacity:.55;
+ background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--ih-ring) 55%,transparent) 0 9deg,transparent 9deg 22.5deg);
+ -webkit-mask-image:radial-gradient(circle,#000 18%,transparent 62%);mask-image:radial-gradient(circle,#000 18%,transparent 62%);
+ animation:gf-rays 60s linear infinite}
+.gf-result .gf-stars{padding:8px 22px;border-radius:999px;background:linear-gradient(180deg,#fff8e1,#ffefc2);
+ box-shadow:inset 0 1px #fff,0 6px 16px rgba(223,143,12,.16)}
+.gf-result .gf-star[data-earned="true"]{color:#ffc93c;-webkit-text-stroke:2px #e39b18;text-shadow:0 3px 0 #d48a1a,0 0 20px #ffd76a}
+.gf-result-title{color:var(--ih-ink)}
+.gf-result .gf-btn--secondary,.gf-result .gf-btn--tool{color:var(--ih-ink);background:#fff;border:2px solid #e3ecee;
+ box-shadow:0 4px 0 #dde6e8,0 8px 16px rgba(28,62,104,.08)}
+.gf-result .gf-btn--secondary:hover:not(:disabled),.gf-result .gf-btn--tool:hover:not(:disabled){background:#f7fbfc;border-color:var(--ih-ring)}
+.gf-result-confetti{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+.gf-result-confetti i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;opacity:0;
+ animation:gf-confetti 2.4s cubic-bezier(.2,.6,.4,1) .35s both}
+.gf-result-confetti i:nth-child(4n+1){background:#ffd968}.gf-result-confetti i:nth-child(4n+2){background:var(--ih-ring)}
+.gf-result-confetti i:nth-child(4n+3){background:#9be37b}.gf-result-confetti i:nth-child(4n){background:#ff9db8}
+.gf-result-confetti i:nth-child(1){left:6%;animation-delay:.35s}.gf-result-confetti i:nth-child(2){left:13%;animation-delay:.5s}
+.gf-result-confetti i:nth-child(3){left:21%;animation-delay:.4s}.gf-result-confetti i:nth-child(4){left:29%;animation-delay:.62s}
+.gf-result-confetti i:nth-child(5){left:36%;animation-delay:.45s}.gf-result-confetti i:nth-child(6){left:44%;animation-delay:.7s}
+.gf-result-confetti i:nth-child(7){left:51%;animation-delay:.38s}.gf-result-confetti i:nth-child(8){left:58%;animation-delay:.58s}
+.gf-result-confetti i:nth-child(9){left:65%;animation-delay:.48s}.gf-result-confetti i:nth-child(10){left:72%;animation-delay:.66s}
+.gf-result-confetti i:nth-child(11){left:79%;animation-delay:.42s}.gf-result-confetti i:nth-child(12){left:86%;animation-delay:.55s}
+.gf-result-confetti i:nth-child(13){left:92%;animation-delay:.36s}.gf-result-confetti i:nth-child(14){left:97%;animation-delay:.64s}
+@keyframes gf-confetti{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}10%{opacity:1}
+ 100%{opacity:0;transform:translate3d(var(--dx,18px),min(62vh,520px),0) rotate(540deg)}}
+.gf-result-confetti i:nth-child(odd){--dx:-22px}
+@keyframes gf-rays{to{rotate:360deg}}
 
 /* ---------- motion ---------- */
 @keyframes gf-drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
@@ -147,7 +181,8 @@ button.gf-step:disabled{cursor:not-allowed}
  .gf-result-actions>.gf-btn{flex:1 1 100%}
 }
 @media(prefers-reduced-motion:reduce){
- .gf-bar,.gf-result,.gf-star,.gf-step-mark{animation:none!important}
+ .gf-bar,.gf-result,.gf-star,.gf-step-mark,.gf-result-rays{animation:none!important}
+ .gf-result-confetti{display:none}
  .gf-bar-progress span,.gf-btn,.gf-step,.gf-back,.gf-tool{transition:none!important}
  .gf-steps{scroll-behavior:auto}
 }

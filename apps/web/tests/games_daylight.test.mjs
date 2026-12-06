@@ -54,3 +54,17 @@ test('Game roots and panels no longer paint dark backgrounds',()=>{
  assert.match(read('tutorial-replay.css'),/background:linear-gradient\(180deg,#fffaf0,#fff0c4\)/);
  assert.match(read('word-garden-quiet.css'),/\.wg-game-help-body\{[^}]*background:rgba\(255,253,246,\.97\)/);
 });
+
+test('Result card celebrates: rays behind the art, readable empty stars, white secondary chips, calm for reduced motion',()=>{
+ const frame=read('game/GameFrame.tsx');
+ assert.match(frame,/<span className="gf-result-confetti" aria-hidden="true">/);
+ assert.match(frame,/<span className="gf-result-rays" aria-hidden="true"\/>/);
+ const css=read('game/game-frame.css');
+ // An unearned star must be visible on cream (it used to blend in, so 1 of 3 looked like a lone star).
+ assert.match(css,/\.gf-star\{[^}]*-webkit-text-stroke:2px #e8c66e/);
+ assert.match(css,/\.gf-result \.gf-stars\{[^}]*border-radius:999px;background:linear-gradient\(180deg,#fff8e1,#ffefc2\)/);
+ assert.match(css,/\.gf-result \.gf-btn--secondary,\.gf-result \.gf-btn--tool\{color:var\(--ih-ink\);background:#fff/);
+ assert.match(css,/\.gf-step-mark,\.gf-result-rays\{animation:none!important\}/);
+ assert.match(css,/\.gf-result-confetti\{display:none\}/);
+ assert.match(read('activities/animal-meadow-premium.css'),/\.am-shell \.am-done-best\{[^}]*color:#1b7d63\}/);
+});

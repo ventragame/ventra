@@ -143,6 +143,7 @@ export function GameStars({earned,total=3,className}:{earned:number;total?:numbe
  </div>;
 }
 
+const CONFETTI=Array.from({length:14});
 /** The one end-of-round card. Game-specific recaps go in children. */
 export function GameResult({island,tone='night',art,kicker,title,titleLang,titleRef,stars,message,children,actions,className,ariaLabel}:{
  island:GameFrameIsland;tone?:GameFrameTone;art?:React.ReactNode;kicker:string;title:string;
@@ -152,7 +153,9 @@ export function GameResult({island,tone='night',art,kicker,title,titleLang,title
  className?:string;ariaLabel?:string;
 }){
  return <section className={'gf-result gf-theme'+(className?' '+className:'')} data-island={island} data-tone={tone} aria-label={ariaLabel??title}>
-  {art&&<div className="gf-result-art">{art}</div>}
+  {/* One celebratory burst when the card opens; decorative, off for reduced motion. */}
+  <span className="gf-result-confetti" aria-hidden="true">{CONFETTI.map((_,index)=><i key={index}/>)}</span>
+  {art&&<div className="gf-result-art"><span className="gf-result-rays" aria-hidden="true"/>{art}</div>}
   <div className="gf-result-body">
    <p className="gf-result-kicker">{kicker}</p>
    <h2 className="gf-result-title" ref={titleRef} tabIndex={titleRef?-1:undefined} lang={titleLang}>{title}</h2>

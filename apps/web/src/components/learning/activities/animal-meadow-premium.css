@@ -53,8 +53,8 @@
  background:linear-gradient(90deg,#3fae8ad0,#a8e86fd0);transition:width .45s cubic-bezier(.2,.9,.3,1)}
 
 /* 7. Reward screen: honest result line and a tap-to-hear word recap. */
-.am-shell .am-done-best{margin-top:8px;font-size:15px;font-weight:900;color:#e9fbd4}
-.am-shell .am-done-stats{margin-top:3px;font-size:13px;color:#d6efe6}
+.am-shell .am-done-best{margin-top:8px;font-size:15px;font-weight:900;color:#1b7d63}
+.am-shell .am-done-stats{margin-top:3px;font-size:13px;color:#4c7268}
 .am-shell .am-recap{margin:16px auto 2px;max-width:660px}
 .am-shell .am-recap-title{margin-bottom:8px;font-size:12px;font-weight:900;letter-spacing:.04em;color:#bfeedd}
 .am-shell .am-recap-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
