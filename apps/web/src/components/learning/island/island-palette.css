@@ -30,3 +30,29 @@
  --ih-card:#fffdf6;--ih-card-hover:#ffffff;--ih-card-ink:#173f35;--ih-card-muted:#4f7368;
  --ih-accent:#2fae86;--ih-ring:#38b98d;--ih-chip:#ffffffc7;--ih-mote:#fff6b0;--ih-hero-base:#0d3a33;
 }
+/* Kids home V2 (2026-12-06): the island HOME pages share the archipelago's
+ * bright sky. Each island keeps its own daylight identity; the in-game frame
+ * (.gf-theme) keeps the island tones above. --ih-accent is a deep tone here,
+ * readable as text on cream. */
+.ih-root{--ih-cta-ink:#5b3300;--ih-shadow:0 14px 30px rgba(28,62,104,.16)}
+.ih-root[data-island="sentence"]{
+ --ih-bg1:#e2dbff;--ih-bg2:#f8e1f1;--ih-bg3:#ffeedd;--ih-glow:#ffffffc0;--ih-glow2:#ffd6ec8a;
+ --ih-ink:#2f2a5c;--ih-muted:#5f5a8a;--ih-line:#3d2f7a24;
+ --ih-card:#fffdf8;--ih-card-hover:#ffffff;--ih-card-ink:#2f2a5c;--ih-card-muted:#67638e;
+ --ih-accent:#6f52d9;--ih-ring:#b39cff;--ih-chip:#ffffffcc;--ih-mote:#fff0b0;--ih-hero-base:#f7f2ff}
+.ih-root[data-island="story"]{--ih-hero-base:#f3fff7;--ih-accent:#1f8f6c}
+.ih-root[data-island="harbor"]{
+ --ih-bg1:#c3e8ff;--ih-bg2:#d8f6f2;--ih-bg3:#fff0d2;--ih-glow:#ffffffc0;--ih-glow2:#fff1b880;
+ --ih-ink:#0f3b56;--ih-muted:#44708a;--ih-line:#0f4a6a24;
+ --ih-card:#fffdf8;--ih-card-hover:#ffffff;--ih-card-ink:#0f3b56;--ih-card-muted:#517489;
+ --ih-accent:#0b7fa6;--ih-ring:#7fd3ee;--ih-chip:#ffffffcc;--ih-mote:#ffffff;--ih-hero-base:#f1fbff}
+.ih-root[data-island="writing"]{
+ --ih-bg1:#ffe6cf;--ih-bg2:#fff2e2;--ih-bg3:#ece0ff;--ih-glow:#ffffffc0;--ih-glow2:#ffd2a880;
+ --ih-ink:#3b2648;--ih-muted:#73607c;--ih-line:#5a3a6a24;
+ --ih-card:#fffdf8;--ih-card-hover:#ffffff;--ih-card-ink:#3b2648;--ih-card-muted:#7a6783;
+ --ih-accent:#c0620f;--ih-ring:#ffc18a;--ih-chip:#ffffffcc;--ih-mote:#ffd9a8;--ih-hero-base:#fff8f0}
+.ih-root[data-island="academy"]{
+ --ih-bg1:#d5e1ff;--ih-bg2:#e8e1ff;--ih-bg3:#fff0d6;--ih-glow:#ffffffc0;--ih-glow2:#fff0b880;
+ --ih-ink:#1d2a5a;--ih-muted:#56638f;--ih-line:#2a3a7a24;
+ --ih-card:#fffdf8;--ih-card-hover:#ffffff;--ih-card-ink:#1d2a5a;--ih-card-muted:#5f6b96;
+ --ih-accent:#4257d0;--ih-ring:#a9b6ff;--ih-chip:#ffffffcc;--ih-mote:#ffe78a;--ih-hero-base:#f5f6ff}

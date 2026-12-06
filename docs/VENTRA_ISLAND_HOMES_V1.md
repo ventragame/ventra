@@ -110,3 +110,24 @@ Her konu için 6 karakter ya da 4 sahne adayı üretildi. Elenenler arasında ya
 - Sesli karşılama yalnızca masaüstü Chrome'un konuşma sentezine bağlı; cihaz TTS'i cihazda denenmeli.
 - Kelime Bahçesi'nin merkezi yeni iskelete taşınmadı; yalnızca karşılama düğmesi eklendi. Telefonda üst bar dolu olduğu için düğme gizli, karşılama sesi yine çalıyor.
 - Eski ada ana sayfalarına ait bazı CSS kuralları (harbor/writing/academy/story dosyalarında) artık kullanılmıyor. Cümle Meydanı'nın iki ana sayfa CSS dosyası tamamen silindi; diğerleri karışık dosyalarda kaldı.
+
+## Gündüz teması (2026-12-06, ana sayfa V2 ile)
+
+Ada ana sayfaları artık takımadanın aydınlık gökyüzünü paylaşıyor; her ada kendi gündüz tonunu korur:
+- Cümle Meydanı: lila-pembe şafak.
+- Hikâye Ormanı: gündüz ormanı.
+- Diyalog Limanı: deniz ve kum.
+- Yazı Atölyesi: sıcak kâğıt ve lavanta.
+- Keşif Akademisi: yıldızlı sabah.
+
+Paletler `island-palette.css` içinde `.ih-root[data-island=…]` olarak durur. Oyun içi çerçeve (`.gf-theme`) eski ada tonlarında kalır.
+
+- **Kahraman kartı:** boyalı sahnenin üstündeki koyu perde kalktı. Metin, ana sayfadaki "Sıradaki macera" kartıyla aynı krem panelde duruyor. Tek altın **Başla / Devam Et / Tekrar Oyna** düğmesi (58 px, 3B gölge) kullanılıyor. Kart, selam balonu panelin üstüne binmesin diye en az 410 px yüksek.
+- **Bölüm kartları:** krem kartlar ve koyu mürekkep. "SIRADAKİ" kart altın çerçeveli. Kilitli bölümler kararmak yerine soluklaşır (ana sayfadaki "uyuyan ada" gibi), kilit rozeti durumu anlatır.
+- **Üst bar ve çipler:** beyaz cam. Odak halkası adanın koyu vurgu rengindedir. 12 px altında yazı yok.
+- **Kelime Bahçesi merkezi:** kendi düzenini korur; renkler en son yüklenen `word-garden-hub-day.css` katmanından gelir:
+  - bahar çayırı gökyüzü;
+  - krem kartlar;
+  - önerilen macerada kapak resminin üstünde krem panel ve altın "Oyna";
+  - "Keşfet" düğmeleri açık altın.
+- **Açık kalan iş:** Meydan, Liman, Atölye ve Akademi oyunlarının kendi ekranları hâlâ koyu sahnelerde. Onların gündüze geçmesi, her oyun durumunun ayrı ayrı denenmesini gerektiren ayrı bir iş.

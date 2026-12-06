@@ -115,13 +115,22 @@ test('The shared home is touch-friendly, keyboard-reachable and calm for reduced
  assert.match(read('src/components/learning/WordGardenDistrictMap.tsx'),/<IslandGreetingPill island="word_garden"\/>/);
  assert.match(css,/\.ih-greeting-pill\{[^}]*min-height:44px/);
  assert.match(css,/\.ih-back\{[^}]*min-width:44px;min-height:44px/);
- assert.match(css,/\.ih-cta\{[^}]*min-height:54px/);
+ assert.match(css,/\.ih-cta\{[^}]*min-height:5[4-9]px/);
  assert.match(css,/\.ih-bubble-play\{[^}]*width:44px;height:44px/);
  assert.match(css,/padding:max\(10px,env\(safe-area-inset-top,0px\)\)/);
  assert.match(css,/@media\(max-width:640px\)/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\n \.ih-root \*,\.ih-root \*::before,\.ih-root \*::after\{animation:none!important;transition:none!important\}/);
  for(const id of ['sentence','harbor','writing','academy','story'])
   assert.ok(read('src/components/learning/island/island-palette.css').includes(':is(.ih-root,.gf-theme)[data-island="'+id+'"]{'),id+' keeps its own palette');
+ // Kids home V2: island HOME pages share the archipelago's daylight; each keeps its own tint.
+ const palette=read('src/components/learning/island/island-palette.css');
+ for(const id of ['sentence','harbor','writing','academy'])
+  assert.ok(new RegExp('\\.ih-root\\[data-island="'+id+'"\\]\\{[^}]*--ih-card:#fffdf8').test(palette),id+' home is daylight');
+ assert.doesNotMatch(css,/\.ih-hero-scrim\{[^}]*#071a2e/,'no dark scrim over the painted scene');
+ assert.match(css,/\.ih-hero-copy\{[^}]*background:rgba\(255,253,246,\.95\)/,'the hero copy sits on a cream panel');
+ assert.doesNotMatch(css,/font-size:(?:[0-9]|1[01])px/,'no text below 12 px');
+ const garden=read('src/components/learning/WordGardenDistrictMap.tsx');
+ assert.ok(garden.replace(/\r\n/g,'\n').includes("import './island/island-home.css';\nimport './word-garden-hub-day.css';"),'garden daylight layer loads last');
 });
 
 test('Writing Workshop chapters and guide are painted WebPs, not emoji cards',()=>{

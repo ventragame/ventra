@@ -15,6 +15,7 @@ import './word-garden-hub-v5.css';
 import {describeLearnerRoute} from '@/lib/learning/learningJourney';
 import {IslandGreetingPill} from './island/IslandGreeting';
 import './island/island-home.css';
+import './word-garden-hub-day.css';
 import type {EnglishPlacement} from '@/lib/learning/gradeAwareLearningPolicy';
 
 const ExplorerCanvas=dynamic(()=>import('./world/ExplorerCanvas').then(x=>x.ExplorerCanvas),{
