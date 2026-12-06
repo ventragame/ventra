@@ -81,11 +81,20 @@ Tema Kasabası'nın 254 kelimesinin ve Harf Korusu'nun 40 okuma kelimesinin heps
 - **İki anlamlı kelime:** "timetable" okulda ders programı (okul nesneli tablo), ulaşımda sefer tarifesi (tren/otobüs/uçak ve saatli pano). `SENSE_VISUALS` resmi Türkçe anlama göre seçer; anlamı verilmezse resim yoktur.
 - **Birleştirmeler (`compose_rest.py`):** morning/afternoon/evening aynı evin üstünde güneşin yeri (doğuş, tepede, batış); thunder kara bulut ve ses yayları, şimşek yok ("lightning" ayrı kelime); strong wind eğik ağaç ve çizilmiş rüzgâr; hot/cold çocuğa güneş ve ter / kar taneleri; climate dünya küresi ile güneş, kar ve yağmur; collecting stamps tırtıklı pullu bir albüm sayfası; back arkadan görünen çocuğun sırtı halkada.
 - **Hava durumları pencereden:** foggy, overcast sky, snowfall, heavy rain, drizzle, breeze, mild weather, humid aynı tür boyalı pencerenin ardında.
-- **Duygular:** duyguyu bir nesne taşır (yere düşmüş dondurma = disappointed, büyüteçle uğur böceği = curious, uçuşan yapboz = frustrated, oyuncak ayının arkasına saklanmak = shy). Stil referansı yüzleri gülümsemeye çektiği için ikinci turda stil ağırlığı 0,35'e indi ve "gülümseme" olumsuz isteme eklendi.
+- **Duygular:** duyguyu bir nesne taşır (yıkılmış kumdan kale = disappointed, büyüteçle uğur böceği = curious, uçuşan yapboz = frustrated, oyuncak ayının arkasına saklanmak = shy). Stil referansı yüzleri gülümsemeye çektiği için ikinci turda stil ağırlığı 0,35'e indi ve "gülümseme" olumsuz isteme eklendi.
 - **Harf Korusu:** tip (ampul), fun (salıncak), hot, wet (su birikintisinde damlayan ayıcık), lip (büyük gülüşlü portrede yalnız dudaklar halkada), zip (fermuar).
 - **sat ve skin (2026-12-05, ikinci adım):** ilk turda bırakılan bu iki kelime de resimlendi; artık resimsiz kelime yok.
   - **sat (oturdu):** "sit" resmindeki oturan çocuk, altında "dün" yazan eski bir fotoğraf karesinde: olmuş bir şey. Bir resim zamanı tam gösteremeyeceği için motor ayrıca sat ve sit'i hiçbir soruda birlikte seçenek yapmaz (`ALPHABET_PICTURE_TWINS`; `validateAlphabetCatalog` ve test denetler).
   - **skin:** vücut kelimelerindeki çocuğun ön kolunda bir büyüteç; mercekte deri büyütülmüş (gözenekler, ince tüyler, kırışıklar). Halka yerine büyüteç kullanıldı, yoksa "arm" resminden ayırt edilmezdi.
+- **Zayıf kalan duygular yeniden (2026-12-06):** yüzü gülümseyen ya da hikâyesi okunmayan yedi duygu yeniden boyandı. Stil referansı ağırlığı 0 ve 0,3 denendi; duygu bir durumla anlatıldı:
+  - **hopeful:** çimenin üstünde, açan çiçeğin yanında elleri kenetli bekleyen kız.
+  - **anxious:** koltuğun ucunda gergin oturan, kaşları kalkık çocuk.
+  - **worried:** piknik sepetiyle yağmur bulutlarına bakan çocuk (katalogdaki "I am worried about the weather." cümlesiyle aynı durum).
+  - **relieved:** kaybolan oyuncak ayısını bulup gözleri kapalı sarılan kız.
+  - **overwhelmed:** dev kitap yığınının yanında, elleri yüzünde ağzı açık kız.
+  - **disappointed:** kumdan kalesi yıkılmış, kum yığınında üzgün oturan çocuk.
+  - **tired:** yatakta battaniyeyle esneyen çocuk.
+  - Gri/pembe stüdyo zemininde matte bulutları, kumu ve kitapları siliyordu; `cutout.py`'ye `BG_KEY` eklendi (zemini yumuşak bir yüzey olarak modelleyip ondan ayrılan renkli ya da açık nesneleri korur). Tekrar üretim: `finalize_feel.py` (`feel_jobs.json`, `feel2_jobs.json`, `feel_picks.json`). Kaygılı, endişeli ve gergin birbirine yakın duygular. anxious üst kademede olduğu için worried/nervous ile aynı soruda çıkmaz (resim seçenekleri aynı kademeden gelir); worried ile nervous birlikte çıkabilir, ayrımı resimdeki durum taşır (yağmur bulutu / tırnak yeme). Bu ayrım bir öğretmen gözüyle denenmedi.
 - **Düzeltmeler:** okul otobüsünün tabelasındaki "SCHOOL" yazısı boyandı (cevabı ele veriyordu). Sahneyi silen kesimler (gym, route, pedestrian crossing, forecast, subway…) beyaz anahtarla yeniden çıkarıldı.
 - **Betikler:** `make_rest_jobs.py`, `make_rest_redo.py` (iş tanımları), `rest_picks.json`, `redo_picks.json` (seçimler), `compose_time.py`, `compose_rest.py` (birleştirmeler).
 - **Görülmedi:** QA profili Pre-A1 olduğu için arayüzde saat, gün, bulut, fırtına ve duygu kartları denendi; A1/A2 resimleri ve Harf Korusu'nun yeni resimleri yalnızca toplu önizlemede ve testlerle kontrol edildi.
