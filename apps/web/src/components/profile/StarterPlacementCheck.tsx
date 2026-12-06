@@ -22,17 +22,17 @@ export function StarterPlacementCheck({onApply,onCancel,saving}:{
     try {await onApply(result.suggested)} catch {setError('Seviye tercihi kaydedilemedi. Tekrar deneyebilirsin.')}
   };
   return <section aria-label="İngilizce başlangıç kontrolü"
-    className="rounded-2xl border border-lime-300/30 bg-sky-950/60 p-4 text-white">
+    className="rounded-2xl border border-[#bfe6d2] bg-white/85 p-4 text-[#17463b]">
     <h3 className="text-base font-black">🧭 Başlangıç Kelime Yoklaması</h3>
-    <p className="mt-2 text-xs leading-relaxed text-slate-200">
+    <p className="mt-2 text-xs leading-relaxed text-[#4c7268]">
       8 kısa görsel destekli soru. Bu bir CEFR veya okul sınavı değildir;
       sadece Pre-A1 / A1 başlangıç önerisi sunar. Cevaplar buluta gönderilmez.
     </p>
     {question&&<>
-      <div className="my-4 flex justify-between text-xs font-bold text-lime-200">
+      <div className="my-4 flex justify-between text-xs font-bold text-[#1b7d63]">
         <span>Soru {index+1}/8</span><span>Kelimeyi İngilizce seç</span>
       </div>
-      <div className="flex flex-col items-center rounded-2xl border border-white/20 bg-white/10 p-4">
+      <div className="flex flex-col items-center rounded-2xl border border-[#dcebe4] bg-white/80 p-4">
         {question.domain==='animals'
           ? <img src={ANIMAL_MEADOW_WORDS.find(w=>w.id===question.id)?.image} alt={question.tr}
               width={110} height={110} className="h-28 w-28 object-contain"/>
@@ -44,21 +44,21 @@ export function StarterPlacementCheck({onApply,onCancel,saving}:{
       <div className="mt-4 grid grid-cols-3 gap-2">
         {question.choices.map(choice=><button key={choice} type="button" disabled={saving}
           onClick={()=>choose(choice)}
-          className="min-h-14 rounded-xl border border-white/30 bg-white/10 p-2 text-sm font-black uppercase
-            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300
-            hover:border-lime-200 disabled:opacity-50"><span lang="en">{choice}</span></button>)}
+          className="min-h-14 rounded-xl border border-[#dcebe4] bg-white/80 p-2 text-sm font-black uppercase
+            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b7d63]
+            hover:border-[#9fd4bd] disabled:opacity-50"><span lang="en">{choice}</span></button>)}
       </div>
     </>}
-    {result&&<div role="status" className="mt-4 space-y-3 rounded-xl border border-lime-200/30 bg-emerald-950/50 p-4">
+    {result&&<div role="status" className="mt-4 space-y-3 rounded-xl border border-[#bfe6d2] bg-[#e6f6ee] p-4">
       <h4 className="text-base font-black">{result.correct}/{result.total} doğru</h4>
       <p className="text-sm">{result.explanation}</p>
-      <p className="text-xs text-slate-200">Öneri: {result.suggested}. İstersen seviye tercihini daha sonra manuel değiştirebilirsin.</p>
-      {error&&<p role="alert" className="text-sm text-rose-200">{error}</p>}
+      <p className="text-xs text-[#4c7268]">Öneri: {result.suggested}. İstersen seviye tercihini daha sonra manuel değiştirebilirsin.</p>
+      {error&&<p role="alert" className="text-sm text-rose-800">{error}</p>}
       <button onClick={()=>void apply()} disabled={saving} className="min-h-12 w-full rounded-xl bg-lime-300 p-3 font-black text-emerald-950 disabled:opacity-50">
         {saving?'Kaydediliyor…':'Öneriyi Profile Kaydet'}
       </button>
     </div>}
-    <button onClick={onCancel} disabled={saving} className="mt-3 min-h-11 w-full rounded-xl border border-white/25 p-2 text-sm font-bold">
+    <button onClick={onCancel} disabled={saving} className="mt-3 min-h-11 w-full rounded-xl border border-[#dcebe4] p-2 text-sm font-bold">
       Yoklamadan Çık
     </button>
   </section>;

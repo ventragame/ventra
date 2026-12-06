@@ -114,7 +114,7 @@ test('The lock is stored on this device, survives reopening, and cannot be stret
 
 test('The gate shows the question in words, never the answer, and locks visibly',()=>{
  const gate=src('components/profile/ParentalGateModal.tsx');
- assert.match(gate,/\{promptText\(challenge, 'ventra-parent-gate-question', 'text-sky-200'\)\}/);
+ assert.match(gate,/\{promptText\(challenge, 'ventra-parent-gate-question', 'text-\[#4c7268\]'\)\}/);
  assert.match(gate,/c\.parts\.map\(\(part, i\) => part\.number\n\s*\? <strong key=\{i\}/,'number words in bold for an adult to scan');
  assert.match(gate,/const answerOnly = \(value: string\) => value\.replace\(\/\\D\/g, ''\)\.slice\(0, GATE_ANSWER_DIGITS\);/);
  assert.equal(gate.match(/setUserAnswer\(answerOnly\(e\.target\.value\)\)/g).length,2,'both answer fields take the same four digits');

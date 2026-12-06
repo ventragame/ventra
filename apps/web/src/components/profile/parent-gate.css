@@ -10,15 +10,15 @@
  80%{transform:translateX(3px)}
 }
 .pg-lock{--pg-progress:1;position:relative;display:grid;place-items:center;width:112px;height:112px;border-radius:50%;
- background:conic-gradient(#fcd34d calc(var(--pg-progress) * 360deg),#ffffff1f 0);transition:background .9s linear}
-.pg-lock::before{content:'';position:absolute;inset:9px;border-radius:50%;background:#0b1530}
-.pg-lock-time{position:relative;font-size:26px;font-weight:900;color:#fef3c7;letter-spacing:.02em}
+ background:conic-gradient(#f5b52e calc(var(--pg-progress) * 360deg),#e2ebe6 0);transition:background .9s linear}
+.pg-lock::before{content:'';position:absolute;inset:9px;border-radius:50%;background:#fffdf8}
+.pg-lock-time{position:relative;font-size:26px;font-weight:900;color:#8a5200;letter-spacing:.02em}
 @media(prefers-reduced-motion:reduce){.pg-question--wrong{animation:none}.pg-lock{transition:none}}
 /* PIN boxes (PinField): dots only, the focused box glows. */
-.pin-box{display:grid;place-items:center;width:56px;height:64px;border-radius:16px;border:2px solid #7dd3fc40;
- background:#050b1d;color:#e0f2fe;font-size:20px;transition:border-color .15s,box-shadow .15s}
-.pin-box--filled{border-color:#7dd3fc99}
-.pin-field:focus-within .pin-box--current{border-color:#bef264;box-shadow:0 0 0 4px #bef26433}
-.pin-box--invalid{border-color:#fda4afb3}
+.pin-box{display:grid;place-items:center;width:56px;height:64px;border-radius:16px;border:2px solid #cfe3da;
+ background:#fff;color:#17463b;font-size:20px;transition:border-color .15s,box-shadow .15s}
+.pin-box--filled{border-color:#9fd4bd}
+.pin-field:focus-within .pin-box--current{border-color:#1b9e74;box-shadow:0 0 0 4px #1b9e7433}
+.pin-box--invalid{border-color:#f08a94}
 @media(max-width:360px){.pin-box{width:50px;height:58px}}
 @media(prefers-reduced-motion:reduce){.pin-box{transition:none}}

@@ -339,10 +339,10 @@ export const ParentalGateModal: React.FC<ParentalGateModalProps> = ({
     `${context} ${mode === 'pin' ? 'Devam etmek için Ebeveyn PIN\'ini gir.' : 'Devam etmek için soruyu yanıtla.'}`;
 
   const dots = (left: number, total: number, label: string) => (
-    <div className="flex items-center justify-center gap-2 text-xs font-bold text-slate-300">
+    <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#4c7268]">
       <span aria-hidden="true" className="flex gap-1.5">
         {Array.from({ length: total }, (_, i) => (
-          <span key={i} className={'h-2.5 w-2.5 rounded-full ' + (i < left ? 'bg-lime-300' : 'bg-white/20')} />
+          <span key={i} className={'h-2.5 w-2.5 rounded-full ' + (i < left ? 'bg-lime-300' : 'bg-[#dcebe4]')} />
         ))}
       </span>
       <span>{left} {label}</span>
@@ -351,35 +351,35 @@ export const ParentalGateModal: React.FC<ParentalGateModalProps> = ({
   const actions = (submitDisabled: boolean, submitLabel = confirmLabel) => (
     <div className="mt-1 grid grid-cols-2 gap-3">
       <button type="button" onClick={onClose}
-        className="min-h-12 rounded-2xl border border-white/20 bg-white/5 px-3 text-sm font-bold text-slate-200 hover:bg-white/10 focus-visible:outline focus-visible:outline-4 focus-visible:outline-lime-300">
+        className="min-h-12 rounded-2xl border border-[#dcebe4] bg-white/80 px-3 text-sm font-bold text-[#4c7268] hover:bg-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#1b7d63]">
         Vazgeç
       </button>
       <button type="submit" disabled={submitDisabled}
-        className={'min-h-12 rounded-2xl px-3 text-sm font-black text-white shadow-lg transition hover:brightness-110 focus-visible:outline focus-visible:outline-4 focus-visible:outline-lime-300 disabled:cursor-not-allowed disabled:opacity-60 '+
-          (danger ? 'bg-gradient-to-r from-rose-600 to-rose-700 shadow-rose-950/50' : 'bg-gradient-to-r from-sky-500 to-blue-600 shadow-sky-950/50')}>
+        className={'min-h-12 rounded-2xl px-3 text-sm font-black text-white shadow-lg transition hover:brightness-110 focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#1b7d63] disabled:cursor-not-allowed disabled:opacity-60 '+
+          (danger ? 'bg-gradient-to-r from-rose-600 to-rose-700 shadow-rose-900/25' : 'bg-gradient-to-b from-[#ffd968] to-[#ffbd2e] !text-[#5b3300] shadow-[0_4px_0_#df8f0c]')}>
         {submitLabel}
       </button>
     </div>
   );
   const optionButton = (key: string, emoji: string, label: string, hint: string, onClick: () => void, primary = false) => (
     <button key={key} type="button" onClick={onClick}
-      className={'flex min-h-14 w-full items-center gap-3 rounded-2xl px-4 py-2 text-left transition focus-visible:outline focus-visible:outline-4 focus-visible:outline-lime-300 ' +
-        (primary ? 'bg-gradient-to-r from-amber-200 to-yellow-300 text-slate-950 shadow-lg shadow-amber-950/40 hover:brightness-105' : 'border border-white/20 bg-white/5 text-white hover:bg-white/10')}>
+      className={'flex min-h-14 w-full items-center gap-3 rounded-2xl px-4 py-2 text-left transition focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#1b7d63] ' +
+        (primary ? 'bg-gradient-to-r from-amber-200 to-yellow-300 text-slate-950 shadow-lg shadow-slate-900/10 hover:brightness-105' : 'border border-[#dcebe4] bg-white/80 text-[#17463b] hover:bg-white')}>
       <span aria-hidden="true" className="text-xl">{emoji}</span>
       <span className="min-w-0 flex-1"><strong className="block text-sm font-black">{label}</strong>
-        <span className={'block text-xs ' + (primary ? 'text-slate-800' : 'text-slate-300')}>{hint}</span></span>
+        <span className={'block text-xs ' + (primary ? 'text-slate-800' : 'text-[#4c7268]')}>{hint}</span></span>
     </button>
   );
   const backButton = (
     <button type="button" onClick={goMain}
-      className="min-h-11 rounded-2xl px-3 text-sm font-bold text-sky-200 hover:bg-white/5 focus-visible:outline focus-visible:outline-4 focus-visible:outline-lime-300">
+      className="min-h-11 rounded-2xl px-3 text-sm font-bold text-[#4c7268] hover:bg-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#1b7d63]">
       ← Geri
     </button>
   );
-  const sideErrorBox = sideError && <p role="alert" className="rounded-xl border border-rose-300/40 bg-rose-950/60 px-3 py-2 text-sm font-bold text-rose-100">{sideError}</p>;
+  const sideErrorBox = sideError && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-bold text-rose-900">{sideError}</p>;
   // Number words in bold: quicker for an adult to scan, still words to read.
   const promptText = (c: GateChallenge, id: string, numberClass: string) => (
-    <p id={id} className="mt-1 text-lg font-semibold leading-snug text-slate-200 sm:text-xl">
+    <p id={id} className="mt-1 text-lg font-semibold leading-snug text-[#4c7268] sm:text-xl">
       {c.parts.map((part, i) => part.number
         ? <strong key={i} className={'font-black ' + numberClass}>{part.text}</strong>
         : <React.Fragment key={i}>{part.text}</React.Fragment>)}
@@ -388,33 +388,33 @@ export const ParentalGateModal: React.FC<ParentalGateModalProps> = ({
   const answerOnly = (value: string) => value.replace(/\D/g, '').slice(0, GATE_ANSWER_DIGITS);
   // Children read this too: tries are not anonymous.
   const recordedNote = (
-    <p className="text-xs font-semibold leading-relaxed text-slate-400">
+    <p className="text-xs font-semibold leading-relaxed text-[#5d7a72]">
       <span aria-hidden="true">🕒 </span>Her deneme ve giriş bu cihazda saatiyle kaydedilir.
     </p>
   );
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center overflow-y-auto bg-[#030817]/90 p-4 backdrop-blur-md"
+    <div className="fixed inset-0 flex items-center justify-center overflow-y-auto bg-[#cfe9f5]/75 p-4 backdrop-blur-md"
       style={{ zIndex }}
       onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }}>
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="ventra-parent-gate-title" aria-describedby="ventra-parent-gate-description"
-        className={'pg-card relative my-auto w-full max-w-[440px] overflow-hidden outline-none rounded-[28px] border bg-gradient-to-b from-[#10203f] to-[#0a1328] p-6 text-center text-white shadow-[0_30px_80px_#000a] sm:p-7 '+
-          (danger ? 'border-rose-300/35' : 'border-sky-300/30')}>
-        <div aria-hidden="true" className={'pointer-events-none absolute -top-20 left-1/2 h-40 w-64 -translate-x-1/2 rounded-full blur-3xl '+(danger?'bg-rose-500/25':'bg-sky-400/20')} />
+        className={'pg-card relative my-auto w-full max-w-[440px] overflow-hidden outline-none rounded-[28px] border bg-gradient-to-b from-[#fffdf8] to-[#eef8f3] p-6 text-center text-[#17463b] shadow-[0_24px_60px_rgba(28,72,84,.28)] sm:p-7 '+
+          (danger ? 'border-rose-200' : 'border-[#cfe3f2]')}>
+        <div aria-hidden="true" className={'pointer-events-none absolute -top-20 left-1/2 h-40 w-64 -translate-x-1/2 rounded-full blur-3xl '+(danger?'bg-rose-100':'bg-[#e6f2fb]')} />
         <div aria-hidden="true" className={'relative mx-auto grid h-16 w-16 place-items-center rounded-2xl border text-3xl shadow-lg '+
-          (danger ? 'border-rose-200/40 bg-rose-500/15' : 'border-amber-200/40 bg-amber-300/15')}>{icon}</div>
-        <p className="relative mt-4 text-xs font-black uppercase tracking-[0.2em] text-amber-200">Yalnızca yetişkinler</p>
+          (danger ? 'border-rose-200 bg-rose-50' : 'border-amber-200 bg-amber-50')}>{icon}</div>
+        <p className="relative mt-4 text-xs font-black uppercase tracking-[0.2em] text-[#9a5a00]">Yalnızca yetişkinler</p>
         <h3 id="ventra-parent-gate-title" className="relative mt-1 text-xl font-black tracking-tight">{heading}</h3>
-        <p id="ventra-parent-gate-description" className="relative mt-2 text-sm leading-relaxed text-slate-300">{intro}</p>
-        {notice && onMainMode && <p role="status" className="relative mt-3 rounded-xl border border-amber-200/30 bg-amber-300/10 px-3 py-2 text-sm font-bold text-amber-50">{notice}</p>}
+        <p id="ventra-parent-gate-description" className="relative mt-2 text-sm leading-relaxed text-[#4c7268]">{intro}</p>
+        {notice && onMainMode && <p role="status" className="relative mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-bold text-[#8a5200]">{notice}</p>}
 
         {showLock ? (
-          <section aria-labelledby="ventra-parent-gate-lock" className="relative mt-5 rounded-2xl border border-amber-200/30 bg-amber-300/10 px-4 py-5">
+          <section aria-labelledby="ventra-parent-gate-lock" className="relative mt-5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-5">
             <div className="pg-lock mx-auto" style={{ '--pg-progress': String(Math.min(1, lockMs / lockDuration)) } as React.CSSProperties} aria-hidden="true">
               <span className="pg-lock-time tabular-nums">{formatLock(lockMs)}</span>
             </div>
-            <h4 id="ventra-parent-gate-lock" className="mt-3 text-base font-black text-amber-100">Çok fazla yanlış deneme</h4>
-            <p role="status" className="mt-1 text-sm leading-relaxed text-amber-50/90">
+            <h4 id="ventra-parent-gate-lock" className="mt-3 text-base font-black text-[#9a5a00]">Çok fazla yanlış deneme</h4>
+            <p role="status" className="mt-1 text-sm leading-relaxed text-[#8a5200]">
               Kapı {lockDuration / 60000} dakika kilitlendi. Bu, tahminle açılmasını önler.
               {canSkipWait ? ' Ebeveynsen beklemen gerekmez:' : ' Süre bitince yeniden deneyebilirsin.'}
             </p>
@@ -428,69 +428,69 @@ export const ParentalGateModal: React.FC<ParentalGateModalProps> = ({
           </section>
         ) : mode === 'notice' && earlier ? (
           <div className="relative mt-5 flex flex-col gap-3 text-left">
-            <div role="status" className="rounded-2xl border border-amber-200/40 bg-amber-300/10 px-4 py-3">
-              <p className="text-base font-black text-amber-50"><span aria-hidden="true">⚠️ </span>{triesText(earlier.wrong, earlier.pin, earlier.locks)}</p>
-              <p className="mt-0.5 text-sm font-semibold text-amber-50/80">{formatSpan(earlier.from, earlier.to, now)}</p>
+            <div role="status" className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3">
+              <p className="text-base font-black text-[#8a5200]"><span aria-hidden="true">⚠️ </span>{triesText(earlier.wrong, earlier.pin, earlier.locks)}</p>
+              <p className="mt-0.5 text-sm font-semibold text-[#8a5200]">{formatSpan(earlier.from, earlier.to, now)}</p>
             </div>
-            <p className="text-sm leading-relaxed text-slate-300">
+            <p className="text-sm leading-relaxed text-[#4c7268]">
               Bunları sen yaptıysan bir şey yapman gerekmez.{' '}
               {pinRecord
                 ? 'Yapmadıysan biri PIN\'i tahmin etmeye çalışmış; PIN tahminle açılmaz. İstersen “Yedekleme ve hesap” bölümünden değiştirebilirsin.'
                 : 'Yapmadıysan bir çocuk denemiş olabilir. “Yedekleme ve hesap” bölümünden bir PIN belirlersen kapı soru sormaz; yalnızca sen açarsın.'}
             </p>
-            <p className="text-xs leading-relaxed text-slate-400">Tüm girişler ve denemeler “Yedekleme ve hesap” → “Ebeveyn kilidi” → “Kapı geçmişi”nde.</p>
+            <p className="text-xs leading-relaxed text-[#5d7a72]">Tüm girişler ve denemeler “Yedekleme ve hesap” → “Ebeveyn kilidi” → “Kapı geçmişi”nde.</p>
             <div className="mt-1 grid grid-cols-2 gap-3">
               <button type="button" onClick={onClose} autoFocus={danger}
-                className="min-h-12 rounded-2xl border border-white/20 bg-white/5 px-3 text-sm font-bold text-slate-200 hover:bg-white/10 focus-visible:outline focus-visible:outline-4 focus-visible:outline-lime-300">
+                className="min-h-12 rounded-2xl border border-[#dcebe4] bg-white/80 px-3 text-sm font-bold text-[#4c7268] hover:bg-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#1b7d63]">
                 Vazgeç
               </button>
               <button type="button" onClick={onSuccess} autoFocus={!danger}
-                className={'min-h-12 rounded-2xl px-3 text-sm font-black text-white shadow-lg transition hover:brightness-110 focus-visible:outline focus-visible:outline-4 focus-visible:outline-lime-300 '+
-                  (danger ? 'bg-gradient-to-r from-rose-600 to-rose-700 shadow-rose-950/50' : 'bg-gradient-to-r from-sky-500 to-blue-600 shadow-sky-950/50')}>
+                className={'min-h-12 rounded-2xl px-3 text-sm font-black text-white shadow-lg transition hover:brightness-110 focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#1b7d63] '+
+                  (danger ? 'bg-gradient-to-r from-rose-600 to-rose-700 shadow-rose-900/25' : 'bg-gradient-to-b from-[#ffd968] to-[#ffbd2e] !text-[#5b3300] shadow-[0_4px_0_#df8f0c]')}>
                 {danger ? confirmLabel : 'Anladım, devam et'}
               </button>
             </div>
           </div>
         ) : mode === 'email' && owner ? (
           <div className="relative mt-5 flex flex-col gap-3 text-left">
-            <div className="rounded-2xl border border-sky-300/25 bg-[#050b1d] px-4 py-3">
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-sky-200/80">Aile hesabı</p>
-              <p className="mt-1 break-all text-base font-black text-sky-100">{maskEmail(owner.email)}</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-400">Kod yalnızca bu adrese gider. Doğrulama bu cihazda aile hesabına giriş yapar.</p>
+            <div className="rounded-2xl border border-[#cfe3f2] bg-white px-4 py-3">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-[#4c7268]">Aile hesabı</p>
+              <p className="mt-1 break-all text-base font-black text-[#4c7268]">{maskEmail(owner.email)}</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#5d7a72]">Kod yalnızca bu adrese gider. Doğrulama bu cihazda aile hesabına giriş yapar.</p>
             </div>
             {!codeSent ? (
               <button type="button" autoFocus onClick={() => void sendCode()} disabled={sideBusy}
-                className="min-h-12 rounded-2xl bg-gradient-to-r from-sky-400 to-blue-500 px-4 text-sm font-black text-slate-950 shadow-lg shadow-sky-950/40 hover:brightness-110 focus-visible:outline focus-visible:outline-4 focus-visible:outline-lime-300 disabled:opacity-60">
+                className="min-h-12 rounded-2xl border-2 border-[#fff3c2] bg-gradient-to-b from-[#ffd968] to-[#ffbd2e] !text-[#5b3300] shadow-[0_4px_0_#df8f0c] px-4 text-sm font-black hover:brightness-110 focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#1b7d63] disabled:opacity-60">
                 {sideBusy ? 'Gönderiliyor…' : 'Kodu gönder'}
               </button>
             ) : (
               <form onSubmit={verifyCode} className="flex flex-col gap-3">
-                <label htmlFor="ventra-parent-gate-code" className="text-sm font-bold text-sky-100">E-postadaki kod</label>
+                <label htmlFor="ventra-parent-gate-code" className="text-sm font-bold text-[#4c7268]">E-postadaki kod</label>
                 <input id="ventra-parent-gate-code" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={10}
                   autoFocus value={code} onChange={e => setCode(cleanOtpCode(e.target.value))} placeholder="••••••"
-                  className="min-h-14 w-full rounded-2xl border border-sky-300/30 bg-[#050b1d] px-4 text-center text-2xl font-black tracking-[0.35em] tabular-nums text-white outline-none placeholder:text-slate-600 focus-visible:border-lime-300 focus-visible:ring-4 focus-visible:ring-lime-300/25" />
+                  className="min-h-14 w-full rounded-2xl border border-[#cfe3f2] bg-white px-4 text-center text-2xl font-black tracking-[0.35em] tabular-nums text-[#17463b] outline-none placeholder:text-[#7a958d] focus-visible:border-[#1b9e74] focus-visible:ring-4 focus-visible:ring-lime-300/25" />
                 <button type="submit" disabled={sideBusy || code.length < 6}
                   className="min-h-12 rounded-2xl bg-gradient-to-r from-lime-300 to-emerald-300 px-4 text-sm font-black text-emerald-950 shadow-lg disabled:cursor-not-allowed disabled:opacity-60">
                   {sideBusy ? 'Doğrulanıyor…' : purpose === 'reset-pin' ? 'PIN\'i sıfırla ve aç' : 'Doğrula ve aç'}
                 </button>
                 <button type="button" disabled={sideBusy || cooldown > 0} onClick={() => void sendCode()}
-                  className="min-h-11 rounded-2xl border border-white/20 bg-white/5 px-3 text-sm font-bold text-sky-100 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60">
+                  className="min-h-11 rounded-2xl border border-[#dcebe4] bg-white/80 px-3 text-sm font-bold text-[#4c7268] hover:bg-white disabled:cursor-not-allowed disabled:opacity-60">
                   {cooldown > 0 ? `Yeni kod (${cooldown} sn)` : 'Kodu yeniden gönder'}
                 </button>
               </form>
             )}
             {sideErrorBox}
-            {purpose === 'reset-pin' && <p className="text-xs leading-relaxed text-slate-400">Doğrulayınca PIN kaldırılır ve kapı açılır; dilersen “Yedekleme ve hesap” bölümünden yeni bir PIN belirlersin.</p>}
+            {purpose === 'reset-pin' && <p className="text-xs leading-relaxed text-[#5d7a72]">Doğrulayınca PIN kaldırılır ve kapı açılır; dilersen “Yedekleme ve hesap” bölümünden yeni bir PIN belirlersin.</p>}
             {backButton}
           </div>
         ) : mode === 'recovery' && pinRecord ? (
           <form onSubmit={checkRecovery} className="relative mt-5 flex flex-col gap-3 text-left">
-            <label htmlFor="ventra-parent-gate-recovery" className="text-sm font-bold text-sky-100">Kurtarma anahtarı</label>
+            <label htmlFor="ventra-parent-gate-recovery" className="text-sm font-bold text-[#4c7268]">Kurtarma anahtarı</label>
             <input id="ventra-parent-gate-recovery" type="text" autoComplete="off" autoCapitalize="characters" spellCheck={false} autoFocus
               value={recoveryKey} onChange={e => setRecoveryKey(normaliseRecoveryKey(e.target.value))} placeholder="XXXX-XXXX-XXXX"
               aria-describedby="ventra-parent-gate-recovery-help"
-              className="min-h-14 w-full rounded-2xl border border-sky-300/30 bg-[#050b1d] px-4 text-center font-mono text-xl font-black uppercase tracking-[0.12em] text-white outline-none placeholder:text-slate-600 focus-visible:border-lime-300 focus-visible:ring-4 focus-visible:ring-lime-300/25" />
-            <p id="ventra-parent-gate-recovery-help" className="text-xs leading-relaxed text-slate-400">Büyük-küçük harf ve tireler önemli değil.</p>
+              className="min-h-14 w-full rounded-2xl border border-[#cfe3f2] bg-white px-4 text-center font-mono text-xl font-black uppercase tracking-[0.12em] text-[#17463b] outline-none placeholder:text-[#7a958d] focus-visible:border-[#1b9e74] focus-visible:ring-4 focus-visible:ring-lime-300/25" />
+            <p id="ventra-parent-gate-recovery-help" className="text-xs leading-relaxed text-[#5d7a72]">Büyük-küçük harf ve tireler önemli değil.</p>
             <button type="submit" disabled={sideBusy || recoveryKey.length < 14}
               className="min-h-12 rounded-2xl bg-gradient-to-r from-lime-300 to-emerald-300 px-4 text-sm font-black text-emerald-950 shadow-lg disabled:cursor-not-allowed disabled:opacity-60">
               {sideBusy ? 'Kontrol ediliyor…' : purpose === 'reset-pin' ? 'PIN\'i sıfırla ve aç' : 'Anahtarla aç'}
@@ -500,16 +500,16 @@ export const ParentalGateModal: React.FC<ParentalGateModalProps> = ({
           </form>
         ) : mode === 'hard' ? (
           <form onSubmit={submitHard} className="relative mt-5 flex flex-col gap-3">
-            <div key={shake} className={'pg-question rounded-2xl border bg-[#050b1d] px-4 pb-4 pt-3 text-left '+(sideError ? 'pg-question--wrong border-rose-300/50' : 'border-amber-200/30')}>
-              <span className="text-xs font-black uppercase tracking-[0.18em] text-amber-200/90">Ebeveyn sorusu · iki adım</span>
-              {promptText(hardChallenge, 'ventra-parent-gate-hard', 'text-amber-100')}
-              <p className="mt-2 text-xs font-semibold text-slate-400">Cevabı rakamla yaz.</p>
+            <div key={shake} className={'pg-question rounded-2xl border bg-white px-4 pb-4 pt-3 text-left '+(sideError ? 'pg-question--wrong border-rose-200' : 'border-amber-200')}>
+              <span className="text-xs font-black uppercase tracking-[0.18em] text-[#9a5a00]">Ebeveyn sorusu · iki adım</span>
+              {promptText(hardChallenge, 'ventra-parent-gate-hard', 'text-[#9a5a00]')}
+              <p className="mt-2 text-xs font-semibold text-[#5d7a72]">Cevabı rakamla yaz.</p>
             </div>
             <label htmlFor="ventra-parent-gate-hard-answer" className="sr-only">Ebeveyn sorusunun cevabı, rakamla</label>
             <input ref={inputRef} id="ventra-parent-gate-hard-answer" type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off" autoFocus
               value={userAnswer} onChange={(e) => setUserAnswer(answerOnly(e.target.value))} placeholder="Cevap"
               aria-describedby="ventra-parent-gate-hard"
-              className="min-h-14 w-full rounded-2xl border border-amber-200/30 bg-[#050b1d] px-4 text-center text-2xl font-black tabular-nums text-white outline-none placeholder:text-base placeholder:font-semibold placeholder:text-slate-500 focus-visible:border-lime-300 focus-visible:ring-4 focus-visible:ring-lime-300/25" />
+              className="min-h-14 w-full rounded-2xl border border-amber-200 bg-white px-4 text-center text-2xl font-black tabular-nums text-[#17463b] outline-none placeholder:text-base placeholder:font-semibold placeholder:text-[#7a958d] focus-visible:border-[#1b9e74] focus-visible:ring-4 focus-visible:ring-lime-300/25" />
             {dots(guard.hardLeft, GATE_HARD_TRIES, 'hak')}
             {sideErrorBox}
             <button type="submit" disabled={!userAnswer}
@@ -522,21 +522,21 @@ export const ParentalGateModal: React.FC<ParentalGateModalProps> = ({
           <div className="relative mt-5 flex flex-col gap-2 text-left">
             {owner && optionButton('email', '✉️', 'E-postayla sıfırla', `Kod ${maskEmail(owner.email)} adresine gider`, () => openSide('email', 'reset-pin'), true)}
             {hasRecovery && optionButton('recovery', '🔑', 'Kurtarma anahtarıyla sıfırla', 'PIN\'i belirlerken kaydettiğin anahtar', () => openSide('recovery', 'reset-pin'), !owner)}
-            <section aria-labelledby="ventra-parent-gate-wait" className="mt-2 rounded-2xl border border-white/12 bg-white/[0.04] p-4">
+            <section aria-labelledby="ventra-parent-gate-wait" className="mt-2 rounded-2xl border border-[#dcebe4] bg-white/70 p-4">
               <h4 id="ventra-parent-gate-wait" className="text-sm font-black">{owner || hasRecovery ? 'İkisi de yanımda değil' : 'Güvenli sıfırlama'}</h4>
               {resetWait === null ? (
                 <>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                  <p className="mt-1 text-xs leading-relaxed text-[#4c7268]">
                     PIN 24 saat sonra sıfırlanabilir. Bu bekleme, bir çocuğun PIN'i sessizce kaldırmasını önler:
                     bu sürede doğru PIN girilirse istek iptal olur.
                   </p>
                   <button type="button" onClick={startReset}
-                    className="mt-3 min-h-11 w-full rounded-xl border border-amber-200/40 bg-amber-300/10 px-3 text-sm font-black text-amber-50 hover:bg-amber-300/20">
+                    className="mt-3 min-h-11 w-full rounded-xl border border-amber-200 bg-amber-50 px-3 text-sm font-black text-[#8a5200] hover:bg-amber-100">
                     24 saatlik sıfırlamayı başlat
                   </button>
                 </>
               ) : (
-                <p role="status" className="mt-1 text-sm leading-relaxed text-amber-50">
+                <p role="status" className="mt-1 text-sm leading-relaxed text-[#8a5200]">
                   {resetWait > 0 ? `Sıfırlama isteği başladı. ${formatWait(resetWait)} sonra kapıda “PIN'i kaldır” seçeneği çıkacak.` : 'Sıfırlama hazır; geri dönüp PIN\'i kaldırabilirsin.'}
                 </p>
               )}
@@ -546,7 +546,7 @@ export const ParentalGateModal: React.FC<ParentalGateModalProps> = ({
         ) : mode === 'pin' && pinRecord ? (
           <form onSubmit={(e) => { e.preventDefault(); void checkPin(pin); }} className="relative mt-5 flex flex-col gap-3">
             {resetWait !== null && (
-              <div role="status" className="rounded-2xl border border-amber-200/35 bg-amber-300/10 px-3 py-2 text-left text-xs leading-relaxed text-amber-50">
+              <div role="status" className="rounded-2xl border border-amber-200 bg-amber-50 px-3 py-2 text-left text-xs leading-relaxed text-[#8a5200]">
                 {resetWait > 0 ? <>
                   <strong className="block text-sm">PIN sıfırlama isteği var · {formatWait(resetWait)} sonra hazır</strong>
                   Bu isteği sen başlatmadıysan PIN'ini gir; istek iptal olur.
@@ -564,29 +564,29 @@ export const ParentalGateModal: React.FC<ParentalGateModalProps> = ({
             </div>
             {dots(triesLeft, GATE_MAX_WRONG, 'deneme hakkı')}
             {hasError && (
-              <p id="ventra-parent-gate-error" role="alert" className="rounded-xl border border-rose-300/40 bg-rose-950/60 px-3 py-2 text-sm font-bold text-rose-100">
+              <p id="ventra-parent-gate-error" role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-bold text-rose-900">
                 PIN yanlış{triesLeft === 1 ? '; son deneme hakkın kaldı.' : '.'}
               </p>
             )}
             {actions(pin.length < 4 || checking, checking ? 'Kontrol ediliyor…' : confirmLabel)}
             <button type="button" onClick={() => openSide('forgot')}
-              className="min-h-11 rounded-2xl px-3 text-sm font-bold text-sky-200 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-lime-300">
+              className="min-h-11 rounded-2xl px-3 text-sm font-bold text-[#4c7268] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#1b7d63]">
               PIN'imi unuttum
             </button>
             {recordedNote}
           </form>
         ) : (
           <form onSubmit={handleSubmit} className="relative mt-5 flex flex-col gap-3">
-            <div key={shake} className={'pg-question rounded-2xl border bg-[#050b1d] px-4 pb-4 pt-3 text-left '+(hasError ? 'pg-question--wrong border-rose-300/50' : 'border-sky-300/25')}>
+            <div key={shake} className={'pg-question rounded-2xl border bg-white px-4 pb-4 pt-3 text-left '+(hasError ? 'pg-question--wrong border-rose-200' : 'border-[#cfe3f2]')}>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-black uppercase tracking-[0.18em] text-sky-200/80">Soru · iki adım</span>
+                <span className="text-xs font-black uppercase tracking-[0.18em] text-[#4c7268]">Soru · iki adım</span>
                 <button type="button" onClick={() => { newChallenge(false); inputRef.current?.focus(); }}
-                  className="min-h-11 rounded-xl px-3 text-sm font-bold text-sky-100 hover:bg-white/10 focus-visible:outline focus-visible:outline-4 focus-visible:outline-lime-300">
+                  className="min-h-11 rounded-xl px-3 text-sm font-bold text-[#4c7268] hover:bg-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#1b7d63]">
                   ↻ Başka soru
                 </button>
               </div>
-              {promptText(challenge, 'ventra-parent-gate-question', 'text-sky-200')}
-              <p className="mt-2 text-xs font-semibold text-slate-400">Cevabı rakamla yaz.</p>
+              {promptText(challenge, 'ventra-parent-gate-question', 'text-[#4c7268]')}
+              <p className="mt-2 text-xs font-semibold text-[#5d7a72]">Cevabı rakamla yaz.</p>
             </div>
             <label htmlFor="ventra-parent-gate-answer" className="sr-only">Cevabın, rakamla</label>
             <input
@@ -603,11 +603,11 @@ export const ParentalGateModal: React.FC<ParentalGateModalProps> = ({
               aria-invalid={hasError || undefined}
               aria-describedby={'ventra-parent-gate-question' + (hasError ? ' ventra-parent-gate-error' : '')}
               required
-              className="min-h-14 w-full rounded-2xl border border-sky-300/30 bg-[#050b1d] px-4 text-center text-2xl font-black tabular-nums text-white outline-none placeholder:text-base placeholder:font-semibold placeholder:text-slate-500 focus-visible:border-lime-300 focus-visible:ring-4 focus-visible:ring-lime-300/25"
+              className="min-h-14 w-full rounded-2xl border border-[#cfe3f2] bg-white px-4 text-center text-2xl font-black tabular-nums text-[#17463b] outline-none placeholder:text-base placeholder:font-semibold placeholder:text-[#7a958d] focus-visible:border-[#1b9e74] focus-visible:ring-4 focus-visible:ring-lime-300/25"
             />
             {dots(triesLeft, GATE_MAX_WRONG, 'deneme hakkı')}
             {hasError && (
-              <p id="ventra-parent-gate-error" role="alert" className="rounded-xl border border-rose-300/40 bg-rose-950/60 px-3 py-2 text-sm font-bold text-rose-100">
+              <p id="ventra-parent-gate-error" role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-bold text-rose-900">
                 Olmadı. Yeni bir soru geldi{triesLeft === 1 ? '; son deneme hakkın kaldı.' : '.'}
               </p>
             )}
@@ -618,7 +618,7 @@ export const ParentalGateModal: React.FC<ParentalGateModalProps> = ({
         )}
         {showLock && (
           <button ref={closeRef} type="button" onClick={onClose}
-            className="relative mt-4 min-h-12 w-full rounded-2xl border border-white/20 bg-white/5 px-3 text-sm font-bold text-slate-200 hover:bg-white/10 focus-visible:outline focus-visible:outline-4 focus-visible:outline-lime-300">
+            className="relative mt-4 min-h-12 w-full rounded-2xl border border-[#dcebe4] bg-white/80 px-3 text-sm font-bold text-[#4c7268] hover:bg-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#1b7d63]">
             Kapat
           </button>
         )}

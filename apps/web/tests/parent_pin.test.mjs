@@ -119,7 +119,7 @@ test('Gate: only the PIN opens it; e-mail and recovery key open a lock or reset 
  assert.doesNotMatch(gate,/description\.replace\(/,'callers give context only; the gate adds the instruction');
  const pinField=src('components/profile/PinField.tsx');
  assert.match(pinField,/type="password"\n\s*inputMode="numeric"/);
- assert.match(src('components/profile/parent-gate.css'),/\.pin-field:focus-within \.pin-box--current\{border-color:#bef264/);
+ assert.match(src('components/profile/parent-gate.css'),/\.pin-field:focus-within \.pin-box--current\{border-color:#1b9e74/);
 });
 
 test('Backup window: PIN without an account, saved only after the recovery key is confirmed',()=>{

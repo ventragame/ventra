@@ -60,3 +60,12 @@ Cümle Meydanı'nda yalnızca Uyanan Meydan yayında; dört bölge daha kilitli.
 
 Fener Festivali'nin finali de "Uyanan Meydan tamamlandı!" der, yeni bölgelerin yakında açılacağını söyler.
 
+## Çocuğun pencereleri gündüzde (2026-12-06)
+
+Ana sayfanın üst çubuğundan açılan pencereler de ana sayfanın gündüz dilinde (krem kartlar, koyu mürekkep, tek altın düğme):
+- **Kaşif Merkezi** (profil ve avatar): üç sekmesi de (Avatarım, Kaşiflerim, Seviyem) ve başlangıç kelime yoklaması.
+- **Maceracı Pasaportu:** pasaport, günlük görevler ve koleksiyon dükkânı.
+- **Ses Ayarları.**
+- **Ebeveyn doğrulaması:** soru, yanlış cevap, kilit sayacı ve PIN kutuları. Çocuk "Yetişkin" düğmesine dokununca bunu görür. Onaylama düğmesi altın; silme gibi tehlikeli adımlarda kırmızı kalır.
+- **Kontrol:** masaüstünde ve telefonda (390×844) görüldü.
+- **Kalan:** yetişkin hesabı / ebeveyn paneli (`AdultAccountModal`, `GateHistory`) yalnızca ebeveyn kapısının arkasında açılıyor ve hâlâ koyu tasarımda. Çocuk bu ekranları görmüyor; ayrı bir karar olarak bırakıldı.

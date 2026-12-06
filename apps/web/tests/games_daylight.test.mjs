@@ -143,3 +143,17 @@ test('Loading, error, album and toast screens live in the daylight too',()=>{
  assert.match(read('activities/garden-games-day.css'),/body :is\(\.fm-screen \.fm-error,\.fv-screen \.fv-error,\.tp-screen \.tp-error\)\{display:flex;/);
  assert.match(read('island/island-home.css'),/\.ih-alert button\{[^}]*background:linear-gradient\(180deg,#ffd968,#ffbd2e\)/);
 });
+
+test('The child’s windows are daylight: profile hub, passport, sound settings, parental gate, placement check',()=>{
+ const comp=f=>fs.readFileSync(new URL('../src/components/'+f,import.meta.url),'utf8').replace(/\r\n/g,'\n');
+ const nightTokens=/bg-\[#0[0-9a-f]{5}\]|bg-\[#1[0-4][0-9a-f]{4}\]|from-\[#[01][0-9a-f]{5}\]|to-\[#[0-2][0-9a-f]{5}\]|bg-slate-9[05]0|text-sky-1[0-9]0/;
+ for(const file of ['profile/ProfileSelectorModal.tsx','rewards/KidsPassport.tsx','audio/AudioSettingsPanel.tsx',
+  'profile/ParentalGateModal.tsx','profile/StarterPlacementCheck.tsx'])
+  assert.doesNotMatch(comp(file),nightTokens,file);
+ // the gate's confirm: gold for a normal step, white text only on the red danger button
+ const gate=comp('profile/ParentalGateModal.tsx');
+ assert.match(gate,/\(danger \? 'bg-gradient-to-r from-rose-600 to-rose-700 shadow-rose-900\/25' : 'bg-gradient-to-b from-\[#ffd968\] to-\[#ffbd2e\] !text-\[#5b3300\]/);
+ assert.match(comp('profile/parent-gate.css'),/\.pin-box\{[^}]*background:#fff;color:#17463b/);
+ assert.match(comp('profile/profile-hub.css'),/\.ph-card\{[^}]*background:#ffffffcc/);
+ assert.match(comp('profile/avatar-collection.css'),/color-mix\(in srgb,var\(--avatar-background\) 32%,#fffdf8\)/);
+});

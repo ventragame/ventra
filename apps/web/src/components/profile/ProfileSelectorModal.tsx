@@ -231,104 +231,104 @@ export const ProfileSelectorModal:React.FC<ProfileSelectorModalProps>=({
  const affordable=Boolean(shop&&shop.balance>=selected.price);
  const cloudLabel=(p:PlayerProfile)=>!p.userId?'📱 Bu cihazda':
   pendingByProfile[p.id]>0?`☁️ ${pendingByProfile[p.id]} oyun yedek bekliyor`:'☁️ Aileye yedekli';
- return <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#030c20]/90 p-2 backdrop-blur-xl sm:p-4"
+ return <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#cfe9f5]/75 p-2 backdrop-blur-xl sm:p-4"
   onKeyDown={e=>{if(e.key==='Escape'&&!busy&&!deleteCandidate){e.stopPropagation();onClose();}}}>
   <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Oyuncular ve avatar koleksiyonu"
-   className="avatar-v2 ph-dialog relative flex outline-none h-[min(96dvh,880px)] w-full max-w-6xl flex-col overflow-hidden rounded-[28px] border-2 border-sky-200/35 bg-gradient-to-br from-[#143c69] via-[#151b55] to-[#25134f] text-white shadow-[0_24px_85px_#010a29b8] sm:rounded-[35px]">
+   className="avatar-v2 ph-dialog relative flex outline-none h-[min(96dvh,880px)] w-full max-w-6xl flex-col overflow-hidden rounded-[28px] border-2 border-[#cfe3f2] bg-gradient-to-br from-[#fffdf8] via-[#f6fbf7] to-[#eef6ff] text-[#17463b] shadow-[0_24px_60px_rgba(28,72,84,.28)] sm:rounded-[35px]">
    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px]">
     <div className="absolute -top-24 right-4 h-72 w-72 rounded-full bg-fuchsia-400/15 blur-[80px]"/>
-    <div className="absolute bottom-0 left-4 h-64 w-64 rounded-full bg-cyan-300/10 blur-[80px]"/>
+    <div className="absolute bottom-0 left-4 h-64 w-64 rounded-full bg-[#e6f6ee] blur-[80px]"/>
    </div>
    <header className="ph-head relative flex items-center justify-between gap-3 px-4 pb-3 pt-4 sm:px-7 sm:pt-5">
     <div className="flex min-w-0 items-center gap-3">
      {activeProfile&&!creating&&<AvatarPortrait id={activeProfile.avatarId} size={64} className="ph-head-avatar h-14 w-14 shrink-0 rounded-2xl sm:h-16 sm:w-16"/>}
      <div className="min-w-0">
-      <p className="text-xs font-black uppercase tracking-[.22em] text-amber-200">✨ Kaşif merkezi</p>
+      <p className="text-xs font-black uppercase tracking-[.22em] text-[#9a5a00]">✨ Kaşif merkezi</p>
       <h2 className="truncate text-xl font-black tracking-tight sm:text-3xl">{creating?'Yeni kaşif':activeProfile?.nickname??'Kaşiflerim'}</h2>
-      {!creating&&activeProfile&&<p className="ph-head-stats mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-sm font-bold text-sky-100/90">
+      {!creating&&activeProfile&&<p className="ph-head-stats mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-sm font-bold text-[#4c7268]">
        <span>⭐ {activeStars??'—'} yıldız</span><span>🪙 {shop?.balance??'—'} coin</span><span className="ph-head-level">{playerDetail(activeProfile)}</span>
       </p>}
      </div>
     </div>
     <button type="button" aria-label="Pencereyi kapat" disabled={busy} onClick={onClose}
-     className="grid min-h-12 min-w-12 shrink-0 place-items-center rounded-2xl border border-white/30 bg-white/10 text-xl font-black hover:bg-white/20 focus-visible:outline focus-visible:outline-4 focus-visible:outline-lime-300">✕</button>
+     className="grid min-h-12 min-w-12 shrink-0 place-items-center rounded-2xl border border-[#dcebe4] bg-white/80 text-xl font-black hover:bg-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#1b7d63]">✕</button>
    </header>
-   {!creating&&<div role="tablist" aria-label="Kaşif merkezi bölümleri" className="ph-tabs relative mx-4 grid grid-cols-3 gap-1 rounded-2xl border border-white/15 bg-[#06153a]/70 p-1 sm:mx-7" onKeyDown={onTabKey}>
+   {!creating&&<div role="tablist" aria-label="Kaşif merkezi bölümleri" className="ph-tabs relative mx-4 grid grid-cols-3 gap-1 rounded-2xl border border-[#dcebe4] bg-[#eef6f2] p-1 sm:mx-7" onKeyDown={onTabKey}>
     {TABS.map(t=><button key={t.id} ref={el=>{tabRefs.current[t.id]=el;}} type="button" role="tab" id={'ph-tab-'+t.id}
      aria-selected={tab===t.id} aria-controls={'ph-panel-'+t.id} tabIndex={tab===t.id?0:-1} onClick={()=>openTab(t.id)}
      className={'ph-tab'+(tab===t.id?' ph-tab--active':'')}>
      <span aria-hidden="true">{t.icon}</span> {t.label}{t.id==='players'&&profiles.length>1&&<span className="ph-tab-count">{profiles.length}</span>}
     </button>)}
    </div>}
-   {(error||notice)&&<div role="status" aria-live="polite" className={'relative mx-4 mt-3 rounded-xl border p-3 text-sm font-bold sm:mx-7 '+(error?'border-rose-300/50 bg-rose-950/65 text-rose-100':'border-lime-300/50 bg-emerald-700/40 text-lime-100')}>{error||notice}</div>}
+   {(error||notice)&&<div role="status" aria-live="polite" className={'relative mx-4 mt-3 rounded-xl border p-3 text-sm font-bold sm:mx-7 '+(error?'border-rose-200 bg-rose-50 text-rose-900':'border-lime-300/50 bg-[#dff3e8] text-[#1b7d63]')}>{error||notice}</div>}
 
    <div ref={bodyRef} className="ph-body relative min-h-0 flex-1 overflow-y-auto">
    {creating?<form onSubmit={createProfile} className="space-y-5 p-4 sm:p-7">
-    <button type="button" onClick={()=>{setCreating(false);setError('');}} className="flex min-h-11 items-center gap-2 rounded-xl px-1 text-sm font-bold text-sky-100 hover:text-white">← Kaşiflerime dön</button>
-    <label className="block text-sm font-bold text-white">Kaşifinin takma adı
+    <button type="button" onClick={()=>{setCreating(false);setError('');}} className="flex min-h-11 items-center gap-2 rounded-xl px-1 text-sm font-bold text-[#4c7268] hover:text-[#17463b]">← Kaşiflerime dön</button>
+    <label className="block text-sm font-bold text-[#17463b]">Kaşifinin takma adı
      <input required minLength={2} maxLength={15} autoComplete="off" value={nickname}
       onChange={e=>setNickname(e.target.value)} placeholder="Örnek: Cesur Kaşif"
-      className="mt-2 min-h-14 w-full rounded-2xl border border-white/30 bg-[#091b39] px-4 text-base text-white outline-none focus-visible:border-lime-300 focus-visible:ring-4 focus-visible:ring-lime-300/20"/>
+      className="mt-2 min-h-14 w-full rounded-2xl border border-[#dcebe4] bg-white px-4 text-base text-[#17463b] outline-none focus-visible:border-[#1b9e74] focus-visible:ring-4 focus-visible:ring-lime-300/20"/>
     </label>
-    <p className="-mt-3 text-xs text-sky-100/75">Gerçek adını yazmana gerek yok.</p>
+    <p className="-mt-3 text-xs text-[#4c7268]">Gerçek adını yazmana gerek yok.</p>
     <fieldset>
-     <legend className="text-sm font-bold text-white">İlk macera arkadaşı · 5 ücretsiz kahraman</legend>
+     <legend className="text-sm font-bold text-[#17463b]">İlk macera arkadaşı · 5 ücretsiz kahraman</legend>
      <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5 sm:gap-3">
       {VENTRA_STARTER_AVATARS.map(av=><button type="button" key={av.id}
        onClick={()=>{setNewAvatar(av.id);soundService.playSfx('tap',.4);}}
        aria-pressed={newAvatar===av.id}
-       className={'group flex min-h-32 flex-col items-center justify-center gap-1.5 rounded-2xl border-2 p-2 transition-transform hover:-translate-y-1 focus-visible:outline focus-visible:outline-4 focus-visible:outline-lime-300 '+(newAvatar===av.id?'border-lime-200 bg-emerald-400/20 shadow-[0_0_25px_#b5fca04b]':'border-white/20 bg-white/5')}>
+       className={'group flex min-h-32 flex-col items-center justify-center gap-1.5 rounded-2xl border-2 p-2 transition-transform hover:-translate-y-1 focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#1b7d63] '+(newAvatar===av.id?'border-lime-200 bg-[#e6f6ee] shadow-[0_0_25px_#b5fca04b]':'border-[#dcebe4] bg-white/70')}>
         <AvatarPortrait id={av.id} size={96} className="h-20 w-20 max-w-full transition-transform group-hover:scale-105"/>
         <strong className="text-center text-xs sm:text-sm">{av.name}</strong>
        </button>)}
      </div>
     </fieldset>
     <fieldset>
-     <legend className="text-sm font-bold text-white">İngilizcede nerede?</legend>
+     <legend className="text-sm font-bold text-[#17463b]">İngilizcede nerede?</legend>
      <div className="mt-2 grid gap-2 sm:grid-cols-3">
       {ENGLISH_LEVEL_CHOICES.map(choice=><button type="button" key={choice.id} aria-pressed={newLevel===choice.id}
        onClick={()=>setNewLevel(choice.id)} className={'ph-option'+(newLevel===choice.id?' ph-option--on':'')}>
        <span aria-hidden="true" className="text-2xl">{choice.icon}</span>
-       <span className="min-w-0"><strong className="block text-sm">{choice.title}</strong><span className="block text-xs text-sky-100/80">{choice.hint}</span></span>
+       <span className="min-w-0"><strong className="block text-sm">{choice.title}</strong><span className="block text-xs text-[#4c7268]">{choice.hint}</span></span>
       </button>)}
      </div>
     </fieldset>
-    <label className="block text-sm font-bold text-white">Sınıf <span className="font-normal text-sky-100/70">(isteğe bağlı)</span>
+    <label className="block text-sm font-bold text-[#17463b]">Sınıf <span className="font-normal text-[#4c7268]">(isteğe bağlı)</span>
      <select value={newGrade} onChange={e=>setNewGrade(e.target.value)}
-      className="mt-2 block min-h-12 w-full rounded-2xl border border-white/30 bg-[#091b39] px-3 text-base text-white sm:max-w-xs">
+      className="mt-2 block min-h-12 w-full rounded-2xl border border-[#dcebe4] bg-white px-3 text-base text-[#17463b] sm:max-w-xs">
       <option value="">Şimdilik seçme</option>{GRADE_CHOICES.map(n=><option key={n} value={n}>{n}. sınıf</option>)}
      </select>
     </label>
-    <p className="text-xs leading-relaxed text-sky-100/75">Her kaşifin yıldızları, avatarları ve görevleri ayrı tutulur. Yeni avatarlar İngilizce görevlerinden kazanılan coin ile açılır.</p>
+    <p className="text-xs leading-relaxed text-[#4c7268]">Her kaşifin yıldızları, avatarları ve görevleri ayrı tutulur. Yeni avatarlar İngilizce görevlerinden kazanılan coin ile açılır.</p>
     <button type="submit" disabled={busy} className="min-h-14 w-full rounded-2xl bg-gradient-to-r from-lime-300 to-emerald-300 px-4 text-base font-black text-emerald-950 shadow-[0_5px_0_#298e80] disabled:opacity-50">{busy?'Kaydediliyor…':'Macera Başlasın →'}</button>
    </form>
    :tab==='avatar'?<div role="tabpanel" id="ph-panel-avatar" aria-labelledby="ph-tab-avatar" className="ph-avatar-layout grid gap-4 p-4 sm:p-7 lg:grid-cols-[300px_minmax(0,1fr)]">
-     <div className="avatar-showcase ph-showcase relative overflow-hidden rounded-[26px] border border-amber-200/35 p-3 sm:p-5"
+     <div className="avatar-showcase ph-showcase relative overflow-hidden rounded-[26px] border border-amber-200 p-3 sm:p-5"
        style={{'--avatar-accent':selected.accentColor,'--avatar-background':selected.bgColor} as React.CSSProperties}>
       <div className="ph-stage relative flex items-center justify-center gap-2">
        <button type="button" aria-label="Önceki avatar" disabled={!available.length||busy}
         onClick={()=>cyclePreview(-1)} className="avatar-stage-arrow">‹</button>
-       <div key={preview} className="avatar-stage-avatar relative rounded-[30px] border border-white/35 bg-white/10 p-2">
+       <div key={preview} className="avatar-stage-avatar relative rounded-[30px] border border-[#dcebe4] bg-white/80 p-2">
         <AvatarPortrait id={preview} size={174} className="ph-stage-portrait h-36 w-36 sm:h-44 sm:w-44"/>
-        <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-amber-100/65 bg-[#142451] px-3 py-1 text-xs font-bold text-amber-100">{selected.rarity==='starter'?'✨ Başlangıç':selected.rarity==='legendary'?'👑 Efsane':'🌟 Nadir'}</span>
+        <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-amber-200 bg-[#fffdf8] px-3 py-1 text-xs font-bold text-[#9a5a00]">{selected.rarity==='starter'?'✨ Başlangıç':selected.rarity==='legendary'?'👑 Efsane':'🌟 Nadir'}</span>
        </div>
        <button type="button" aria-label="Sonraki avatar" disabled={!available.length||busy}
         onClick={()=>cyclePreview(1)} className="avatar-stage-arrow">›</button>
       </div>
       <div className="ph-showcase-text relative mt-5 min-w-0 text-center">
-       <span className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-bold text-sky-100">{collectionName}</span>
+       <span className="rounded-full border border-[#dcebe4] bg-white/80 px-3 py-1 text-xs font-bold text-[#4c7268]">{collectionName}</span>
        <h3 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">{selected.name}</h3>
-       <p className="mt-1 text-sm text-indigo-100">{selected.tagline}</p>
-       <p className="mt-2 text-sm font-black text-lime-200">{owned?'✓ Koleksiyonunda':'🔒 '+selected.price+' coin ile açılır'}</p>
+       <p className="mt-1 text-sm text-[#4c7268]">{selected.tagline}</p>
+       <p className="mt-2 text-sm font-black text-[#1b7d63]">{owned?'✓ Koleksiyonunda':'🔒 '+selected.price+' coin ile açılır'}</p>
       </div>
      </div>
      <div className="min-w-0 space-y-3">
-      <div className="rounded-2xl border border-white/15 bg-[#061b40]/45 p-3">
-       <div className="flex items-center justify-between gap-2 text-sm font-bold text-sky-100">
+      <div className="rounded-2xl border border-[#dcebe4] bg-white/80 p-3">
+       <div className="flex items-center justify-between gap-2 text-sm font-bold text-[#4c7268]">
         <span>✨ Kahraman koleksiyonum</span><span>{shop?ownedCount:'…'} / {VENTRA_AVATARS.length}</span>
        </div>
        <div role="progressbar" aria-label="Açılmış avatarlar" aria-valuemin={0} aria-valuemax={VENTRA_AVATARS.length} aria-valuenow={ownedCount}
-        className="mt-2 h-2.5 overflow-hidden rounded-full bg-black/35">
+        className="mt-2 h-2.5 overflow-hidden rounded-full bg-[#e9f1ee]">
         <div className="h-full rounded-full bg-gradient-to-r from-emerald-300 via-sky-300 to-amber-200 transition-[width] duration-300"
           style={{width:`${ownedCount/VENTRA_AVATARS.length*100}%`}}/>
        </div>
@@ -343,36 +343,36 @@ export const ProfileSelectorModal:React.FC<ProfileSelectorModalProps>=({
        </button>)}
       </div>
       <div className="flex items-center gap-2">
-       <div className="ph-segment grid min-w-0 flex-1 grid-cols-3 gap-1 rounded-2xl border border-white/15 bg-[#06153a]/60 p-1 sm:max-w-md" role="group" aria-label="Avatarları filtrele">
+       <div className="ph-segment grid min-w-0 flex-1 grid-cols-3 gap-1 rounded-2xl border border-[#dcebe4] bg-[#eef6f2] p-1 sm:max-w-md" role="group" aria-label="Avatarları filtrele">
         {([{id:'all',label:'Tümü'},{id:'available',label:'Açtıklarım'},{id:'locked',label:'Keşfedilecek'}] as const).map(t=>
          <button key={t.id} type="button" aria-pressed={filter===t.id} onClick={()=>{setFilter(t.id);setConfirmId(null);}}
-          className={'min-h-11 rounded-xl px-2 text-sm font-bold '+(filter===t.id?'bg-sky-400 text-slate-950':'text-indigo-100 hover:bg-white/10')}>{t.label}</button>)}
+          className={'min-h-11 rounded-xl px-2 text-sm font-bold '+(filter===t.id?'bg-sky-400 text-slate-950':'text-[#4c7268] hover:bg-white')}>{t.label}</button>)}
        </div>
        <label className="relative hidden min-w-0 flex-1 sm:block sm:max-w-[220px]">
         <span className="sr-only">Avatar ara</span>
         <input type="search" value={search} onChange={event=>setSearch(event.target.value)}
          placeholder="🔎 Avatar ara" aria-label="Avatar ara"
-         className="min-h-12 w-full rounded-2xl border border-white/25 bg-[#0a2051]/70 px-3 text-sm text-white placeholder:text-sky-200/65 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-300"/>
+         className="min-h-12 w-full rounded-2xl border border-[#dcebe4] bg-white/85 px-3 text-sm text-[#17463b] placeholder:text-[#7a958d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1b7d63]"/>
        </label>
       </div>
-      <div className="avatar-gallery grid grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-[#061632]/35 p-2 sm:grid-cols-4 xl:grid-cols-5" role="group" aria-label="Avatar koleksiyonu">
+      <div className="avatar-gallery grid grid-cols-3 gap-2 rounded-2xl border border-[#dcebe4] bg-white/70 p-2 sm:grid-cols-4 xl:grid-cols-5" role="group" aria-label="Avatar koleksiyonu">
        {available.map(av=>{
         const selectedTile=av.id===preview,has=unlocked(av.id);
         return <button type="button" key={av.id} disabled={busy} aria-pressed={selectedTile}
          aria-label={av.name+(has?'':' kilitli '+av.price+' coin')}
          onClick={()=>selectPreview(av.id)}
-         className={'avatar-tile group relative flex min-h-32 min-w-0 flex-col items-center gap-1.5 overflow-hidden rounded-2xl border-2 p-2 text-center transition-transform hover:-translate-y-1 focus-visible:outline focus-visible:outline-4 focus-visible:outline-lime-300 '+(selectedTile?'border-lime-200 bg-emerald-400/20 shadow-[0_0_24px_#86fff14d]':'border-white/20 bg-[#0b2350]/70 hover:border-sky-200/65')}>
+         className={'avatar-tile group relative flex min-h-32 min-w-0 flex-col items-center gap-1.5 overflow-hidden rounded-2xl border-2 p-2 text-center transition-transform hover:-translate-y-1 focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#1b7d63] '+(selectedTile?'border-lime-200 bg-[#e6f6ee] shadow-[0_0_24px_#86fff14d]':'border-[#dcebe4] bg-white/85 hover:border-[#9fd4bd]')}>
          <AvatarPortrait id={av.id} size={88} className={'h-20 w-20 max-w-full transition-transform group-hover:scale-105 '+(!has?'saturate-75':'')}/>
          <strong className="w-full truncate text-xs">{av.name}</strong>
-         <span className={'text-xs font-black '+(has?'text-lime-200':'text-amber-200')}>{has?'✓ Açık':'🔒 '+av.price+' 🪙'}</span>
+         <span className={'text-xs font-black '+(has?'text-[#1b7d63]':'text-[#9a5a00]')}>{has?'✓ Açık':'🔒 '+av.price+' 🪙'}</span>
          {activeProfile?.avatarId===av.id&&<span className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-lime-300 text-xs font-black text-emerald-950" aria-label="Kullanılıyor">✓</span>}
         </button>;
        })}
       </div>
-      {available.length===0&&<div className="rounded-2xl border border-white/20 bg-white/5 p-5 text-center text-sm text-sky-100">
-       Bu filtrede avatar bulunamadı. <button type="button" className="min-h-11 font-black text-lime-200 underline" onClick={()=>{setFilter('all');setCollection('all');setSearch('');}}>Tüm karakterleri göster</button>
+      {available.length===0&&<div className="rounded-2xl border border-[#dcebe4] bg-white/70 p-5 text-center text-sm text-[#4c7268]">
+       Bu filtrede avatar bulunamadı. <button type="button" className="min-h-11 font-black text-[#1b7d63] underline" onClick={()=>{setFilter('all');setCollection('all');setSearch('');}}>Tüm karakterleri göster</button>
       </div>}
-      <p className="text-center text-xs leading-relaxed text-indigo-100/80">✨ İngilizce görevlerini tamamlayarak Ventra Coin kazanırsın. Avatarlar yalnızca oyun içi coin ile açılır; gerçek para yoktur. Coin ve koleksiyon bu cihazda saklanır.</p>
+      <p className="text-center text-xs leading-relaxed text-[#4c7268]">✨ İngilizce görevlerini tamamlayarak Ventra Coin kazanırsın. Avatarlar yalnızca oyun içi coin ile açılır; gerçek para yoktur. Coin ve koleksiyon bu cihazda saklanır.</p>
      </div>
     </div>
    :tab==='players'?<div role="tabpanel" id="ph-panel-players" aria-labelledby="ph-tab-players" className="space-y-4 p-4 sm:p-7">
@@ -385,7 +385,7 @@ export const ProfileSelectorModal:React.FC<ProfileSelectorModalProps>=({
          <AvatarPortrait id={p.avatarId} size={72} className="h-[72px] w-[72px] shrink-0 rounded-2xl"/>
          <span className="min-w-0 flex-1">
           <strong className="block truncate text-lg font-black">{p.nickname}</strong>
-          <span className="block truncate text-xs text-sky-100/80">{playerDetail(p)}</span>
+          <span className="block truncate text-xs text-[#4c7268]">{playerDetail(p)}</span>
           <span className="mt-1.5 flex flex-wrap gap-1.5">
            <span className="ph-chip">⭐ {starsByProfile[p.id]??'—'}</span>
            <span className="ph-chip">{cloudLabel(p)}</span>
@@ -402,14 +402,14 @@ export const ProfileSelectorModal:React.FC<ProfileSelectorModalProps>=({
       <li><button type="button" disabled={busy} onClick={()=>{setCreating(true);setError('');setNotice('');}}
        className="ph-player-add">
        <span aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-2xl border-2 border-dashed border-emerald-200/70 text-3xl">＋</span>
-       <span><strong className="block text-base font-black">Yeni Kaşif Ekle</strong><span className="block text-xs text-emerald-50/80">Kardeşin için ayrı yıldız, avatar ve görevler</span></span>
+       <span><strong className="block text-base font-black">Yeni Kaşif Ekle</strong><span className="block text-xs text-[#2d6555]">Kardeşin için ayrı yıldız, avatar ve görevler</span></span>
       </button></li>
      </ul>
-     <p className="text-xs leading-relaxed text-sky-100/75">Bir kaşife dokununca oyun onunla devam eder. Silmek için bir yetişkin onayı gerekir.</p>
+     <p className="text-xs leading-relaxed text-[#4c7268]">Bir kaşife dokununca oyun onunla devam eder. Silmek için bir yetişkin onayı gerekir.</p>
      {onOpenParentGate&&<button type="button" onClick={onOpenParentGate}
-      className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-amber-200/30 bg-amber-300/10 px-4 text-left text-sm font-bold text-amber-50 hover:bg-amber-300/20 sm:max-w-md">
+      className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 text-left text-sm font-bold text-[#8a5200] hover:bg-amber-100 sm:max-w-md">
       <span aria-hidden="true" className="text-2xl">🛡️</span>
-      <span className="min-w-0 flex-1"><strong className="block font-black">Ebeveyn Alanı</strong><span className="block text-xs font-semibold text-amber-50/80">Yedekleme, aile hesabı ve İngilizce karnesi</span></span>
+      <span className="min-w-0 flex-1"><strong className="block font-black">Ebeveyn Alanı</strong><span className="block text-xs font-semibold text-[#9a5a00]">Yedekleme, aile hesabı ve İngilizce karnesi</span></span>
       <span aria-hidden="true">→</span>
      </button>}
     </div>
@@ -417,20 +417,20 @@ export const ProfileSelectorModal:React.FC<ProfileSelectorModalProps>=({
      {activeProfile&&<>
       <section aria-labelledby="ph-level-title" className="ph-card">
        <h3 id="ph-level-title" className="text-lg font-black">İngilizcem</h3>
-       <p className="mt-1 text-sm leading-relaxed text-sky-100/80">Oyunlar kelime ve cümle zorluğunu buna göre seçer. Bir sınav sonucu değildir; dilediğin zaman değiştirebilirsin.</p>
+       <p className="mt-1 text-sm leading-relaxed text-[#4c7268]">Oyunlar kelime ve cümle zorluğunu buna göre seçer. Bir sınav sonucu değildir; dilediğin zaman değiştirebilirsin.</p>
        <div role="group" aria-labelledby="ph-level-title" className="mt-3 grid gap-2">
         {ENGLISH_LEVEL_CHOICES.map(choice=>{const on=(activeProfile.englishLevel??'Pre-A1')===choice.id;
          return <button key={choice.id} type="button" aria-pressed={on} disabled={busy}
           onClick={()=>{if(!on)void updatePlacement({englishLevel:choice.id});}} className={'ph-option'+(on?' ph-option--on':'')}>
           <span aria-hidden="true" className="text-2xl">{choice.icon}</span>
-          <span className="min-w-0 flex-1"><strong className="block text-base">{choice.title}</strong><span className="block text-xs text-sky-100/80">{choice.hint}</span></span>
+          <span className="min-w-0 flex-1"><strong className="block text-base">{choice.title}</strong><span className="block text-xs text-[#4c7268]">{choice.hint}</span></span>
           <span className="ph-option-tag">{choice.id}</span>
          </button>;})}
        </div>
       </section>
       <section aria-labelledby="ph-grade-title" className="ph-card">
        <h3 id="ph-grade-title" className="text-lg font-black">Sınıfım</h3>
-       <p className="mt-1 text-sm leading-relaxed text-sky-100/80">İsteğe bağlı. Görevlerdeki kelime sayısı ve kelime havuzu sınıfa göre ayarlanır.</p>
+       <p className="mt-1 text-sm leading-relaxed text-[#4c7268]">İsteğe bağlı. Görevlerdeki kelime sayısı ve kelime havuzu sınıfa göre ayarlanır.</p>
        <div role="group" aria-labelledby="ph-grade-title" className="mt-3 grid grid-cols-4 gap-2">
         {GRADE_CHOICES.map(n=>{const on=activeProfile.gradeLevel===n;
          return <button key={n} type="button" aria-pressed={on} disabled={busy} onClick={()=>{if(!on)void updatePlacement({gradeLevel:n});}}
@@ -442,13 +442,13 @@ export const ProfileSelectorModal:React.FC<ProfileSelectorModalProps>=({
       </section>
       <section aria-labelledby="ph-check-title" className="ph-card lg:col-span-2">
        {!placementOpen?<div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <span aria-hidden="true" className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-lime-300/15 text-3xl">🧭</span>
+        <span aria-hidden="true" className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[#eef9e6] text-3xl">🧭</span>
         <div className="min-w-0 flex-1">
          <h3 id="ph-check-title" className="text-lg font-black">Başlangıç yoklaması</h3>
-         <p className="mt-1 text-sm leading-relaxed text-sky-100/80">8 resimli soruyla sana uygun başlangıcı önerelim. Cevaplar buluta gönderilmez.</p>
+         <p className="mt-1 text-sm leading-relaxed text-[#4c7268]">8 resimli soruyla sana uygun başlangıcı önerelim. Cevaplar buluta gönderilmez.</p>
         </div>
         <button type="button" disabled={busy} onClick={()=>setPlacementOpen(true)}
-         className="min-h-12 rounded-2xl border border-lime-300/50 bg-lime-300/15 px-5 text-sm font-black text-lime-100 hover:bg-lime-300/25">Yoklamaya başla →</button>
+         className="min-h-12 rounded-2xl border border-lime-300/50 bg-[#eef9e6] px-5 text-sm font-black text-[#1b7d63] hover:bg-lime-100">Yoklamaya başla →</button>
        </div>
        :<><h3 id="ph-check-title" className="sr-only">Başlangıç yoklaması</h3>
         <StarterPlacementCheck saving={busy} onCancel={()=>setPlacementOpen(false)}
@@ -458,18 +458,18 @@ export const ProfileSelectorModal:React.FC<ProfileSelectorModalProps>=({
     </div>}
    </div>
 
-   {!creating&&tab==='avatar'&&<div className="ph-dock relative border-t border-white/15 bg-[#0b1640]/95 px-4 py-3 sm:px-7">
+   {!creating&&tab==='avatar'&&<div className="ph-dock relative border-t border-[#dcebe4] bg-[#fffdf8]/95 px-4 py-3 sm:px-7">
     {confirmId===preview&&!owned?<div role="group" aria-label="Avatarı açmayı onayla" className="flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
      <p className="text-center text-sm font-bold sm:text-left">🪙 {selected.price} Coin harcayarak {selected.name} avatarını açmak istiyor musun?</p>
      <div className="flex w-full gap-2 sm:w-auto">
-      <button type="button" disabled={busy} onClick={()=>setConfirmId(null)} className="min-h-12 flex-1 rounded-2xl border border-white/30 px-5 font-bold sm:flex-none">Vazgeç</button>
+      <button type="button" disabled={busy} onClick={()=>setConfirmId(null)} className="min-h-12 flex-1 rounded-2xl border border-[#dcebe4] px-5 font-bold sm:flex-none">Vazgeç</button>
       <button type="button" disabled={busy} onClick={()=>void equipAvatar(true)} className="min-h-12 flex-1 rounded-2xl bg-lime-300 px-5 font-black text-emerald-950 disabled:opacity-50 sm:flex-none">Evet, Kilidi Aç</button>
      </div>
     </div>:<div className="flex items-center gap-3">
      <AvatarPortrait id={preview} size={48} className="h-12 w-12 shrink-0 rounded-xl"/>
      <div className="min-w-0 flex-1">
       <strong className="block truncate text-base">{selected.name}</strong>
-      <span className="block truncate text-xs font-bold text-sky-100/85">{inUse?'Şu an bu avatarı kullanıyorsun':owned?'Koleksiyonunda · kullanıma hazır':
+      <span className="block truncate text-xs font-bold text-[#4c7268]">{inUse?'Şu an bu avatarı kullanıyorsun':owned?'Koleksiyonunda · kullanıma hazır':
        !shop?selected.price+' coin':missingCoins===0?selected.price+' coin · bakiyen yeterli':missingCoins+' coin daha biriktir'}</span>
      </div>
      <button type="button" disabled={busy||(!owned&&!affordable)||inUse}
