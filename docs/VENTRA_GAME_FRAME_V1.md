@@ -168,3 +168,31 @@ Bir oyunun son bölümü bitince sonuç kartında çıkan `GameFinale` artık k�
     - Hikâyeyi Keşfet, Hikâye Dedektifi ve Harf Korusu zaten sığıyordu.
   - **Hâlâ kalan:** çoğu oyunda cevaplar yatay telefonda hâlâ ilk ekranın biraz altında. Çocuk bir kez kaydırıyor; sonraki sorular aynı yerde çıkıyor. Tam çözüm her oyun için ayrı bir yatay düzen (solda sahne, sağda cevaplar); ayrı bir tasarım işi olarak bırakıldı.
   - **Otomatik kaydırma kullanılmadı:** sayfayı kendiliğinden kaydırmak bilerek yapılmadı. Çerçeve kuralı "rail yalnızca yana kayar, sayfayı asla kaydırmaz".
+
+### Yatay telefon düzeni (2026-12-06)
+
+Telefon yan çevrildiğinde (yatay ve en çok 500px yükseklik) her oyun iki sütuna ayrılır: çocuğun baktığı ya da dinlediği şey (sahne, soru, resim) solda, cevap verdiği şey sağda. Kurallar tek dosyada: `game/landscape-phone.css` (GameFrame içe aktarır). Hepsi bu medya sorgusunun içinde; dikey telefon, tablet ve masaüstü değişmez (test denetler).
+- **Kelime Bahçesi:**
+  - Hayvan Çayırı ve Renk Korusu: görev ve soru solda, cevaplarıyla birlikte sahne sağda.
+  - Sayı Vadisi: başlık, hedef kristal ve enerji solda; kristaller, cevaplar ve portal sağda.
+  - Lezzet Pazarı ve Aile Köyü: soru ve resim solda, cevaplar sağda.
+  - İki adım şeridi (sokak ve görev, yol ve bölüm) tek satırı paylaşır.
+- **Diyalog Limanı:** Kaptan Leo'nun sahnesi solda, konuşma ve cevaplar sağda.
+- **Yazı Atölyesi:** görev ve çalışma masası solda, harfler, kelimeler ve yazı alanı sağda.
+- **Keşif Akademisi:** durağın sahnesi solda, görev sağda. Cevaplar yan yana dizilir.
+- **Cümle Meydanı:** üstteki büyük başlık gizli (bar görevi zaten gösteriyor). Boyalı sahne solda, rehber ve "Başla" sağda.
+- **Festivaller (Hareket Büyüsü, İstek Festivali, Fener Festivali):**
+  - Giriş ve durum blokları gizli; bar ve adım şeridi aynı bilgiyi gösteriyor.
+  - Dünya solda, görev paneli sağda. Panel ekran yüksekliğinde kendi içinde kayar.
+  - Karşılama panelinde "Başla" düğmesi panelin altına sabitlenir. Oyun sırasında sabitlenmez, cevapların üstüne binmez.
+- **Tema Kasabası:** resim solda, kelime ve dinleme sağda.
+- **Sonra Ne Oldu?:** resim solda, anlatım ve "Sonraki sahne" sağda.
+- **Sonuç ve final kartı:** resim ve altın kurdele dünyası solda; başlık, yıldızlar ve düğmeler sağda. 16:7 resimler sütundan taşmaz.
+- **Oyun ızgarası sonuç kartını yakalamaz:** Liman ve Akademi'de oyun ızgarası yalnızca oyun sahnesi varken (`:has(>.hp-scene)`, `:has(>.academy-scene)`) uygulanır. Sonuç kartı aynı kapsayıcıda olduğu için önce dar sütuna düşüyordu; bu yüzden düzeltildi.
+- **Ana sayfa:** selamlaşma tek satıra iner (Türkçe satır gizli), gökyüzü yolu görünür kalır.
+- **Ölçüm (844×390, ilk cevabın sayfadaki yeri):**
+  - İlk cevap ilk ekranda: Hayvan Çayırı, Renk Korusu, Sayı Vadisi (Pre-A1 ve A2), Lezzet Pazarı, Aile Köyü, Keşif Tapınağı, Harf Korusu, Diyalog Limanı, Keşif Akademisi, Cümle Meydanı, Hikâyeyi Keşfet, Sonra Ne Oldu?, Hikâye Dedektifi, Fener Festivali.
+  - Yazı Atölyesi'nde ölçüm aracı farklı bir öğeyi seçiyor; ekran görüntüsünde harfler görünüyor.
+  - Hareket Büyüsü'nde ilk cevabın son 3px'i kenarda kalıyor; panel kayıyor.
+  - Masaüstü (1440×900) kontrolünde düzen eskisi gibi.
+- **Doğrulama:** Fener Festivali yatay telefonda finale kadar oynandı. Lezzet Pazarı, Diyalog Limanı ve Keşif Akademisi finalleri yatayda görüldü. Gerçek telefonda deneme yapılmadı.

@@ -380,3 +380,9 @@ button.kh-chip:active{transform:translateY(1px)}
 .kids-loading-pill{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));z-index:60;translate:-50% 0;
  padding:10px 16px;border:2px solid #fff;border-radius:999px;background:rgba(255,253,246,.96);color:#17463b;
  font-size:13px;font-weight:900;box-shadow:0 10px 24px rgba(28,72,84,.2)}
+
+/* Landscape phones (2026-12-06): a slimmer greeting so the sky path stays in view. */
+@media(orientation:landscape) and (max-height:500px){
+ .ksp-hello{padding-block:6px!important}
+ .ksp-hello .ksp-hello-tr{display:none}
+}

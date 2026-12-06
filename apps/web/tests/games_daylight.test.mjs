@@ -174,3 +174,23 @@ test('Landscape phones: the frame and the scenes give the question the screen',(
  assert.match(garden,/body :is\(\.fm-screen \.fm7-toast,\.fv-screen \.fv7-toast,\.tp-screen \.tp8-toast\)\{position:fixed!important;/,'feedback stays when the strip folds');
  assert.match(read('harbor/harbor-premium-scene.css'),/@media\(orientation:landscape\) and \(max-height:500px\)\{\.hp-scene\{height:200px\}\}/);
 });
+
+test('Landscape phones split every game into two columns: what you look at left, what you answer with right',()=>{
+ const frame=read('game/GameFrame.tsx'),css=read('game/landscape-phone.css');
+ assert.match(frame,/import '\.\/landscape-phone\.css';/);
+ // every rule lives under the landscape-phone query: portrait phones, tablets and desktops are untouched
+ const outside=css.replace(/\/\*[^]*?\*\//g,'').replace(/@media\(orientation:landscape\) and \(max-height:500px\)\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g,'').trim();
+ assert.equal(outside,'','no landscape-phone rule escapes its media query');
+ for(const pattern of [
+  /body \.am-shell \.am-quest-area\{display:grid;/,/body \.cg-shell \.cg-quiz-panel\{display:grid;/,/body \.nv-root \.nv5-play\{display:grid;/,
+  /body :is\(\.fm-screen \.fm-activity,\.fv-screen \.fv-activity\)\{display:grid;/,/body \.writing-desk\{display:grid;/,
+  /body \.tt-root \.tt-challenge\{display:grid;/,/body \.ss-root \.ss-main\.ss-story-content\{display:grid;/,
+  /body :is\(\.wf-root \.wf-layout,\.lf-root \.lf-layout,\.mm-root \.mm-main-layout\)\{display:grid!important;/,
+  /body \.gf-result:has\(>\.gf-result-art\)\{display:grid;/])assert.match(css,pattern);
+ // a game's two-column play grid must not catch its result card (it lives in the same container)
+ assert.match(css,/body \.harbor-main:has\(>\.hp-scene\)\{display:grid;/);
+ assert.match(css,/body \.academy-root \.academy-quest:has\(>\.academy-scene\)\{display:grid;/);
+ assert.match(css,/aspect-ratio:auto!important/,'16:7 result art must not overflow its column');
+ // start buttons of the festival welcome panels stay in reach
+ assert.match(css,/\.wf-root \.wf-panel:has\(\.wf-preview-stats\)>\.wf-primary\)\{position:sticky;bottom:0;/);
+});

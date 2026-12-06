@@ -2,6 +2,7 @@
 import React,{useEffect,useRef} from 'react';
 import '../island/island-palette.css';
 import './game-frame.css';
+import './landscape-phone.css';
 
 /**
  * One in-game frame for every Ventra game. Every game used to draw its own

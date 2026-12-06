@@ -1,0 +1,187 @@
+/* Landscape phones (2026-12-06): a phone on its side has ~390px of height and
+ * 844–932px of width. Stacked layouts pushed the answers below the fold, so on
+ * such screens every game splits into two columns: what the child looks at or
+ * listens to (scene, prompt, picture) on the left, what the child answers with
+ * on the right. Only layout changes here; no game logic, no content is hidden
+ * except purely decorative strips. Selectors are `body`-prefixed so they win over
+ * each game's own layered rules. Portrait phones, tablets and desktops are not
+ * affected. */
+@media(orientation:landscape) and (max-height:500px){
+
+ /* --- two step rails share one row (garden quest games, Sayı Vadisi) --- */
+ body .gg-quest-navigation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:6px;align-items:center}
+ body .gg-quest-navigation>.gf-steps{margin:0}
+ body .nv-root .nv5-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);column-gap:6px;align-content:start}
+ body .nv-root .nv5-main>:not(.nv5-bands):not(.nv5-chapters){grid-column:1/-1}
+ body .nv-root .nv5-main>:is(.nv5-bands,.nv5-chapters){margin:0 0 6px}
+
+ /* --- Hayvan Çayırı: task on the left, the meadow stage with its answers on the right --- */
+ body .am-shell .am-main{padding-top:6px}
+ body .am-shell .am-quest-area{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;
+  column-gap:12px;row-gap:6px;align-items:start;padding:8px}
+ body .am-shell .am-quest-area>.am-quest-head{grid-column:1;grid-row:1}
+ body .am-shell .am-quest-area>.am-task{grid-column:1;grid-row:2}
+ body .am-shell .am-quest-area>.am3-stage{grid-column:2;grid-row:1/span 2;height:auto!important;min-height:0!important;padding:8px 10px!important}
+ body .am-shell .am3-stage .am3-rescue-zone{min-height:0;height:44px}
+ body .am-shell .am3-stage .am3-topline{min-height:0;margin-bottom:4px}
+ body .am-shell .am3-stage .am3-choices{gap:8px}
+ body .am-shell .am3-stage .am3-choice{min-height:82px}
+
+ /* --- Renk Korusu: prompt left, the grove with its paints right --- */
+ body .cg-shell .cg-quiz-panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;
+  column-gap:12px;row-gap:6px;align-items:start;padding:8px!important}
+ body .cg-shell .cg-quiz-panel>.cg-mission-top{grid-column:1;grid-row:1;margin:0}
+ body .cg-shell .cg-quiz-panel>.cg-mission-prompt{grid-column:1;grid-row:2;margin:0}
+ body .cg-shell .cg-quiz-panel>:not(.cg-mission-top):not(.cg-mission-prompt){grid-column:2;grid-row:1/span 2;margin:0}
+ body .cg-shell .cg-world.cg4-stage{min-height:0!important;padding:8px 10px!important}
+ body .cg-shell .cg4-focus{height:62px!important;min-height:0!important;margin:0 0 4px!important}
+ body .cg-shell .cg4-topbar{margin-bottom:2px}
+ body .cg-shell .cg4-choice{min-height:84px}
+ body .cg-shell .cg4-grassline{display:none}
+
+ /* --- Sayı Vadisi: the question's title left, its crystals / answers / portal right --- */
+ body .nv-root .nv5-panel{padding:6px!important}
+ body .nv-root .nv-landscape.nv5-landscape{padding:8px 10px 10px!important}
+ body .nv-root .nv5-scene-top{display:none}
+ body .nv-root .nv5-play{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);column-gap:14px;grid-auto-flow:dense;align-items:center}
+ body .nv-root .nv5-play>*{grid-column:2;margin-top:0!important}
+ body .nv-root .nv5-play>:is(h2,.nv5-scene-instruction,.nv5-target,.nv5-portal-track){grid-column:1;text-align:left;position:static!important;margin-inline:0!important}
+ body .nv-root .nv5-play .nv5-target .nv-gem{width:64px;height:70px}
+
+ /* --- Lezzet Pazarı and Aile Köyü: prompt and picture left, the answers right --- */
+ body :is(.fm-screen .fm-activity,.fv-screen .fv-activity){display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  column-gap:14px;row-gap:8px;grid-auto-flow:dense;align-items:start}
+ body :is(.fm-screen .fm-activity,.fv-screen .fv-activity)>*{grid-column:2;margin-top:0!important}
+ body .fm-screen .fm-activity>:is(.fm-command,.fm-featured,.fm-audio-panel){grid-column:1}
+ body .fm-screen .fm-activity>.fm-featured,body .fv-screen .fv-activity>.fv3-featured{height:auto!important;min-height:0!important;max-height:190px}
+ body :is(.fm-screen .fm-activity .fm-products,.fm-screen .fm-activity .fm7-answers,.fv-screen .fv-activity .fv-grid){display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr))!important;gap:8px!important;width:100%!important;max-width:none!important}
+ body :is(.fm-screen .fm-activity .fm-products,.fv-screen .fv-activity .fv-grid) :is(button,strong,span,small){word-break:keep-all;overflow-wrap:normal;hyphens:none;min-width:0}
+ body .fv-screen .fv-activity>:is(.fv-prompt,.fv3-featured,.fv-audio-task){grid-column:1}
+ body :is(.fm-screen .fm-workshop,.fv-screen .fv-panel){padding-top:8px!important}
+
+ /* --- Diyalog Limanı: the scene (Captain Leo's line) left, the conversation right --- */
+ body .tp-screen .tp-discovery .tp-rune,body .tp-screen .tp-discovery-cell{min-height:60px!important;height:60px!important}
+ body .tp-screen .tp-discovery{gap:8px!important}
+ body .tp-screen .tp6-command{padding-block:6px!important;margin-bottom:6px!important}
+ body .tp-screen .tp-play{padding-top:6px}
+
+ body .harbor-main:has(>.hp-scene){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;align-items:start;padding-bottom:12px}
+ body .harbor-main:has(>.hp-scene)>:is(.gf-steps,.harbor-cover,.hp-quest-rail){grid-column:1/-1}
+ body .harbor-main:has(>.hp-scene)>.hp-scene{grid-column:1;grid-row:2/span 3;height:290px;width:100%}
+ body .harbor-main:has(>.hp-scene)>:not(.gf-steps):not(.harbor-cover):not(.hp-scene){grid-column:2}
+ body .harbor-main:has(>.hp-scene) .harbor-talk{margin-top:0}
+ body .harbor-main:has(>.hp-scene) .harbor-answer-grid{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+ body .harbor-main:has(>.hp-scene) .harbor-answer{min-height:74px}
+
+ /* --- Yazı Atölyesi: the prompt and the workbench left, letters / words / writing right --- */
+ body .writing-desk{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:14px;row-gap:8px;grid-auto-flow:dense;align-items:start}
+ body .writing-desk>*{grid-column:2;margin-top:0!important}
+ body .writing-desk>h2{grid-column:1;grid-row:1}
+ body .writing-desk>.writing-workbench{grid-column:1;grid-row:2/span 4;transform:scale(.82);transform-origin:top center}
+ body .writing-desk>.writing-desk-top{grid-column:1;grid-row:6}
+ body .writing-desk .writing-paper{min-height:50px!important;padding-block:8px!important}
+ body .writing-desk .writing-learning-tools .gf-btn{min-height:40px}
+ body .writing-desk .writing-tiles{padding-block:6px!important}
+ body .writing-desk .writing-tile{min-height:46px}
+
+ /* --- Keşif Akademisi: the stop's scene left, the task right --- */
+ body .academy-root .academy-quest:has(>.academy-scene){display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:12px;align-items:start}
+ body .academy-root .academy-quest:has(>.academy-scene)>.gf-steps{grid-column:1/-1;grid-row:1}
+ body .academy-root .academy-quest:has(>.academy-scene)>.academy-scene{grid-column:1;grid-row:2;margin:0!important;min-height:262px!important}
+ body .academy-root .academy-quest:has(>.academy-scene)>:not(.gf-steps):not(.academy-scene){grid-column:2;grid-row:2;margin:0!important}
+ body .academy-root .academy-task{padding:10px 12px!important}
+ body .academy-root .academy-task-head{margin-bottom:4px}
+ body .academy-root .academy-task h2{margin:0 0 6px;font-size:18px;line-height:1.25}
+ body .academy-root .academy-task-body{gap:6px}
+ body .academy-root .academy-line-hidden{display:none}
+ body .academy-root .academy-choices{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+ body .academy-root .academy-choices>*{min-height:52px;word-break:keep-all;overflow-wrap:normal}
+
+ /* --- Cümle Meydanı: the painted mission left, the guide and the sentence builder right --- */
+ body .sp-overlay.sp-v2 .sp-hero{display:none}
+ body .sp-overlay.sp-v2 .sp-wrap{padding-top:8px}
+ body .sp-overlay.sp-v2 .sp-side{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+ body .sp-overlay.sp-v2 .sp-side>*{grid-column:1/-1;margin:0!important}
+ body .sp-overlay.sp-v2 .sp-side>:is(.sp-v2-listen,.sp-v2-details){grid-column:auto}
+ body .sp-overlay.sp-v2 .sp-learn-card{padding:10px 12px}
+ body .sp-overlay.sp-v2 .sp-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;align-items:start}
+ body .sp-overlay.sp-v2 :is(.sp-art,.sp-v2-art,.sp-v6-scene){height:250px}
+}
+
+@media(orientation:landscape) and (max-height:500px){
+ /* --- Sonra Ne Oldu?: the scene left; guide, narration and the next step right --- */
+ body .ss-root .ss-main.ss-story-content{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:14px;row-gap:8px;
+  grid-auto-flow:dense;align-items:start;align-content:start}
+ body .ss-root .ss-main.ss-story-content>*{grid-column:2;margin:0!important;width:auto!important}
+ body .ss-root .ss-main.ss-story-content>.ss-screen{grid-column:1;grid-row:1/span 4}
+ body .ss-root .ss-screen .ss-illustration{height:250px!important}
+ body .ss-root .ss-bottom-actions{justify-content:flex-start}
+}
+
+@media(orientation:landscape) and (max-height:500px){
+ /* --- Hareket Büyüsü, İstek Festivali, Fener Festivali: the intro folds (the bar names the
+  * mission), the world goes left and the panel with the task / builder right --- */
+ body :is(.wf-root .wf-intro,.lf-root .lf-intro){display:none}
+ body :is(.wf-root .wf-layout,.lf-root .lf-layout,.mm-root .mm-main-layout){display:grid!important;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;gap:12px!important;align-items:start}
+ body :is(.wf-root .wf-layout,.lf-root .lf-layout,.mm-root .mm-main-layout)>*{min-width:0;margin:0!important}
+ body .wf-root .wf-stage{height:250px!important;min-height:0!important}
+
+ /* --- Tema Kasabası: the picture left, the question and its answers right --- */
+ body .tt-root .tt-challenge{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:16px;row-gap:8px;
+  grid-auto-flow:dense;align-items:start}
+ body .tt-root .tt-challenge>*{grid-column:2;margin:0!important}
+ body .tt-root .tt-challenge>.tt-picture{grid-column:1;grid-row:1/span 5;max-height:250px}
+ body .tt-root .tt-play-heading{min-height:0;margin-bottom:4px}
+
+ /* small finishing touches */
+ body .writing-desk{padding-top:10px!important}
+ body .writing-desk>p,body .writing-desk .writing-hint-text{margin:0}
+ body .writing-desk .writing-paper{min-height:44px!important}
+ body :is(.fm-screen .fm-activity .fm-products,.fm-screen .fm-activity .fm7-answers) button{font-size:15px}
+ body :is(.fm-screen .fm-activity .fm-products,.fm-screen .fm-activity .fm7-answers) button :is(strong,span:not([aria-hidden])){font-size:inherit}
+}
+
+@media(orientation:landscape) and (max-height:500px){
+ /* festivals: the status block repeats the bar (task count) and the rail (chapter name) */
+ body :is(.mm-root .mm-status,.lf-root .lf-status,.wf-root .wf-status){display:none}
+ /* welcome / lesson panels: the panel scrolls within the screen, its start button stays in reach */
+ body :is(.mm-root .mm-sidebar,.lf-root .lf-panel,.wf-root .wf-panel){max-height:calc(100dvh - 128px);overflow-y:auto;overscroll-behavior:contain;
+  padding-bottom:0!important}
+ /* only the welcome panel (it holds the stats) pins its start button; in play nothing covers the answers */
+ body :is(.mm-root .mm-sidebar:has(.mm-preview-stats)>.mm-primary,.lf-root .lf-panel:has(.lf-stats)>.lf-primary,.wf-root .wf-panel:has(.wf-preview-stats)>.wf-primary){position:sticky;bottom:0;z-index:2;
+  box-shadow:0 -10px 16px rgba(255,253,248,.95),0 6px 0 #df8f0c}
+ :is(.mm-root,.lf-root,.wf-root) :is(.gf-steps){margin-top:6px}
+
+ /* Tema Kasabası: the heading repeats the bar */
+ body .tt-root .tt-play-heading{display:none}
+ body .tt-root .tt-play{padding-top:6px}
+
+ /* Yazı Atölyesi: the task caption repeats the heading */
+ body .writing-desk .writing-task-caption{display:none}
+
+ /* Lezzet Pazarı: one-line word answers */
+ body .fm-screen .fm-activity .fm5-word-label{font-size:15px;letter-spacing:0;white-space:nowrap}
+}
+@media(orientation:landscape) and (max-height:500px){
+ body :is(.mm-root .mm-sidebar,.lf-root .lf-panel,.wf-root .wf-panel){padding:10px 12px 0!important}
+ body :is(.mm-root .mm-sidebar,.lf-root .lf-panel,.wf-root .wf-panel)>*{margin-top:0!important;margin-bottom:8px!important}
+ body :is(.mm-root .mm-sidebar,.lf-root .lf-panel,.wf-root .wf-panel) :is(h2,h3){font-size:18px;line-height:1.25}
+}
+
+@media(orientation:landscape) and (max-height:500px){
+ /* --- the result card: the art (and the gold finale ribbon's world) left, the result right --- */
+ body .gf-result:has(>.gf-result-art){display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch;
+  width:min(100%,820px);margin:8px auto}
+ body .gf-result:has(>.gf-result-art)>.gf-result-confetti{grid-column:1/-1;grid-row:1}
+ body .gf-result:has(>.gf-result-art)>.gf-result-art{grid-column:1;grid-row:1;min-height:220px;height:auto;aspect-ratio:auto!important;min-width:0}
+ body .gf-result:has(>.gf-result-art)>.gf-result-art>img{width:100%;height:100%;max-height:none;object-fit:cover}
+ body .gf-result:has(>.gf-result-art)>.gf-result-body{grid-column:2;grid-row:1;justify-content:center;gap:6px;padding:12px 16px 14px}
+ body .gf-result-body>.game-finale.game-finale{margin:0 auto 2px!important;width:100%}
+ body .gf-result-title{font-size:24px}
+ body .gf-result .gf-stars{padding:4px 16px}
+ body .gf-result .gf-result-message{font-size:14px}
+ body .gf-result-actions{position:static!important;margin:4px 0 0!important;padding:0!important;background:none!important}
+ body .gf-result-actions>.gf-btn{min-height:46px}
+}
