@@ -46,6 +46,9 @@ body .fv5-screen .fv5-panel{color:#17463b;border-top:3px solid #fff;
  background:radial-gradient(ellipse 47% 35% at 50% 94%,#e9f8ee 0%,#fffdf8 70%,transparent 110%),linear-gradient(135deg,#fffdf8,#f4faf6)}
 body .fm-screen :is(.fm-scene-label,.fm4-scene-label) :is(strong,small,span){color:#17463b}
 body .cg-shell .cg-mission-top span{color:#1b7d63}
+/* the quiz deck was a grey wash (bg-slate-950/20) on the daylight page */
+body .cg-shell .cg-quiz-panel{border-color:#fff;background:rgba(255,253,246,.78);box-shadow:0 14px 30px rgba(28,72,84,.14)}
+body .cg-shell .cg-mission-top .cg-review-chip{color:#17604c}
 /* the flower corners were painted on the old purple deck; on cream they read as purple wedges */
 body .fv5-screen .fv5-panel::before,body .fv5-screen .fv5-panel::after{display:none}
 body .fv-screen :is(.fv-scene,.fv3-scene)::after{background:linear-gradient(180deg,transparent 60%,rgba(18,40,70,.18) 100%)}

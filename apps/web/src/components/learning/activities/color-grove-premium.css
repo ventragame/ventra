@@ -35,8 +35,8 @@
 
 /* 5. Quest head: the review notice is a chip, not a banner. */
 .cg-shell .cg-quest-meta{display:inline-flex;align-items:center;gap:8px}
-.cg-shell .cg-review-chip{padding:3px 9px;border-radius:999px;background:#0d3a55d9;
- border:1px solid #9fd6f0a0;color:#d9f2ff;font-size:12px;font-weight:900;white-space:nowrap}
+.cg-shell .cg-review-chip{padding:3px 9px;border-radius:999px;background:#e6f6ee;
+ border:1px solid #bfe6d2;color:#17604c;font-size:12px;font-weight:900;white-space:nowrap}
 
 /* 6. 12px floor; the English answer words are the biggest text in the choices. */
 
@@ -61,7 +61,7 @@
 
 /* 8. Reward screen: honest result and a tap-to-hear colour recap. */
 .cg-shell .cg-recap{margin:14px auto 2px;max-width:640px}
-.cg-shell .cg-recap-title{margin-bottom:8px;font-size:12px;font-weight:900;letter-spacing:.04em;color:#c9f3dd}
+.cg-shell .cg-recap-title{margin-bottom:8px;font-size:12px;font-weight:900;letter-spacing:.04em;color:#5b7f6c}
 .cg-shell .cg-recap-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .cg-shell .cg-recap-word{display:inline-flex;align-items:center;gap:8px;min-height:46px;
  padding:5px 14px 5px 6px;border-radius:999px;border:2px solid #fff3c4;
@@ -71,7 +71,7 @@
  background:var(--cg4-color);border:3px solid #fff;box-shadow:0 2px 5px #1a484966}
 .cg-shell .cg-recap-word:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #2b6e5bb0}
 .cg-shell .cg-recap-word:disabled{opacity:.78}
-.cg-shell .cg-recap-word:focus-visible{outline:3px solid #fff09d;outline-offset:3px}
+.cg-shell .cg-recap-word:focus-visible{outline:3px solid #f4b83e;outline-offset:3px}
 /* Short screens: the next-mission button comes before the recap. */
 @media(max-height:940px){
  .cg-shell .cg-complete .cg-recap{order:10}
@@ -100,3 +100,8 @@
 /* Shared game frame (components/learning/game). */
 .cg-shell .gf-bar{--gf-max:1024px}
 .cg-shell .cg-mission-tabs{max-width:760px;margin:0 auto 12px}
+/* World finale: the gold ribbon rides on the art's lower edge; lift the painted grove card above it. */
+.cg-shell .cg-complete:has(.game-finale) .gf-result-art{padding-bottom:40px}
+/* Wider screens: the painted grove is the tallest result art; a smaller copy keeps the
+ * title, stars and the (sticky) buttons of the result card on the first screen. */
+@media(min-width:641px){.cg-shell .cg-complete .gf-result-art>:not(.learning-motion){zoom:.76}}

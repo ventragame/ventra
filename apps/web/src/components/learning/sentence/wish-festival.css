@@ -188,5 +188,5 @@ linear-gradient(165deg,#242b52,#2d3d61 52%,#152c43);color:#fff9eb;font-family:in
 .wf-root .gf-bar{--gf-max:1500px}
 .wf-result{max-width:890px}
 .wf-result .gf-result-art{aspect-ratio:16/7;min-height:0}
-.wf-result .gf-result-art>img{height:100%;max-height:none}
+.wf-result .gf-result-art>img{height:100%;max-height:none;object-position:center 58%;scale:1.04}
 .wf-result .wf-summary{width:100%}

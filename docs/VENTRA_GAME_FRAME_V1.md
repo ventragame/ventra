@@ -115,4 +115,17 @@ Bu beş oyun da bölüm sonuna kadar oynandı. Bahçe oyunları masaüstünde ve
 - **Aile Köyü resmi:** kart, içinde boyanmış düğmeler ve sayaçlar bulunan bir referans maket bandını (`village-landscape-masthead.webp`) kırpıp gösteriyordu; tilki logonun üstüne biniyordu. Artık tilki tek başına, daha büyük, kartın ışık huzmeleri üstünde. Maket bantları sonuç kartında kullanılmaz.
 - **Sayı Vadisi resmi:** kupa madalyası resmin sol üst köşesine sıkışmış ve kesilmişti; resim ince bir şeritti. Şimdi vadi resmi bandı dolduruyor ve kupa portalın tam ortasında.
 - **Sayı Vadisi hata notları:** "Soru oluşturulamadı" ve kayıt hatası notları da gündüz renginde (koyu kırmızı kutu / açık sarı yazı kalktı).
-- **Görülmeyen:** bahçe oyunlarının en son görevlerindeki `GameFinale` (bütün dünyanın bitişi) bu turda açılmadı. Gerçek cihaz ve çocukla deneme yapılmadı.
+- **Görülmeyen:** bahçe oyunlarının en son görevlerindeki `GameFinale` (bütün dünyanın bitişi) bu turda açılmadı; aşağıdaki turda açıldı. Gerçek cihaz ve çocukla deneme yapılmadı.
+
+### Dünya finalleri (2026-12-06)
+
+Bir oyunun son bölümü bitince sonuç kartında çıkan `GameFinale` artık küçük bir not değil, kartın "büyük final" anı:
+- **Kurdele:** altın bir kurdele. İçinde çizilmiş bir madalya var (emoji değil; her cihazda aynı görünür), üstünde "Büyük final", altında dünyanın adı ve kısa açıklama. Kurdele kart gövdesinin en üstüne çıkar ve resmin alt kenarına biner (`order:-1`, eksi üst boşluk). Kurdeleden bir kez parıltı geçer.
+- **Altın kart:** finali olan kartın çerçevesi altına döner. Işık huzmeleri altın renkte, konfeti üç kez yağar. Resim biraz kısalır (en çok 250px), böylece düğmeler ekranda kalır.
+- **Hareketi azalt:** kurdele animasyonu, madalyanın sallanması, parıltı ve konfeti kapanır.
+- **Sayı Vadisi'ne final eklendi:** önceden hiç yoktu. Final yalnızca son sayı yolunun (Binlikler Zirvesi) son bölümü bittiğinde çıkar; diğer iki yolun da bitmiş olması gerekir. Böylece bütün vadi gerçekten bitmeden "tamamlandı" denmez.
+- **Uzun kartlarda düğmeler:** 641px ve üstü ekranlarda kartın sonu ekranın altında kalırsa düğme satırı ekranın alt kenarında krem bir bant üstünde durur, kaydırınca yerine oturur. Bunun için kart `overflow:clip` kullanır. Desteklemeyen eski tarayıcılar `hidden`'da kalır ve eski düzeni görür. Harf Korusu ve Tema Kasabası'nda kelime listesi düğmelerin altına indi (bahçe oyunlarında olduğu gibi).
+- **Temiz resimler:** Cümle Meydanı'nın sonuç kartları `sentence-plaza/v5` görev kapaklarını gösteriyordu. Bu kapaklarda boyanmış rozetler var (✓, ✦ ve bitmiş bir görevin finalinde bile asma kilit). Artık `scenes-v6` sahneleri kullanılıyor (çocuklar fenerleri izliyor, pazar, hareket parkı…). Sahnelerin ince boyalı çerçevesi hafif bir yakınlaştırmayla gizlendi. Ada sayfasının görev kartları bu kapakları 16:9 kırptığı için rozetler orada görünmüyor; dokunulmadı.
+- **Okunmayan satırlar:** Hayvan Çayırı ve Renk Korusu'nun "Bu görevin kelimeleri" başlığı koyu oldu. Renk Korusu'nda gri soru paneli kreme döndü; lacivert üstünde koyu yazılı "Hatırlama" çipi açık bir çipe döndü. Hayvan Çayırı'nın lacivert "Pekiştirme" çipi de aynı açık çipe döndü.
+- **Kurdele resmi örtmesin:** Aile Köyü'nün tilkisi, Hayvan Çayırı'nın "Başardın!" kartı ve Renk Korusu'nun koru kartı, finalde kurdelenin üstünde kalacak kadar yukarı alındı.
+- **Nasıl denetlendi:** ilerleme yalnızca son bölüm kalacak şekilde test profiline yazıldı, son bölüm gerçekten oynandı, final ekranı açıldı ve görüntülendi. 15 finalin hepsi masaüstünde (1440×900) görüldü; Lezzet Pazarı, Diyalog Limanı ve Fener Festivali telefonda da (390×844). Sayı Vadisi için test profili A2 / 5. sınıf yapıldı ve önceki yolların keşif geçmişi yazıldı. Gerçek cihaz ve çocukla deneme yapılmadı.

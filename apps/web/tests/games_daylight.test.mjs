@@ -86,3 +86,39 @@ test('Garden result cards: dark readable stats and recap headings, the card is t
   '\\.tp-scenery:has\\(\\+ \\.tp-workbench \\.gf-result\\)'])assert.match(garden,new RegExp(pair));
  assert.doesNotMatch(read('activities/NumberValleyAdventure.tsx'),/bg-rose-950|text-amber-100/,'error notes are daylight too');
 });
+
+test('World finale is a gold ribbon that crowns the result card',()=>{
+ const finale=read('GameFinale.tsx'),css=read('game-finale.css');
+ // a drawn medal (same on every device), never the platform emoji
+ assert.match(finale,/<span className="game-finale-medal" aria-hidden="true"><span className="game-finale-star">★<\/span><\/span>/);
+ assert.doesNotMatch(finale,/🏅/);
+ assert.match(finale,/<span className="game-finale-eyebrow">Büyük final<\/span>/);
+ // first thing in the card body, riding on the art's lower edge
+ assert.match(css,/\.gf-result-body>\.game-finale\.game-finale\{order:-1\}/);
+ assert.match(css,/\.gf-result-art\+\.gf-result-body>\.game-finale\.game-finale\{margin-top:calc\(/);
+ // the whole card turns gold, with a longer confetti shower; the art steps down so the buttons stay on screen
+ assert.match(css,/\.gf-result:has\(\.game-finale\)\{border-color:#ffe08a/);
+ assert.match(css,/\.gf-result:has\(\.game-finale\) \.gf-result-confetti i\{animation-iteration-count:3/);
+ assert.match(css,/\.gf-result:has\(\.game-finale\) \.gf-result-art>img\{max-height:min\(30vh,250px\)\}/);
+ assert.match(css,/\.game-finale\.game-finale::after\{display:none\}/,'no shine sweep for reduced motion');
+});
+
+test('Result cards keep their buttons reachable and show clean, readable art',()=>{
+ const frame=read('game/game-frame.css');
+ // clip, not hidden: the card is no scroll box, so the action row can stick to the screen's edge
+ assert.match(frame,/\.gf-result\{overflow:clip\}/);
+ assert.match(frame,/@media\(min-width:641px\)\{\n \.gf-result-actions\{position:sticky;bottom:0;/);
+ assert.match(read('word-recap.css'),/\.gf-result-body>\.word-recap\{order:10\}/);
+ // the v5 mission-card covers carry painted badges (✓, ✦, a padlock): never on a result card
+ for(const file of ['sentence/SentencePlazaAdventure.tsx','sentence/MovementMagicAdventure.tsx','sentence/WishFestivalAdventure.tsx','sentence/LanternFestivalAdventure.tsx']){
+  const code=read(file);
+  const results=[...code.matchAll(/<GameResult[^]*?art=\{([^]*?)\}\s*\n\s*kicker/g)].map(m=>m[1]).join('\n');
+  assert.ok(results.length>0,file+' result art found');
+  assert.doesNotMatch(results,/sentence-plaza\/v5\/mission/,file);
+ }
+ // recap headings and chips read on cream
+ assert.match(read('activities/animal-meadow-premium.css'),/\.am-recap-title\{[^}]*color:#5b7f6c\}/);
+ assert.match(read('activities/color-grove-premium.css'),/\.cg-recap-title\{[^}]*color:#5b7f6c\}/);
+ assert.match(read('activities/color-grove-premium.css'),/\.cg-review-chip\{[^}]*background:#e6f6ee;[^}]*color:#17604c/);
+ assert.match(read('activities/garden-games-day.css'),/body \.cg-shell \.cg-quiz-panel\{[^}]*background:rgba\(255,253,246,\.78\)/);
+});

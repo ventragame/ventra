@@ -42,6 +42,13 @@ const PLAZA_SKILL_LINE:Readonly<Record<typeof SENTENCE_PLAZA_MISSIONS[number]['s
  action:'Ne yapabildiklerini söyle',preference:'Ne istediğini söyle',transfer:'Hepsini birlikte kullan'
 };
 const EMPTY:SentencePlazaProgress={completedLevels:0,totalLevels:6,starsByLevel:{}};
+/** Result art: the painted mission scenes. The v5 mission-card covers carry painted
+ * badges (✓, ✦, a padlock), so they never sit on a result card. */
+const PLAZA_RESULT_SCENES:Readonly<Record<number,string>>={
+ 1:'/assets/sentence-plaza/scenes-v6/scene-1-colors.webp',
+ 2:'/assets/sentence-plaza/scenes-v6/scene-2-friends.webp',
+ 3:'/assets/sentence-plaza/scenes-v6/scene-3-locations.webp'
+};
 function sessionId(profileId:string,mission:PlazaMission):string{
  return `plaza:${profileId}:${mission}:${Date.now()}:${Math.random().toString(36).slice(2)}`;
 }
@@ -480,7 +487,7 @@ export function SentencePlazaAdventure({profileId,gradeLevel,englishLevel,onBack
      </section>
     </div>
    </>:screen==='reward'?<div role="status"><GameResult island="sentence" className="sp-result"
-     art={<><img src={`/assets/sentence-plaza/v5/mission-${mission}.webp`} alt="" decoding="async"/>
+     art={<><img src={PLAZA_RESULT_SCENES[mission]??PLAZA_RESULT_SCENES[1]} alt="" decoding="async"/>
       <LearningMotion variant="victory" trigger={'sentence-reward-'+mission}/></>}
      kicker={'Uyanan Meydan · Görev '+mission+' tamamlandı'} title="Şehir canlandı!"
      stars={{earned:completedStars}}

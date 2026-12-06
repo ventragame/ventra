@@ -158,6 +158,6 @@
 .mm-root .gf-bar{--gf-max:1490px}
 .mm-result{max-width:880px}
 .mm-result .gf-result-art{aspect-ratio:16/7;min-height:0}
-.mm-result .gf-result-art>img{height:100%;max-height:none}
+.mm-result .gf-result-art>img{height:100%;max-height:none;object-position:center 58%;scale:1.04}
 .mm-result .mm-learning-summary{width:100%}
 .mm-tools .gf-btn{flex:1 1 auto}

@@ -138,6 +138,8 @@ test('Every game closes its last chapter with the shared finale, only when the g
   'activities/TempleAdventure.tsx':/\{chamber==='crown'&&stage===5&&<GameFinale /,
   'activities/ColorGroveAdventure.tsx':/\{step === 3 && <GameFinale /,
   'activities/AnimalMeadowAdventure.tsx':/\{stage===5&&<GameFinale /,
+  // the whole valley: last chapter of the last path, every other path finished
+  'activities/NumberValleyAdventure.tsx':/\{stage===5&&band===NUMBER_BANDS\[NUMBER_BANDS\.length-1\]\.id&&\n\s+NUMBER_BANDS\.every\(path=>path\.id===band\|\|progress\.completedByBand\[path\.id\]>=CHAPTERS\.length\)&&\n\s+<GameFinale /,
   'sentence/LanternFestivalAdventure.tsx':/<GameFinale title="Cümle Meydanı tamamlandı!"/
  };
  for(const [file,pattern] of Object.entries(games)){

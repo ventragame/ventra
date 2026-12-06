@@ -17,3 +17,6 @@
 .word-recap-en{font-size:15px;font-weight:900}
 .word-recap-tr{font-size:12px;font-weight:700;color:#4e7f72}
 @media(prefers-reduced-motion:reduce){.word-recap-chip{transition:none}}
+/* In the shared result card the buttons come first, the recap below them (as in
+ * the garden games), so "Sonraki ders" is on the first screen. */
+.gf-result-body>.word-recap{order:10}

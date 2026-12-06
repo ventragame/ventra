@@ -373,7 +373,7 @@ export function WishFestivalAdventure({profileId,gradeLevel,englishLevel,history
      <button className="wf-primary gf-btn gf-btn--primary" type="button" onClick={begin}>✦ Dilekler Festivaline Gir</button>
     </aside></div>
    </>:screen==='reward'?<GameResult island="sentence" className="wf-result"
-    art={<img src="/assets/sentence-plaza/v5/mission-5.webp" alt="" decoding="async"/>}
+    art={<img src="/assets/sentence-plaza/scenes-v6/scene-5-market.webp" alt="" decoding="async"/>}
     kicker="Dilekler festivali tamamlandı · Profil kaydı" title="Festival senin İngilizcenle canlandı!"
     stars={{earned:stars}}
     message="Beğenilerini, isteklerini, kibar ricayı ve karşılaştırmaları kullanarak gerçek iletişim görevlerini tamamladın. Kayıtların kendi profiline eklendi."

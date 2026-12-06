@@ -168,7 +168,10 @@
 .lf-root .gf-bar{--gf-max:1490px}
 .lf-result{max-width:890px}
 .lf-result .gf-result-art{aspect-ratio:16/7;min-height:0}
-.lf-result .gf-result-art>img{height:100%;max-height:none}
+/* The festival scene itself (the v5 mission card carried a painted lantern button and padlock);
+ * a slight zoom hides the scene's thin painted frame, faces stay in view. */
+.lf-result .gf-result-art>img{height:100%;max-height:none;object-position:center 62%;scale:1.04}
+.lf-result:has(.game-finale) .gf-result-art{aspect-ratio:auto}
 .lf-result .lf-result-grid{width:100%}
 
 /* Phone layout (≤660px, see LanternFestivalStage): icon markers on the map,

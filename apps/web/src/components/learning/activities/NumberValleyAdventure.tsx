@@ -20,6 +20,7 @@ import {useAutoQuestionAdvance} from '@/lib/learning/useAutoQuestionAdvance';
 import {GardenHelp} from '../GardenHelp';
 import {LearningMotion} from '@/components/learning/motion/LearningMotion';
 import {GameTopBar,GameStepRail,GameResult} from '../game/GameFrame';
+import {GameFinale} from '../GameFinale';
 
 const CHAPTERS=[
   {icon:'💎',title:'Kristal Keşfi',caption:'Kayıp sayı kristallerini keşfet',
@@ -539,6 +540,10 @@ export function NumberValleyAdventure({profileId,englishLevel,gradeLevel=null,pr
              <span className="nv5-recap-number" aria-hidden="true">{value}</span>
              <span lang="en">{englishNumber(value)}</span></button>)}</div>
          </div>}
+         {/* The whole valley: the last chapter of the last path, every other path already finished. */}
+         {stage===5&&band===NUMBER_BANDS[NUMBER_BANDS.length-1].id&&
+          NUMBER_BANDS.every(path=>path.id===band||progress.completedByBand[path.id]>=CHAPTERS.length)&&
+          <GameFinale title="Sayı Vadisi tamamlandı!" detail="Üç sayı yolunun 15 bölümünün hepsini bitirdin."/>}
        </GameResult>}
     </main>
   </div>;

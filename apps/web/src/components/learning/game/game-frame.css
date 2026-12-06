@@ -152,6 +152,17 @@ button.gf-step:disabled{cursor:not-allowed}
  100%{opacity:0;transform:translate3d(var(--dx,18px),min(62vh,520px),0) rotate(540deg)}}
 .gf-result-confetti i:nth-child(odd){--dx:-22px}
 @keyframes gf-rays{to{rotate:360deg}}
+/* Long cards on wider screens (finale ribbon, stats, recaps): the buttons stay
+ * reachable. While the card's end is below the fold its action row rides on the
+ * screen's bottom edge on a cream band, then settles back in place. `clip` (not
+ * `hidden`) keeps the rounded corners without making the card a scroll box, so
+ * the row sticks to the page; older engines keep `hidden` and the old layout. */
+.gf-result{overflow:clip}
+@media(min-width:641px){
+ .gf-result-actions{position:sticky;bottom:0;z-index:5;box-sizing:content-box;
+  margin:-4px calc(-1 * clamp(18px,3vw,30px)) 0;padding:12px clamp(18px,3vw,30px) 12px;
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--ih-bg2) 30%,#fffdf8) 12px)}
+}
 
 /* ---------- motion ---------- */
 @keyframes gf-drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}

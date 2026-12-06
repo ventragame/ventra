@@ -384,7 +384,7 @@ export function MovementMagicAdventure({profileId,gradeLevel,englishLevel,histor
     </aside>
    </div>
   </>:phase==='reward'?<GameResult island="sentence" className="mm-result"
-   art={<img src="/assets/sentence-plaza/v5/mission-4.webp" alt="" decoding="async"/>}
+   art={<img src="/assets/sentence-plaza/scenes-v6/scene-4-movement.webp" alt="" decoding="async"/>}
    kicker="Dört bölüm · Gerçek profil kaydı" title="Hareket Büyüsü Tamamlandı!"
    stars={{earned:rewardStars}}
    message="Karakterleri doğru İngilizceyle yönlendirdin. Öğrenme kanıtların profiline kaydedildi; aynı görev tekrar oynandığında yeni cümleler ve sahne seçimleri seni bekliyor."

@@ -340,7 +340,7 @@ export function LanternFestivalAdventure({profileId,gradeLevel,englishLevel,hist
      <button type="button" className="lf-primary gf-btn gf-btn--primary" onClick={begin}>✦ Fener Festivaline Başla</button>
     </aside></div>
    </>:phase==='reward'?<GameResult island="sentence" className="lf-result"
-    art={<img src="/assets/sentence-plaza/v5/mission-6.webp" alt="" decoding="async"/>}
+    art={<img src="/assets/sentence-plaza/scenes-v6/scene-6-lanterns.webp" alt="" decoding="async"/>}
     kicker="Final mührü · Kayıtlı İngilizce başarısı" title="Fener Festivali Aydınlandı!"
     stars={{earned:stars}}
     message="Yeni denemelerde farklı renk, nesne, yer, karakter ve İngilizce ifadeleri keşfedebilirsin."

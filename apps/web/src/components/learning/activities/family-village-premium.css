@@ -144,5 +144,7 @@
  * painted mastheads carry mock-up buttons and counters, so they never sit here.) */
 .fv7-screen .fv3-celebrate .gf-result-art{min-height:190px}
 .fv5-screen.fv7-screen .fv3-celebrate .fv-guide-reward{width:clamp(150px,16vw,176px);height:clamp(150px,16vw,176px);margin:8px auto 0}
+/* the world finale ribbon rides on the art's edge: lift the fox above it */
+.fv5-screen.fv7-screen .fv3-celebrate:has(.game-finale) .fv-guide-reward{margin-bottom:40px}
 /* Phones: the feedback toast covers the place label while it shows. */
 @media(max-width:767px){.fv7-screen .fv5-scene:has(.fv7-toast) .fv3-place{visibility:hidden}}

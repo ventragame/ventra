@@ -98,7 +98,7 @@
    painted cover above the title, not over the result cards on a tall phone. */
 .sp-result{max-width:770px}
 .sp-result .gf-result-art{aspect-ratio:16/7;min-height:0}
-.sp-result .gf-result-art>img{height:100%;max-height:none}
+.sp-result .gf-result-art>img{height:100%;max-height:none;object-position:center 58%;scale:1.04}
 .sp-result .gf-result-art>.learning-motion{bottom:auto;height:100%}
 .sp-result .sp-lesson-grid{width:100%;margin:6px 0}
 @media(max-width:950px){.sp-layout,.sp-game-layout{grid-template-columns:1fr}
