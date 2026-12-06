@@ -150,3 +150,21 @@ Bir oyunun son bölümü bitince sonuç kartında çıkan `GameFinale` artık k�
 - **Nasıl denetlendi:** test profilinde ilerleme okuması tarayıcı içinde zorla başarısız yapıldı ya da 6 saniye geciktirildi. Altı bahçe oyununun hata ve yükleme durumları, Kelime Bahçesi'nden oyuna giriş hatası ve beş ada sayfasının hata durumu masaüstünde görüldü. Albüm masaüstünde ve telefonda, dört oyunun yardım paneli masaüstünde görüldü.
 - **Görülmeyen:** bildirim çipi (yalnızca bir bölge bitince çıkıyor), "Ventra bölümü yükleniyor" çipi (çok kısa). Bölge oyunlarının (Liman, Atölye, Akademi, Meydan, Hikâye) oyun içi hata durumları bu turda ayrıca açılmadı.
 - **Kullanılmayan eski bileşenler:** `ApplyActivity`, `MatchActivity`, `MiniQuestActivity`, `ListenActivity`, `ExploreActivity` ve `ExplorerCanvas` hâlâ koyu sınıflar içeriyor, ama hiçbir yerden içe aktarılmıyor; çocuk bunları görmez. Dokunulmadı.
+
+### Ekran boyutları: tablet ve yatay telefon (2026-12-06)
+
+- **Tablet:** dikey (768×1024) ve yatay (1024×768) tablette ana sayfa, Kelime Bahçesi, bir oyun, bir ada sayfası ve pasaport kontrol edildi. Taşma yok, yatay kaydırma yok, düzen doğru.
+- **Yatay telefon (844×390):** ekran yüksekliği yaklaşık 390px.
+  - **Çerçeve:** üst bar sabit kalmıyor, sayfayla birlikte kayıp gidiyor ve küçülüyor. Adım şeritleri ince çiplere dönüşüyor; alt yazılar gizli. Dokunma hedefleri en az 40px.
+  - **Eski yatay kurallar:** oyunların yatay telefon kuralları yalnızca 680–767px genişliğe kadar geçerliydi. Bugünün telefonları yatayda 844–932px geniş olduğu için hiç devreye girmiyorlardı. Sınır 950px'e çıkarıldı (11 kural).
+  - **Sahneler:** Lezzet Pazarı, Aile Köyü ve Keşif Tapınağı'nın boyalı sahne şeridi katlanıyor. Doğru/yanlış bildirimi ekranın üstünde bir çip olarak kalıyor. Liman sahnesi 200px, Akademi sahnesi 150px, Meydan sahnesi 190px'e iniyor. Soru resmi Lezzet Pazarı ve Aile Köyü'nde 96px, Renk Korusu'nda 104px.
+  - **Ölçüm:** ilk cevabın sayfadaki yeri her oyunda ölçüldü (önce → sonra):
+    - Hayvan Çayırı: 451 → 433
+    - Renk Korusu: 576 → 466
+    - Aile Köyü: 625 → 441
+    - Lezzet Pazarı: 416 → 376 (ilk ölçüm, çerçeve küçültüldükten sonra alınabildi)
+    - Liman: 669 → 464
+    - Keşif Tapınağı: ilk cevap artık ilk ekranda.
+    - Hikâyeyi Keşfet, Hikâye Dedektifi ve Harf Korusu zaten sığıyordu.
+  - **Hâlâ kalan:** çoğu oyunda cevaplar yatay telefonda hâlâ ilk ekranın biraz altında. Çocuk bir kez kaydırıyor; sonraki sorular aynı yerde çıkıyor. Tam çözüm her oyun için ayrı bir yatay düzen (solda sahne, sağda cevaplar); ayrı bir tasarım işi olarak bırakıldı.
+  - **Otomatik kaydırma kullanılmadı:** sayfayı kendiliğinden kaydırmak bilerek yapılmadı. Çerçeve kuralı "rail yalnızca yana kayar, sayfayı asla kaydırmaz".

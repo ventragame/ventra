@@ -40,7 +40,8 @@ test('Each game loads its daylight colour layer; the garden layer outranks layer
   assert.match(read('activities/'+game+'Adventure.tsx'),/^import '\.\/garden-games-day\.css';$/m,game);
  const garden=read('activities/garden-games-day.css');
  for(const rule of garden.split('}').map(r=>r.trim()).filter(r=>r&&!r.startsWith('/*')))
-  assert.ok(rule.replace(/\/\*[^]*?\*\//g,'').trim().startsWith('body '),'garden rule without body prefix: '+rule.slice(0,60));
+  // an @media wrapper (landscape phones) is fine; the selector inside still starts with `body `
+  assert.ok(rule.replace(/\/\*[^]*?\*\//g,'').trim().replace(/^@media[^{]*\{\s*/,'').startsWith('body '),'garden rule without body prefix: '+rule.slice(0,60));
  assert.match(read('sentence/sentence-plaza-day.css'),/^\.sp-overlay\.sp-v2\{/m);
 });
 
@@ -156,4 +157,20 @@ test('The child’s windows are daylight: profile hub, passport, sound settings,
  assert.match(comp('profile/parent-gate.css'),/\.pin-box\{[^}]*background:#fff;color:#17463b/);
  assert.match(comp('profile/profile-hub.css'),/\.ph-card\{[^}]*background:#ffffffcc/);
  assert.match(comp('profile/avatar-collection.css'),/color-mix\(in srgb,var\(--avatar-background\) 32%,#fffdf8\)/);
+});
+
+test('Landscape phones: the frame and the scenes give the question the screen',()=>{
+ const frame=read('game/game-frame.css');
+ assert.match(frame,/@media\(orientation:landscape\) and \(max-height:500px\)\{\n \.gf-bar\{position:relative\}/,'the bar scrolls away');
+ assert.match(frame,/\.gf-step\{min-height:40px;/,'slim rails, touch targets stay >= 40px');
+ // the games' own landscape layouts reach today's phones (844–932px wide), not only <= 767px ones
+ for(const f of fs.readdirSync(new URL('../src/components/learning/activities/',import.meta.url)).filter(f=>f.endsWith('.css'))){
+  const css=read('activities/'+f);
+  for(const q of css.matchAll(/@media\(([^{]*)\)\s*\{/g))
+   if(/orientation:landscape/.test(q[1])&&/max-height/.test(q[1]))
+    assert.doesNotMatch(q[1],/max-width:\s*[67][0-9]{2}px/,f+': '+q[1]);
+ }
+ const garden=read('activities/garden-games-day.css');
+ assert.match(garden,/body :is\(\.fm-screen \.fm7-toast,\.fv-screen \.fv7-toast,\.tp-screen \.tp8-toast\)\{position:fixed!important;/,'feedback stays when the strip folds');
+ assert.match(read('harbor/harbor-premium-scene.css'),/@media\(orientation:landscape\) and \(max-height:500px\)\{\.hp-scene\{height:200px\}\}/);
 });

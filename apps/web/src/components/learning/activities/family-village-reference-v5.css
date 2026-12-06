@@ -201,7 +201,7 @@
  .fv5-screen .fv5-heading-line h2{font-size:17px}
  .fv5-screen .fv5-answer-grid .fv-choice-english .fv-choice-label{font-size:12px}
 }
-@media(max-width:680px) and (max-height:530px) and (orientation:landscape){
+@media(max-width:950px) and (max-height:530px) and (orientation:landscape){
  .fv5-screen .fv5-scene{height:116px}
 }
 @media(prefers-reduced-motion:reduce){

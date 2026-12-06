@@ -149,7 +149,7 @@
  .cg-palette-label{font-size:12px}
  .cg-paint-drop{width:45px;height:45px}
 }
-@media(max-width:767px) and (max-height:530px) and (orientation:landscape){
+@media(max-width:950px) and (max-height:530px) and (orientation:landscape){
  .cg-world{min-height:310px}
  .cg-hero-plant{height:125px}
  .cg-hero-flower{width:84px;height:84px}

@@ -220,7 +220,7 @@
  .fv4-screen .fv3-scene{height:128px}
  .fv4-screen .fv3-prompt strong{font-size:14px}
 }
-@media(max-width:680px) and (max-height:530px) and (orientation:landscape){
+@media(max-width:950px) and (max-height:530px) and (orientation:landscape){
  .fv4-screen .fv3-scene{height:110px}
 }
 @media(prefers-reduced-motion:reduce){

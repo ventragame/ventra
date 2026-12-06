@@ -183,7 +183,7 @@
  .fv3-screen .fv3-prompt{padding:7px}
  .fv3-screen .fv3-prompt strong{font-size:12px}
 }
-@media(max-width:760px) and (max-height:530px) and (orientation:landscape){
+@media(max-width:950px) and (max-height:530px) and (orientation:landscape){
  .fv3-screen .fv3-scene{height:112px}
  .fv3-screen .fv3-grid-discover{grid-template-columns:repeat(4,minmax(0,1fr))}
  .fv3-screen .fv3-discovery{min-height:100px}

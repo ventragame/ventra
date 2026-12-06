@@ -69,3 +69,8 @@
 .sp-overlay.sp-v2 .sp-v2-mission .sp-mission-top span{background:#ffffffe0;border-color:#fff;color:var(--pd-ink)}
 
 .sp-overlay.sp-v2 :is(button,summary,a):focus-visible{outline:4px solid var(--pd-acc);outline-offset:3px}
+
+/* Landscape phones (2026-12-06): the painted mission scene is a band, not a page. */
+@media(orientation:landscape) and (max-height:500px){
+ .sp-overlay.sp-v2 :is(.sp-art,.sp-v2-art,.sp-v6-scene){height:190px;min-height:0;aspect-ratio:auto}
+}

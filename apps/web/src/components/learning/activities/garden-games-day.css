@@ -70,3 +70,22 @@ body :is(.fm-screen .fm-error,.fv-screen .fv-error,.tp-screen .tp-error){display
  background:#fff4f2;color:#7a2f35;font-size:15px;font-weight:800;line-height:1.4;text-align:center;box-shadow:0 10px 24px rgba(122,47,53,.1)}
 body :is(.fm-screen .fm-error,.fv-screen .fv-error,.tp-screen .tp-error) button{margin:0;text-decoration:none}
 body :is(.fm-screen .fm-loading,.fv-screen .fv-loading,.tp-screen .tp-loading){color:#4c7268;font-weight:850}
+
+/* Landscape phones (2026-12-06): the painted strip above Lezzet Pazarı, Aile Köyü and
+ * Keşif Tapınağı's questions folds away (the game's own art stays in the cards); its
+ * feedback toast stays, as a pill at the top of the screen. Hayvan Çayırı's and Sayı
+ * Vadisi's scenes get shorter so the answers are on the first screen. */
+@media(orientation:landscape) and (max-height:500px){
+ body .fm-screen .fm-scenery,body .fv-screen .fv-scene,body .tp-screen .tp-scenery{height:0!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;overflow:visible!important;background:none!important;box-shadow:none!important}
+ body .fm-screen .fm-scenery>:not(.fm7-toast),body .fv-screen .fv-scene>:not(.fv7-toast),body .tp-screen .tp-scenery>:not(.tp8-toast){display:none!important}
+ body :is(.fm-screen .fm7-toast,.fv-screen .fv7-toast,.tp-screen .tp8-toast){position:fixed!important;top:8px!important;left:50%!important;right:auto!important;
+  bottom:auto!important;z-index:60!important;translate:-50% 0;max-width:min(560px,86vw)}
+ body .am-shell .am-quest-area .am-scene{height:215px!important}
+ body .am-shell .am-quest-head{margin-bottom:2px}
+ body .nv-root .nv-landscape.nv5-landscape{min-height:0!important}
+}
+@media(orientation:landscape) and (max-height:500px){
+ body :is(.fm-screen .fm4-featured,.fv-screen .fv5-featured){min-height:0!important;height:96px!important}
+ body .cg-shell .cg4-focus{height:104px!important;min-height:0!important}
+}

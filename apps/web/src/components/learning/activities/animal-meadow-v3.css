@@ -136,7 +136,7 @@
  .am3-choices--discover .am3-portrait{height:66px;max-height:66px}
  .am3-stage{padding-left:5px;padding-right:5px}
 }
-@media(max-width:767px) and (orientation:landscape) and (max-height:520px){
+@media(max-width:950px) and (orientation:landscape) and (max-height:520px){
  .am3-stage{min-height:225px}
  .am3-focus{min-height:98px}
  .am3-focus-frame{height:96px;width:96px}

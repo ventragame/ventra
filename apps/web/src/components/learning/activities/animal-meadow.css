@@ -232,7 +232,7 @@
  .am-shell .am-mobile-animal:focus-visible{outline:3px solid #ffea91;outline-offset:3px}
  .am-shell .am-mobile-world[data-empty=true]{min-height:180px}
 }
-@media(max-width:767px) and (orientation:landscape) and (max-height:500px){
+@media(max-width:950px) and (orientation:landscape) and (max-height:500px){
  .am-main{max-width:830px}
  .am-intro{display:none}.am-story-guide{display:none}
  .am-mobile-world{min-height:270px}

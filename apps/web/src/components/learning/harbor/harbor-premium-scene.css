@@ -301,3 +301,7 @@
 .harbor-root .hp-replay{font-size:13px;min-height:44px}
 .harbor-root .harbor-talk-title span{font-size:13px}
 .harbor-root .gf-bar{--gf-max:1150px}
+
+/* Landscape phones (2026-12-06): a shorter harbor scene so Captain Leo's line and the
+ * answers share the first screen. */
+@media(orientation:landscape) and (max-height:500px){.hp-scene{height:200px}}

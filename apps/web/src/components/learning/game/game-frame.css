@@ -197,3 +197,24 @@ button.gf-step:disabled{cursor:not-allowed}
  .gf-bar-progress span,.gf-btn,.gf-step,.gf-back,.gf-tool{transition:none!important}
  .gf-steps{scroll-behavior:auto}
 }
+
+/* ---------- landscape phones (2026-12-06) ----------
+ * A phone on its side has ~390px of height: the bar stops being sticky (it scrolls
+ * away with the page) and shrinks, the step rails become slim chips, so the
+ * question and its answers get the screen. Touch targets stay >= 40px. */
+@media(orientation:landscape) and (max-height:500px){
+ .gf-bar{position:relative}
+ .gf-bar-inner{gap:8px;padding-top:5px;padding-bottom:5px}
+ .gf-back{min-width:40px;min-height:40px;padding:0 11px;border-radius:13px}
+ .gf-crest{width:34px;height:34px;border-radius:11px;font-size:17px}
+ .gf-identity small{display:none}
+ .gf-title{font-size:17px}
+ .gf-chip{min-height:32px;padding:0 10px;font-size:12px}
+ .gf-tool,.gf-tools .wg-game-help>summary,.gf-tools details>summary.gf-tool{width:40px;min-width:40px;height:40px;min-height:40px;border-radius:13px;font-size:17px}
+ .gf-steps{gap:6px;padding:2px 2px 4px}
+ .gf-step{min-height:40px;gap:7px;padding:3px 12px 3px 4px;font-size:13px}
+ .gf-step-mark{width:30px;height:30px;font-size:13px}
+ .gf-step-mark img{width:20px;height:20px}
+ .gf-step-copy small{display:none}
+ :where(:has(>.gf-bar)) :is(h1,h2,h3,[tabindex="-1"],section){scroll-margin-top:10px}
+}
