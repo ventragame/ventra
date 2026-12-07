@@ -194,3 +194,23 @@ test('Landscape phones split every game into two columns: what you look at left,
  // start buttons of the festival welcome panels stay in reach
  assert.match(css,/\.wf-root \.wf-panel:has\(\.wf-preview-stats\)>\.wf-primary\)\{position:sticky;bottom:0;/);
 });
+
+test('The parent panel (Aile Paneli, its report and the account window) is daylight too, with one gold way on',()=>{
+ const src=f=>fs.readFileSync(new URL('../src/'+f,import.meta.url),'utf8').replace(/\r\n/g,'\n');
+ const files=['app/progress/page.tsx','components/family/FamilyDashboard.tsx','components/profile/AdultAccountModal.tsx','components/profile/GateHistory.tsx'];
+ for(const f of files){
+  const s=src(f);
+  // no night surfaces, white-on-glass tints or pale-on-dark text survive
+  assert.doesNotMatch(s,/(?:bg|from|via|to)-\[#0[0-9a-f]{5}\]|bg-black\/|bg-white\/(?:5|10|\[\.0?[0-9]+\])b|text-(?:sky|slate)-(?:50|100|200|300)|text-white\/|text-amber-(?:50|100|200)b|bg-rose-950|border-white\/[0-9]/,f);
+ }
+ const page=src('app/progress/page.tsx');
+ assert.match(page,/bg-\[linear-gradient\(168deg,#d3efff_0%,#ddf6e6_48%,#fff4dc_100%\)\]/);
+ assert.match(page,/from-\[#ffd968\] to-\[#ffbd2e\] px-4 text-sm font-black text-\[#5b3300\][^"]*">🏝️ Oyuna Dön/);
+ const dash=src('components/family/FamilyDashboard.tsx');
+ assert.match(dash,/const nextIcon=report\.next\.kind==='review'\?'🔁'/);
+ assert.match(dash,/from-\[#ffd968\] to-\[#ffbd2e\] px-5 text-sm font-black text-\[#5b3300\]/,'"Oyuna Git" is the gold way on');
+ const modal=src('components/profile/AdultAccountModal.tsx');
+ assert.match(modal,/acct-panel[^"]*from-\[#fffdf8\][^"]*text-\[#17463b\]/);
+ // destructive buttons stay red with white text
+ for(const m of modal.matchAll(/bg-rose-600[^"]*"/g))assert.match(m[0],/text-white/);
+});

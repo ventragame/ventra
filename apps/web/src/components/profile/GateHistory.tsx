@@ -9,7 +9,7 @@ interface GateHistoryProps {
   hasPin: boolean;
 }
 
-const TONES = { ok: 'text-sky-50', info: 'text-sky-100/85', warn: 'text-amber-100' } as const;
+const TONES = { ok: 'text-[#17463b]', info: 'text-[#36594f]', warn: 'text-[#8a5200]' } as const;
 
 /** "Kapı geçmişi": when the parent area was opened, how, and failed tries.
  * Opens by itself when someone tried in the last 7 days. */
@@ -32,34 +32,34 @@ export const GateHistory: React.FC<GateHistoryProps> = ({ version, hasPin }) => 
     : 'Son 7 günde kayıt yok';
 
   return (
-    <div className="mt-4 rounded-2xl border border-white/12 bg-[#050b1d]/60">
+    <div className="mt-4 rounded-2xl border border-[#e3efe9] bg-white/75">
       <button type="button" aria-expanded={open} aria-controls="acct-gate-history" onClick={() => setOpen(value => !value)}
-        className="flex min-h-12 w-full items-center gap-3 rounded-2xl px-3 py-2 text-left hover:bg-white/5 focus-visible:outline focus-visible:outline-4 focus-visible:outline-lime-300">
+        className="flex min-h-12 w-full items-center gap-3 rounded-2xl px-3 py-2 text-left hover:bg-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#1b7d63]">
         <span aria-hidden="true" className="text-lg">🕒</span>
         <span className="min-w-0 flex-1">
           <strong className="block text-sm font-black">Kapı geçmişi</strong>
-          <span className="block text-xs text-sky-100/70">{summary}</span>
+          <span className="block text-xs text-[#4c7268]">{summary}</span>
         </span>
-        {week.wrong > 0 && <span className="shrink-0 rounded-full bg-amber-300/15 px-2.5 py-1 text-xs font-black text-amber-100">{week.wrong} yanlış</span>}
-        <span aria-hidden="true" className={'shrink-0 text-sky-100/70 transition-transform ' + (open ? 'rotate-180' : '')}>▾</span>
+        {week.wrong > 0 && <span className="shrink-0 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-black text-[#8a5200]">{week.wrong} yanlış</span>}
+        <span aria-hidden="true" className={'shrink-0 text-[#4c7268] transition-transform ' + (open ? 'rotate-180' : '')}>▾</span>
       </button>
-      <div id="acct-gate-history" hidden={!open} className="border-t border-white/10 px-3 pb-3 pt-2">
+      <div id="acct-gate-history" hidden={!open} className="border-t border-[#e3efe9] px-3 pb-3 pt-2">
         {items.length ? (
-          <ol aria-label="Son kayıtlar, en yenisi önce" className="divide-y divide-white/[0.06]">
+          <ol aria-label="Son kayıtlar, en yenisi önce" className="divide-y divide-[#e3efe9]">
             {items.map(item => (
               <li key={item.key} className="flex items-start gap-2.5 py-2">
                 <span aria-hidden="true" className="mt-0.5 text-base leading-none">{item.icon}</span>
                 <span className="min-w-0 flex-1">
                   <span className={'block text-sm font-bold ' + TONES[item.tone]}>{item.text}</span>
-                  <span className="block text-xs text-slate-400">{item.when}</span>
+                  <span className="block text-xs text-[#5d7a72]">{item.when}</span>
                 </span>
               </li>
             ))}
           </ol>
         ) : (
-          <p className="py-2 text-sm text-sky-100/70">Henüz kayıt yok.</p>
+          <p className="py-2 text-sm text-[#4c7268]">Henüz kayıt yok.</p>
         )}
-        <p className="mt-2 text-xs leading-relaxed text-sky-100/65">
+        <p className="mt-2 text-xs leading-relaxed text-[#4c7268]">
           {hasPin
             ? 'Tanımadığın yanlış denemeler görürsen PIN\'ini kimsenin görmediği bir yerde girdiğinden emin ol. '
             : 'Tanımadığın bir giriş görürsen bir çocuk soruyu çözmüş olabilir; PIN belirlersen yalnızca sen açarsın. '}

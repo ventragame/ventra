@@ -81,7 +81,7 @@ test('The panel is for adults: parent gate first, nothing about a child before i
  assert.match(page,/if\(!unlocked\)return;\n  loadProfiles\(\)/,'profiles are read only after the gate');
  assert.match(page,/window\.sessionStorage\.setItem\(GATE_KEY,String\(Date\.now\(\)\)\)/);
  const dashboard=src('components/family/FamilyDashboard.tsx');
- assert.match(dashboard,/<span lang="en" className="text-sm font-black text-amber-50">\{word\.en\}<\/span>/);
+ assert.match(dashboard,/<span lang="en" className="text-sm font-black text-\[#5b3300\]">\{word\.en\}<\/span>/);
  assert.match(dashboard,/Ses kaydı ya da çocuğun yazdığı metin saklanmaz\./);
 });
 
