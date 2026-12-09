@@ -23,6 +23,7 @@ import {GameFinale} from '../GameFinale';
 import {GameTopBar,GameResult} from '../game/GameFrame';
 import {IslandHome} from '../island/IslandHome';
 import {gradeLevelLabel} from '@/lib/learning/gradeLabel';
+import {cardArt} from '@/lib/learning/cardArt';
 
 type AcademyMicPhase='idle'|'preparing'|'listening'|'heard'|'processing';
 function academyMicPhase(status:SpeechCaptureStatus):AcademyMicPhase{
@@ -354,7 +355,7 @@ export function AcademyAdventure({profileId,englishLevel,gradeLevel,onBack,onSav
   guide={{src:'/assets/animals/painted/owl.webp',alt:'Bilge baykuş'}}
   chapterNoun="Durak" sectionTitle="Macera durakların"
   chapters={ACADEMY_ZONES.map(z=>({id:z.id,title:z.name,subtitle:z.subtitle,icon:z.icon,
-   art:z.art,artMobile:z.mobileArt,meta:'3 hikâye',
+   art:cardArt('academy',z.id).desktop,artMobile:cardArt('academy',z.id).mobile,meta:'3 hikâye',
    done:(levels[z.id]?.completedCount??0)>0,unlocked:z.id<=available,
    stars:levels[z.id]?.bestStars,resumable:Boolean(readAcademyCheckpoint(profileId,englishLevel,z.id))}))}
   onOpen={open} status={loading?'loading':loadFailed?'error':'ready'} busy={busy}

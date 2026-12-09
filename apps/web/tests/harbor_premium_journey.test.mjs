@@ -177,7 +177,7 @@ test('Five unique 3D WebP worlds include responsive mobile scenes with valid bit
  assert.equal(all.size,10);
  const ui=game('../src/components/learning/harbor/HarborSpeechAdventure.tsx');
  const stage=game('../src/components/learning/harbor/HarborSceneStage.tsx');
- assert.match(ui,/const quests=getHarborEpisodeQuests\(item\.id\);\s*const art=HARBOR_SCENE_ASSETS\[quests\[0\]\.place\];/);
+ assert.match(ui,/const quests=getHarborEpisodeQuests\(item\.id\);\s*const art=cardArt\('harbor',item\.id\);/,'episode cards show their own key art; the scenes stay in the game');
  assert.match(ui,/art:art\.desktop,artMobile:art\.mobile/);
  assert.match(stage,/sceneArt\.mobile/);
  assert.match(stage,/sceneArt\.desktop/);

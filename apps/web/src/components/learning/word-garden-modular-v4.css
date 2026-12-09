@@ -13,11 +13,7 @@
 .wg-modular-screen .wg-play-strip{min-height:123px;padding:16px 20px}
 .wg-modular-screen .wg-map-heading{padding:7px 13px 12px}
 .wg-modular-screen .wg-world-grid{gap:16px}
-/* World cards: see cards/adventure-card.css. The painted worlds carry a soft
-   white vignette, so the window crops slightly past it. */
-.wg-modular-screen .adv-art .wg-card-artwork{object-fit:cover;object-position:center;transform:scale(1.1)}
-.wg-modular-screen .adv-card:hover:not(:disabled) .adv-art .wg-card-artwork{transform:scale(1.16)}
-@media(prefers-reduced-motion:reduce){.wg-modular-screen .adv-card:hover:not(:disabled) .adv-art .wg-card-artwork{transform:scale(1.1)}}
+/* World cards: see cards/adventure-card.css and lib/learning/cardArt.ts. */
 @media(max-width:630px){
  .wg-modular-screen .wg-play-strip{min-height:140px;padding:12px}
  .wg-modular-screen .wg-map-stage{border-width:2px;border-radius:17px}

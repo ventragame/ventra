@@ -27,6 +27,7 @@ import './sentence-plaza-learning-v7.css';
 import './sentence-plaza-friends-v9.css';
 import './sentence-plaza-day.css';
 import {gradeLevelLabel} from '@/lib/learning/gradeLabel';
+import {cardArt} from '@/lib/learning/cardArt';
 import {IslandHome} from '../island/IslandHome';
 import {GameTopBar,GameStepRail,GameResult} from '../game/GameFrame';
 
@@ -345,7 +346,7 @@ export function SentencePlazaAdventure({profileId,gradeLevel,englishLevel,onBack
   guide={{src:'/assets/story-forest/premium/characters/dog_puppy.webp',alt:'Meydanın köpek dostu'}}
   chapterNoun="Görev" sectionTitle="Bir macera seç"
   chapters={SENTENCE_PLAZA_MISSIONS.map(item=>({id:item.id,title:item.title,subtitle:PLAZA_SKILL_LINE[item.skill],icon:item.icon,
-   art:`/assets/sentence-plaza/v5/mission-${item.id}.webp`,
+   art:cardArt('sentence',item.id).desktop,artMobile:cardArt('sentence',item.id).mobile,
    done:item.id<=progress.completedLevels,unlocked:item.id<=progress.completedLevels+1,
    stars:progress.starsByLevel[item.id]}))}
   onOpen={id=>openMission(id as PlazaMission)}

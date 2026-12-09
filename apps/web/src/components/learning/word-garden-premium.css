@@ -42,7 +42,7 @@
 .wg-district-section{margin-top:20px}
 .wg-section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 12px}
 .wg-world-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.wg-card-artwork{object-fit:cover;object-position:center 49%}
+.wg-card-artwork{object-fit:cover;object-position:center}
 .wg-tip-panel{margin:14px 0;border:1px solid #f4dfa79f;border-radius:20px;padding:17px;background:#153e4ef5;box-shadow:0 18px 37px #071e2ea3}
 .wg-tip-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}
 .wg-tip-heading h2{font-size:20px;font-weight:1000}

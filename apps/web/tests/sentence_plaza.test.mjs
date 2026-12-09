@@ -253,7 +253,7 @@ test('Plaza home uses the shared island home; lesson and play keep the plaza sce
  assert.match(map,/aria-label="Oyunun dört adımı"/);
  for(const word of ['Gör','Dinle','Kur','Canlandır'])assert.ok(map.includes(word));
  assert.match(map,/SENTENCE_PLAZA_MISSIONS\.map/);
- assert.match(map,/art:`\/assets\/sentence-plaza\/v5\/mission-\$\{item\.id\}\.webp`/);
+ assert.match(map,/art:cardArt\('sentence',item\.id\)\.desktop,artMobile:cardArt\('sentence',item\.id\)\.mobile/);
  // Sequential unlocking and stars come from saved progress, never invented.
  assert.match(map,/done:item\.id<=progress\.completedLevels,unlocked:item\.id<=progress\.completedLevels\+1/);
  assert.match(map,/stars:progress\.starsByLevel\[item\.id\]/);
@@ -268,21 +268,11 @@ test('Plaza home uses the shared island home; lesson and play keep the plaza sce
  assert.match(ui,/nextTimer\.current=setTimeout/);
 });
 
-test('V5 premium covers are 6 distinct real WebPs used as the plaza chapter cards',()=>{
- const read=p=>fs.readFileSync(new URL(p,import.meta.url),'utf8');
- const page=read('../src/components/learning/sentence/SentencePlazaAdventure.tsx');
- const base=new URL('../public/assets/sentence-plaza/v5/',import.meta.url);
- const hashes=new Set();
- for(let n=1;n<=6;n++){
-  const name='mission-'+n+'.webp';
-  const bytes=fs.readFileSync(new URL(name,base));
-  assert.equal(bytes.toString('ascii',0,4),'RIFF',name);
-  assert.equal(bytes.toString('ascii',8,12),'WEBP',name);
-  assert.ok(bytes.length>=60000&&bytes.length<=200000,name+' needs meaningful detail and optimized size');
-  hashes.add(bytes.toString('base64').slice(0,200));
- }
- assert.equal(hashes.size,6,'six worlds must have different images');
- assert.match(page,/art:`\/assets\/sentence-plaza\/v5\/mission-\$\{item\.id\}\.webp`/);
+test('Plaza chapter cards use the adventure-card art, never the old v5 covers with painted UI',()=>{
+ const page=fs.readFileSync(new URL('../src/components/learning/sentence/SentencePlazaAdventure.tsx',import.meta.url),'utf8');
+ assert.match(page,/art:cardArt\('sentence',item\.id\)\.desktop/);
+ assert.doesNotMatch(page,/sentence-plaza\/v5\//);
+ assert.ok(!fs.existsSync(new URL('../public/assets/sentence-plaza/v5/',import.meta.url)),'the v5 covers (painted badges) are deleted');
  assert.match(page,/saveSentencePlazaMission/);
 });
 

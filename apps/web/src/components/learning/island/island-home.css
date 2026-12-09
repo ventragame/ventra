@@ -215,9 +215,6 @@
  .ih-mote{display:none}
 }
 
-/* Story Forest's cards keep their live painted cast inside the shared card frame. */
-.adv-scene .sfh-card-art{position:absolute;inset:0;height:100%!important;min-height:0!important;width:100%}
-
 /* Compact greeting for island hubs that keep their own hero (Kelime Bahçesi). */
 .ih-greeting-pill{display:inline-flex;align-items:center;gap:7px;min-height:44px;max-width:260px;padding:0 14px 0 8px;border-radius:999px;cursor:pointer;
  border:1.5px solid #ffffff3d;background:#fffdf5;color:#1d3a36;font:inherit;font-size:13px;font-weight:850;box-shadow:0 6px 14px #0003;

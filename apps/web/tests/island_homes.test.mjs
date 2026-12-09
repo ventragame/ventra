@@ -136,15 +136,8 @@ test('The shared home is touch-friendly, keyboard-reachable and calm for reduced
 
 test('Writing Workshop chapters and guide are painted WebPs, not emoji cards',()=>{
  const ui=read('src/components/learning/writing/WritingWorkshopAdventure.tsx');
- assert.match(ui,/art:WRITING_ART\+'chapter-'\+ch\.id\+'\.webp'/);
- const hashes=new Set();
- for(let n=1;n<=5;n++){
-  const bytes=fs.readFileSync(path.join(web,'public/assets/writing-workshop/chapter-'+n+'.webp'));
-  assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');
-  assert.ok(bytes.length>25000&&bytes.length<180000,'chapter '+n+' size '+bytes.length);
-  hashes.add(bytes.subarray(0,400).toString('base64'));
- }
- assert.equal(hashes.size,5,'five different scenes');
+ assert.match(ui,/art:cardArt\('writing',ch\.id\)\.desktop,artMobile:cardArt\('writing',ch\.id\)\.mobile/);
+ assert.match(ui,/art=\{<img src=\{cardArt\('writing',chapter\)\.desktop\}/,'the result shows the same chapter picture');
  const guide=fs.readFileSync(path.join(web,'public/assets/characters/painted/writing-postcat.webp'));
  assert.equal(guide.toString('ascii',12,16),'VP8X');
  assert.ok((guide[20]&0x10)!==0,'guide has a transparent background');
@@ -179,4 +172,29 @@ test('Island chapter cards and Word Garden world cards share one premium adventu
  assert.doesNotMatch(ihCss,/\.ih-card-(?:badge|ribbon|icon|state|number)/);
  for(const f of ['word-garden-premium.css','word-garden-modular-v4.css','word-garden-hub-day.css'])
   assert.doesNotMatch(read('src/components/learning/'+f),/\.wg-card-(?:top|status|index|art-icon|body|meta|progress)|\.wg-card-featured|\.wg-card-disabled/,f+' has no old card skin');
+});
+
+test('Every game card shows its own composed key art: painted scene + the game cast, no text or painted UI',async()=>{
+ const {CARD_ART_IDS,cardArt}=await import('../src/lib/learning/cardArt.ts');
+ const owners={garden:'DistrictPreviewArt.tsx',sentence:'sentence/SentencePlazaAdventure.tsx',forest:'story/StoryForestHome.tsx',
+  harbor:'harbor/HarborSpeechAdventure.tsx',writing:'writing/WritingWorkshopAdventure.tsx',academy:'academy/AcademyAdventure.tsx'};
+ const seen=new Set();let count=0;
+ for(const [island,ids] of Object.entries(CARD_ART_IDS)){
+  assert.ok(read('src/components/learning/'+owners[island]).includes("cardArt('"+island+"'"),island+' cards use cardArt');
+  for(const id of ids){
+   const art=cardArt(island,id);
+   for(const [kind,url,min,max] of [['desktop',art.desktop,40000,260000],['mobile',art.mobile,15000,120000]]){
+    const bytes=fs.readFileSync(path.join(web,'public',url));
+    assert.equal(bytes.toString('ascii',0,4),'RIFF',url);assert.equal(bytes.toString('ascii',8,12),'WEBP',url);
+    assert.ok(bytes.length>=min&&bytes.length<=max,url+' size '+bytes.length);
+    const key=bytes.subarray(bytes.length-600).toString('base64');
+    assert.ok(!seen.has(key),url+' is not a copy of another card');seen.add(key);
+   }
+   count++;
+  }
+ }
+ assert.equal(count,31,'six worlds, six plaza missions, three forest games, five harbor, five writing, six academy stops');
+ // Academy stops no longer borrow other islands' pictures on their cards.
+ assert.doesNotMatch(read('src/components/learning/academy/AcademyAdventure.tsx'),/art:z\.art/);
+ assert.match(read('../../docs/VENTRA_CARD_ART_V1.md'),/stable-diffusion-xl-base-1\.0/,'provenance is recorded');
 });

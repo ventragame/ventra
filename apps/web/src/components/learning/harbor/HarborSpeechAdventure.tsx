@@ -6,7 +6,6 @@ import {getProgressRepository} from '@/lib/progress';
 import {soundService} from '@/lib/audio/SoundService';
 import {HARBOR_EPISODES,HARBOR_GAME_ID,matchesExpectedSpeech,type HarborLevel} from '@/lib/learning/harborDialogueEngine';
 import {getHarborEpisodeSteps,getHarborEpisodeQuests,harborChoiceOrder} from '@/lib/learning/harborMissionEngine';
-import {HARBOR_SCENE_ASSETS} from '@/lib/learning/harborSceneAssets';
 import {harborCoachHint,harborRetryMessage} from '@/lib/learning/harborGamePolish';
 import {HarborSceneStage,type HarborPropId} from './HarborSceneStage';
 import {HarborCaptainAvatar,type HarborCaptainMood} from './HarborCaptainAvatar';
@@ -24,6 +23,7 @@ import {GameFinale} from '../GameFinale';
 import {IslandHome} from '../island/IslandHome';
 import {GameTopBar,GameStepRail,GameResult} from '../game/GameFrame';
 import {gradeLevelLabel} from '@/lib/learning/gradeLabel';
+import {cardArt} from '@/lib/learning/cardArt';
 import {HARBOR_CAST_ART} from './HarborCaptainAvatar';
 
 type Props={profileId:string;englishLevel:HarborLevel;gradeLevel:number|null;onBack:()=>void;onSaved:()=>void};
@@ -489,7 +489,7 @@ export function HarborSpeechAdventure({profileId,englishLevel,gradeLevel,onBack,
   guide={{src:HARBOR_CAST_ART.leo,alt:'Kaptan Leo'}}
   chapters={HARBOR_EPISODES.map(item=>{
    const quests=getHarborEpisodeQuests(item.id);
-   const art=HARBOR_SCENE_ASSETS[quests[0].place];
+   const art=cardArt('harbor',item.id);
    return {id:item.id,title:item.title,subtitle:item.subtitle,icon:item.icon,
     art:art.desktop,artMobile:art.mobile,meta:quests.length+' görev',
     done:item.id<=completed,unlocked:item.id<=completed+1,resumable:Boolean(checkpointed[item.id])};

@@ -51,7 +51,7 @@ test('Cohesive V3 world artwork, rigged motion, and walkable meadow corridor sta
  const art=fs.readFileSync(new URL('../src/components/learning/world/GardenWorldArt.ts',import.meta.url),'utf8');
  const scene=fs.readFileSync(new URL('../src/components/learning/world/ExplorerScene.ts',import.meta.url),'utf8');
  const base=new URL('../public/assets/word-garden/modular-v4/',import.meta.url);
- for(const file of ['garden-ground.webp','animals.webp','colors.webp','numbers.webp','food.webp','family.webp','sanctuary.webp']){
+ for(const file of ['garden-ground.webp']){
   const bytes=fs.readFileSync(new URL(file,base));
   assert.equal(bytes.toString('ascii',0,4),'RIFF');
   assert.equal(bytes.toString('ascii',8,12),'WEBP');
@@ -85,8 +85,8 @@ test('V4 modular map uses the same six tiles as the game cards and paints true t
  assert.match(scene,/garden_district_'/);
  assert.match(scene,/goToObject\(object\.id\)/);
  assert.match(scene,/this\.reducedMotion/);
- assert.match(preview,/modular-v4/);
- assert.match(preview,/base\+'\.webp'/);
+ assert.match(preview,/cardArt\('garden',id\)/);
+ assert.match(preview,/srcSet=\{art\.mobile\}/);
  assert.doesNotMatch(preview,/premium-v2/);
 });
 

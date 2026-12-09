@@ -141,9 +141,10 @@ Ada ana sayfalarındaki bölüm kartları ile Kelime Bahçesi'nin "Altı büyül
   - **Sıradaki** (`current`): altın çerçeve, sahnede "SIRADAKİ" bayrağı ve yavaş bir parıltı, altın eylem düğmesi. Kelime Bahçesi'nde bu, sayfanın kendi önerisini (`featured`) izler; fareyle üzerine gelmek onu değiştirmez.
   - **Tamamlandı** (`done`): yeşil madalyon ve ✓, sahnede kazanılan yıldızlar, "↻ Tekrar oyna".
   - **Açık** (`open`): adanın renginde madalyon ve düğme.
-  - **Kilitli** (`locked`): sahne buzlu perdenin arkasında soluk görünür. Ortada kilit madalyonu ve neyin kilidi açacağı yazar ("Önce Görev 01"). Altta sessiz bir "🔒 Kilitli" satırı bulunur.
+  - **Kilitli** (`locked`): sahne buzlu perdenin arkasında soluk görünür. Resmin üst kısmında kilit madalyonu ve neyin kilidi açacağı yazar ("Önce Görev 01"); karakterler perdenin arkasında görünür kalır. Altta sessiz bir "🔒 Kilitli" satırı bulunur.
   - **Yükleniyor / Okunamadı** (`loading` / `unknown`): sahnede hafif bir parıltı dolaşır. Kilit çizilmez, "0/…" ilerleme ve %0 çubuk gösterilmez.
 - **Renk:** her ada kendi `--ih-accent` / `--ih-ring` renklerini `.ih-card.adv-card` üzerinden verir. Kelime Bahçesi dünyaları kendi tema rengini çerçeve rengi olarak kullanır; yazılar okunur koyu yeşilde kalır.
 - **Telefon (≤640 px):** tek sütun. Her kart yatay bir satırdır: resim solda (%40), metin ve düğme sağda. Madalyon 38 px olur.
 - **Erişilebilirlik:** kartların `aria-label` metinleri değişmedi. 12 px'ten küçük yazı yoktur. Azaltılmış hareket seçiliyse parıltı ve büyüme kapanır.
+- **Resimler (2026-12-09):** her kart kendi anahtar resmini gösterir: konusuna uygun boyalı bir sahne ve oyunun kendi karakterleri (`lib/learning/cardArt.ts`; kaynak, model ve tohumlar: [VENTRA_CARD_ART_V1.md](VENTRA_CARD_ART_V1.md)). Resimde yazı, rakam ya da çizilmiş arayüz yoktur.
 - **Kontrol:** 1440×900 ve 390×844 boyutlarında beş ada ve Kelime Bahçesi ekran görüntüsüyle görüldü. Taşma, bozuk resim ve 12 px altı yazı bulunmadı. Bu bir tarayıcı öykünmesidir, gerçek Android/iOS cihaz testi değildir.

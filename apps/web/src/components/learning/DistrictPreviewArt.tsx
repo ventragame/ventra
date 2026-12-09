@@ -1,11 +1,13 @@
 'use client';
 import React from 'react';
 import type {GardenDistrictId} from './world/gardenTheme';
+import {cardArt} from '@/lib/learning/cardArt';
 
 /**
- * Distinct, locally hosted storybook WebP illustrations, never a remote fetch.
- * Mobile chooses an independently optimized asset. Parent world cards expose
- * the full accessible name, progress and status; artwork is decorative.
+ * The world's adventure-card picture (lib/learning/cardArt.ts): a painted scene with the
+ * world's own cast, locally hosted, never a remote fetch. Phones get a square crop around the
+ * cast. Parent world cards expose the full accessible name, progress and status; artwork is
+ * decorative.
  */
 export function DistrictPreviewArt({id}:{id:GardenDistrictId}){
  const description=id==='animals'?'Hayvanlarla dolu çayır':
@@ -14,10 +16,10 @@ export function DistrictPreviewArt({id}:{id:GardenDistrictId}){
   id==='food'?'Meyve ve ekmek tezgâhlı pazar':
   id==='family'?'Renkli aile köyü':
   id==='sanctuary'?'Işıklı keşif tapınağı':'Kelime Bahçesi';
- const base='/assets/word-garden/modular-v4/'+id;
+ const art=cardArt('garden',id);
  return <picture className="wg-card-media" title={description}>
-  <source media="(max-width: 630px)" type="image/webp" srcSet={base+'.webp'}/>
-  <img className="wg-card-artwork" src={base+'.webp'} width={720} height={360}
+  <source media="(max-width: 640px)" type="image/webp" srcSet={art.mobile}/>
+  <img className="wg-card-artwork" src={art.desktop} width={1200} height={750}
    alt="" aria-hidden="true" loading="lazy" decoding="async"/>
  </picture>;
 }

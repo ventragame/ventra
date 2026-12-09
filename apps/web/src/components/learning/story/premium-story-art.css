@@ -26,7 +26,7 @@
 
 /* Overall book/forest presentation stays tactile, with a legible HUD
  * and no large text panels over the central illustrations. */
-.sj-root,.ss-root,.sfh-root{
+.sj-root,.ss-root{
   background:radial-gradient(circle at 50% 5%,#fff3b4 0%,#b9eed1 39%,#65a9a0 100%);
 }
 .sj-scene,.ss-screen{
@@ -85,14 +85,13 @@
   border:4px solid #fff5d8;box-shadow:0 8px 0 #bc925c79,0 17px 25px #214a537d;
 }
 .sj-path .sf-premium-scenery{object-fit:cover}
-.sj-episode,.ss-episode,.sfh-card{
+.sj-episode,.ss-episode{
   background:#fffaf2;
   border-color:#fff7dc;
   box-shadow:0 8px 0 #cfa66c45,0 18px 24px #1c60644d;
 }
-.sj-episode-art,.ss-episode-image,.sfh-card-art{background:#58a993}
-.sj-episode-art .sf-premium-scenery,.ss-episode-image .sf-premium-scenery,
-.sfh-card-art .sf-premium-scenery{width:100%;height:100%;object-fit:cover}
+.sj-episode-art,.ss-episode-image{background:#58a993}
+.sj-episode-art .sf-premium-scenery,.ss-episode-image .sf-premium-scenery{width:100%;height:100%;object-fit:cover}
 .sj-cover{
   background:#4fa399;border-color:#fff9e6;
   box-shadow:0 12px 0 #cfa76544,0 19px 29px #27615966;
@@ -104,15 +103,6 @@
 .sj-cover:after{
   background:linear-gradient(90deg,#082e3edc 0%,#175661b4 47%,#123d3c15 90%);
 }
-.sfh-hero-art{
-  inset:0;right:0;top:0;width:100%;height:100%;object-fit:cover;
-  object-position:center;filter:none;
-}
-.sfh-hero:before{
-  background:linear-gradient(90deg,#0b3d4cf5 0%,#1e6173c5 44%,#10554a13 90%);
-}
-.sfh-squirrel{left:55%;width:32%;height:62%;bottom:8%}
-.sfh-card-art .sf-premium-actor{object-fit:contain}
 .ss-card .sf-premium-actor,.ss-episode .sf-premium-actor{
   object-fit:contain;object-position:center bottom;
 }
@@ -137,7 +127,6 @@
   .sj-caption,.ss-narration{border-width:2px;border-radius:19px}
   .sj-speak,.ss-speak{border-width:2px}
   .sj-scene,.ss-screen{border-width:2px}
-  .sfh-squirrel{left:58%;width:33%;height:62%}
 }
 @media(max-width:360px){
  .sj-phase-discover .sj-hero,.sj-phase-friend .sj-hero{bottom:46%;height:29%}

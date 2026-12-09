@@ -19,9 +19,9 @@ import {GameFinale} from '../GameFinale';
 import {IslandHome} from '../island/IslandHome';
 import {GameTopBar,GameStepRail,GameResult} from '../game/GameFrame';
 import {gradeLevelLabel} from '@/lib/learning/gradeLabel';
+import {cardArt} from '@/lib/learning/cardArt';
 
 /** Painted chapter scenes and guide (provenance: docs/VENTRA_ISLAND_HOMES_V1.md). */
-const WRITING_ART='/assets/writing-workshop/';
 export const WRITING_GUIDE_ART='/assets/characters/painted/writing-postcat.webp';
 
 type Phase='map'|'playing'|'complete';
@@ -289,7 +289,7 @@ export function WritingWorkshopAdventure({profileId,englishLevel,gradeLevel,onBa
   tagline="Kelimeleri kur, cümleleri tamamla, kendi notlarını yaz."
   guide={{src:WRITING_GUIDE_ART,alt:'Postacı kedi'}}
   chapters={WORKSHOP_CHAPTERS.map(ch=>({id:ch.id,title:ch.title,subtitle:ch.subtitle,icon:ch.icon,
-   art:WRITING_ART+'chapter-'+ch.id+'.webp',meta:workshopTaskCount(gradeLevel)+' görev',
+   art:cardArt('writing',ch.id).desktop,artMobile:cardArt('writing',ch.id).mobile,meta:workshopTaskCount(gradeLevel)+' görev',
    done:ch.id<=completed,unlocked:ch.id<=completed+1,stars:starMap[ch.id],
    resumable:Boolean(readWorkshopCheckpoint(profileId,englishLevel,ch.id))}))}
   onOpen={enter} status={loading?'loading':loadFailed?'error':'ready'} busy={saving}
@@ -392,7 +392,7 @@ export function WritingWorkshopAdventure({profileId,englishLevel,gradeLevel,onBa
    </div>:<GameResult island="writing" className="writing-result" kicker="Bölüm tamamlandı"
     title={current.title+' Tamamlandı!'} stars={{earned:score?.stars??1}}
     message="Yazı atölyendeki yeni sayfayı tamamladın."
-    art={<img src={WRITING_ART+'chapter-'+chapter+'.webp'} alt="" decoding="async"/>}
+    art={<img src={cardArt('writing',chapter).desktop} alt="" decoding="async"/>}
     actions={<>
      {chapter<WORKSHOP_CHAPTERS.length&&<button type="button" className="gf-btn gf-btn--primary" onClick={()=>enter(chapter+1)}>
       Sonraki Bölüm →

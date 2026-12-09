@@ -25,7 +25,7 @@ test('all six illustrated games ship real local desktop and mobile WebP files',(
 });
 test('art is responsive and decorative without changing learning or accessibility',()=>{
  assert.match(source,/<picture/);
- assert.match(source,/media="\(max-width: 630px\)"/);
+ assert.match(source,/media="\(max-width: 640px\)"/);
  assert.match(source,/loading="lazy"/);
  assert.match(source,/decoding="async"/);
  assert.match(source,/aria-hidden="true"/);
@@ -44,21 +44,14 @@ test('art is responsive and decorative without changing learning or accessibilit
 });
 
 
-test('V4 card and interactive map reuse identical source illustrations',()=>{
+test('World cards use the adventure-card art; the interactive map keeps its own modular-v6 art',()=>{
  const scene=fs.readFileSync(path.resolve(here,'../src/components/learning/world/ExplorerScene.ts'),'utf8');
  const art=fs.readFileSync(path.resolve(here,'../src/components/learning/DistrictPreviewArt.tsx'),'utf8');
  assert.match(scene,/modular-v6\//);
- assert.match(art,/modular-v4\//);
+ assert.match(art,/cardArt\('garden',id\)/);
  const root4=path.resolve(here,'../public/assets/word-garden/modular-v4');
- const ids=['animals','colors','numbers','food','family','sanctuary'];
- for(const id of ids){
-   const file=path.join(root4,id+'.webp');
-   const bytes=fs.readFileSync(file);
-   assert.equal(bytes.toString('ascii',0,4),'RIFF');
-   assert.equal(bytes.toString('ascii',8,12),'WEBP');
-   assert.ok(bytes.length>20000&&bytes.length<150000);
-   assert.ok(!fs.existsSync(path.join(root4,id+'_mobile.webp')),'one shared hero asset per world');
- }
+ for(const id of ['animals','colors','numbers','food','family','sanctuary'])
+  assert.ok(!fs.existsSync(path.join(root4,id+'.webp')),'old '+id+' card (baked-in text, vignette) is deleted');
  const ground=fs.readFileSync(path.join(root4,'garden-ground.webp'));
  assert.equal(ground.toString('ascii',8,12),'WEBP');
  assert.ok(ground.length<500000);
@@ -87,5 +80,5 @@ test('V6 map has one backdrop and six genuine transparent world WebP files',()=>
  }
  assert.match(scene,/garden_ground_v6/);
  assert.match(scene,/modular-v6/);
- assert.match(source,/modular-v4/); // Preserve approved original covers in game grid.
+ assert.match(source,/cardArt\('garden',id\)/); // World cards use the adventure-card art.
 });
