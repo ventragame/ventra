@@ -1,0 +1,124 @@
+/* Adventure cards (2026-12-09): the island chapter cards (IslandHome) and the
+ * six Word Garden world cards share one premium card. The painted scene sits
+ * in a framed window, a big medallion with the game's icon rides on its lower
+ * edge, and each state has ONE clear look:
+ *   current  gold ring, "Sıradaki" flag, a sheen over the art, gold action
+ *   done     stars on the art, green medallion check, "Tekrar oyna"
+ *   open     the island's colour on the medallion and the action
+ *   locked   a frosted veil with a lock medallion that names what opens it
+ *   loading  a soft shimmer, never a lock and never zero progress
+ * Hosts set --adv-accent (readable text colour), --adv-ring (decorative world
+ * colour), --adv-ink, --adv-muted and --adv-card. */
+.adv-card{--adv-accent:#1b7d63;--adv-ring:#8fdcb9;--adv-ink:#17463b;--adv-muted:#557a6f;--adv-card:#fffdf8;
+ --adv-medal-ring:var(--adv-ring);
+ position:relative;display:flex;flex-direction:column;min-width:0;margin:0;padding:6px;text-align:left;cursor:pointer;
+ font:inherit;color:var(--adv-ink);border:0;border-radius:30px;
+ background:linear-gradient(180deg,#ffffff 0%,var(--adv-card) 55%,color-mix(in srgb,var(--adv-ring) 12%,var(--adv-card)) 100%);
+ box-shadow:0 0 0 1.5px color-mix(in srgb,var(--adv-ring) 38%,#ffffff),0 4px 0 color-mix(in srgb,var(--adv-ring) 34%,#e3ebe6),
+  0 16px 32px rgba(28,62,104,.14);
+ transition:transform .26s cubic-bezier(.2,.8,.2,1),box-shadow .26s;-webkit-tap-highlight-color:transparent}
+.adv-card:hover:not(:disabled){transform:translateY(-6px);
+ box-shadow:0 0 0 1.5px color-mix(in srgb,var(--adv-ring) 60%,#ffffff),0 6px 0 color-mix(in srgb,var(--adv-ring) 40%,#e3ebe6),
+  0 26px 44px rgba(28,62,104,.22)}
+.adv-card:active:not(:disabled){transform:translateY(-1px) scale(.99)}
+.adv-card:focus-visible{outline:4px solid var(--adv-accent);outline-offset:4px}
+.adv-card:disabled{cursor:not-allowed}
+
+/* the framed painting */
+.adv-art{position:relative;display:block;aspect-ratio:16/10;border-radius:24px;overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse at 50% 40%,#ffffff,color-mix(in srgb,var(--adv-ring) 32%,#eef6f2) 80%)}
+.adv-art picture,.adv-art .adv-scene{position:absolute;inset:0;display:block}
+.adv-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .3s}
+.adv-card:hover:not(:disabled) .adv-art img{transform:scale(1.06)}
+.adv-art::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;
+ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),inset 0 -46px 40px -34px rgba(18,40,64,.3)}
+
+/* current: a slow sheen crosses the painting */
+.adv-card[data-state="current"] .adv-art::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-110%);
+ animation:adv-sheen 4.2s ease-in-out 1.2s infinite}
+.adv-card[data-state="current"]{
+ box-shadow:0 0 0 3px #ffd25e,0 0 0 8px rgba(255,210,94,.28),0 5px 0 #f0b83c,0 20px 38px rgba(223,143,12,.24)}
+.adv-card[data-state="current"]:hover:not(:disabled){
+ box-shadow:0 0 0 3px #ffd25e,0 0 0 10px rgba(255,210,94,.3),0 7px 0 #f0b83c,0 28px 46px rgba(223,143,12,.3)}
+
+.adv-flag{position:absolute;z-index:2;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;
+ border-radius:999px;border:2px solid #fff3c2;background:linear-gradient(180deg,#ffe48a,#ffc23a);color:#5b3300;
+ font-size:12px;font-weight:1000;letter-spacing:.1em;box-shadow:0 4px 0 #e39b16,0 8px 16px rgba(120,70,0,.22)}
+.adv-flag::before{content:"▶";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff6d8;font-size:12px;letter-spacing:0}
+
+/* done: the stars the child earned, big and gold on the painting */
+.adv-stars{position:absolute;z-index:2;right:10px;top:10px;display:inline-flex;gap:1px;padding:5px 10px;border-radius:999px;
+ background:rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(18,40,64,.18);font-size:17px;line-height:1;color:#f5b21c;
+ text-shadow:0 1px 0 #b77400}
+.adv-stars i{font-style:normal;color:#d8dfdc;text-shadow:none}
+
+/* locked: frosted veil + what opens it */
+.adv-card[data-state="locked"] .adv-art img,.adv-card[data-state="locked"] .adv-scene{filter:grayscale(.55) saturate(.7) brightness(1.04) blur(1.2px)}
+.adv-lock{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+ background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.5))}
+.adv-lock-medal{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#fff;font-size:24px;
+ box-shadow:0 0 0 4px rgba(255,255,255,.6),0 8px 18px rgba(18,40,64,.22)}
+.adv-lock-text{padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--adv-ink);font-size:13px;font-weight:900;
+ box-shadow:0 3px 10px rgba(18,40,64,.14)}
+
+/* loading / unknown: never a lock, never a zero */
+.adv-card[data-state="loading"] .adv-art::before{content:"";position:absolute;inset:0;z-index:1;
+ background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-110%);
+ animation:adv-sheen 1.6s ease-in-out infinite}
+.adv-card:is([data-state="loading"],[data-state="unknown"]) .adv-art img{filter:saturate(.8) brightness(1.04)}
+
+/* body: medallion riding on the painting's edge, then title, line, action */
+.adv-body{display:flex;flex-direction:column;gap:3px;flex:1;padding:0 10px 10px}
+.adv-head{position:relative;z-index:3;display:flex;align-items:flex-end;gap:10px;margin-top:-27px}
+.adv-medal{position:relative;flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#fff;
+ font-size:26px;line-height:1;box-shadow:0 0 0 3.5px var(--adv-medal-ring),0 0 0 7px rgba(255,255,255,.9),0 8px 16px rgba(28,62,104,.2)}
+.adv-card[data-state="current"] .adv-medal{--adv-medal-ring:#ffc93d}
+.adv-card[data-state="done"] .adv-medal{--adv-medal-ring:#2fae74}
+.adv-card:is([data-state="locked"],[data-state="loading"],[data-state="unknown"]) .adv-medal{--adv-medal-ring:#cfd9d4}
+.adv-card[data-state="locked"] .adv-medal{filter:grayscale(.5);opacity:.85}
+.adv-medal-check{position:absolute;right:-5px;bottom:-3px;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;
+ border:2.5px solid #fff;background:#2fae74;color:#fff;font-size:12px;font-weight:1000}
+.adv-kicker{padding-bottom:5px;font-size:12px;font-weight:950;letter-spacing:.12em;color:var(--adv-accent)}
+.adv-card[data-state="locked"] .adv-kicker{color:var(--adv-muted)}
+.adv-title{display:block;margin-top:7px;font-size:clamp(17px,1.55vw,20px);font-weight:950;line-height:1.2;letter-spacing:-.01em;color:var(--adv-ink)}
+.adv-sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;font-weight:650;line-height:1.4;color:var(--adv-muted)}
+.adv-progress{display:block;height:10px;margin-top:8px;overflow:hidden;border-radius:999px;background:#e5ede9;box-shadow:inset 0 1px 2px rgba(18,40,64,.12)}
+.adv-progress>span{display:block;height:100%;border-radius:inherit;
+ background:linear-gradient(90deg,color-mix(in srgb,var(--adv-ring) 70%,#1b9e74),var(--adv-ring));transition:width .4s}
+.adv-card[data-state="done"] .adv-progress>span{background:linear-gradient(90deg,#4fc38a,#9be37b,#ffd35a)}
+.adv-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px}
+.adv-action{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 15px;border-radius:999px;white-space:nowrap;
+ font-size:14px;font-weight:900;color:var(--adv-accent);background:color-mix(in srgb,var(--adv-ring) 18%,#ffffff);
+ box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--adv-ring) 45%,#ffffff)}
+.adv-card[data-state="current"] .adv-action{color:#5b3300;background:linear-gradient(180deg,#ffd968,#ffbd2e);box-shadow:0 3px 0 #df8f0c,inset 0 1px 0 #fff3c2}
+.adv-card[data-state="done"] .adv-action{color:#17734d;background:#e8f7ef;box-shadow:inset 0 0 0 1.5px #bfe6d1}
+.adv-card:is([data-state="locked"],[data-state="loading"],[data-state="unknown"]) .adv-action{color:var(--adv-muted);background:transparent;box-shadow:none;padding:0}
+.adv-meta{flex:none;font-size:13px;font-weight:850;color:var(--adv-muted);font-variant-numeric:tabular-nums}
+
+@keyframes adv-sheen{0%{transform:translateX(-110%)}55%,100%{transform:translateX(110%)}}
+
+/* phones: one readable column, painting left */
+@media(max-width:640px){
+ .adv-card{flex-direction:row;padding:5px;border-radius:24px}
+ .adv-art{flex:0 0 40%;aspect-ratio:auto;min-height:132px;border-radius:19px}
+ .adv-body{padding:8px 8px 6px 12px;gap:2px}
+ .adv-head{margin-top:0;align-items:center;gap:8px}
+ .adv-medal{width:38px;height:38px;font-size:19px;box-shadow:0 0 0 3px var(--adv-medal-ring),0 4px 10px rgba(28,62,104,.18)}
+ .adv-medal-check{width:19px;height:19px;font-size:12px;right:-6px;bottom:-4px;border-width:2px}
+ .adv-kicker{padding:0}
+ .adv-title{margin-top:4px;font-size:17px}
+ .adv-sub{font-size:13px}
+ .adv-foot{padding-top:8px}
+ .adv-action{min-height:34px;padding:0 12px;font-size:13px}
+ .adv-flag{left:7px;top:7px;padding:4px 9px 4px 5px;font-size:12px;letter-spacing:.06em}
+ .adv-flag::before{width:17px;height:17px}
+ .adv-stars{right:7px;top:auto;bottom:7px;padding:4px 8px;font-size:14px}
+ .adv-lock-medal{width:42px;height:42px;font-size:19px}
+ .adv-lock-text{font-size:12px;padding:4px 9px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+ .adv-card,.adv-art img,.adv-progress>span{transition:none}
+ .adv-card[data-state="current"] .adv-art::before,.adv-card[data-state="loading"] .adv-art::before{display:none}
+ .adv-card:hover:not(:disabled),.adv-card:hover:not(:disabled) .adv-art img{transform:none}
+}

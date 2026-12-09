@@ -42,32 +42,7 @@
 .wg-district-section{margin-top:20px}
 .wg-section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 12px}
 .wg-world-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.wg-world-card{position:relative;display:block;min-width:0;padding:0;overflow:hidden;text-align:left;border-radius:22px;border:2px solid #e8f9d16e;color:#fffcec;background:#153e4e;box-shadow:0 8px 0 #082b3766,0 12px 28px #07182796;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;touch-action:manipulation}
-.wg-world-card:not(:disabled):hover,.wg-card-featured:not(:disabled){border-color:var(--wg-accent)}
-.wg-world-card:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 11px 0 #082b3766,0 18px 32px #0718279f}
-.wg-card-disabled{opacity:.64;cursor:not-allowed;filter:saturate(.65)}
-.wg-card-top{position:relative;overflow:hidden;height:150px;background:var(--wg-light)}
-.wg-card-media{display:block;width:100%;height:100%;overflow:hidden;background:#30676b}
-.wg-card-artwork{display:block;width:100%;height:100%;object-fit:cover;object-position:center 49%;
- filter:saturate(1.05) contrast(1.02);transition:transform .4s ease,filter .4s ease}
-.wg-world-card:not(:disabled):hover .wg-card-artwork{transform:scale(1.05);filter:saturate(1.12) contrast(1.02)}
-.wg-card-top::after{content:'';position:absolute;inset:43% 0 0;pointer-events:none;
- background:linear-gradient(180deg,transparent,#0b344b33 65%,#0b344b61);z-index:0}
-.wg-card-top>.wg-card-index,.wg-card-top>.wg-card-status,.wg-card-top>.wg-card-art-icon{z-index:1}
-.wg-card-index,.wg-card-status{position:absolute;top:9px;display:grid;place-items:center;min-height:29px;border:1px solid #fff7de;border-radius:10px;background:#153f4cd9;color:#fff9df;box-shadow:0 2px 7px #082f355b}
-.wg-card-index{left:10px;width:32px;font-size:12px;font-weight:1000}
-.wg-card-status{right:10px;min-width:33px;padding:3px 8px;font-size:17px;font-weight:1000}
-.wg-status-complete{background:#e3f8b9;color:#24614a}
-.wg-status-locked,.wg-status-error,.wg-status-loading{background:#293f54}
-.wg-card-art-icon{position:absolute;right:12px;bottom:5px;display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#fff7db,var(--wg-light));border:3px solid #fffbea;box-shadow:0 3px 12px #092f426c;font-size:25px}
-.wg-card-body{padding:10px 15px 13px}
-.wg-card-body h3{font-size:clamp(16px,2.1vw,21px);font-weight:1000;letter-spacing:-.03em;line-height:1.2}
-.wg-card-meta{display:flex;align-items:center;gap:9px;margin-top:9px}
-.wg-card-stars{color:#ffe2ad;font-size:12px;font-weight:1000}
-.wg-card-task{margin-left:auto;color:#deede2;font-size:13px;font-weight:900}
-.wg-card-action{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--wg-light);color:#16454b;font-size:14px;font-weight:1000}
-.wg-card-progress{height:6px;margin-top:9px;overflow:hidden;border-radius:99px;background:#072d3866}
-.wg-card-progress>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--wg-accent),#ffebaf);transition:width .3s}
+.wg-card-artwork{object-fit:cover;object-position:center 49%}
 .wg-tip-panel{margin:14px 0;border:1px solid #f4dfa79f;border-radius:20px;padding:17px;background:#153e4ef5;box-shadow:0 18px 37px #071e2ea3}
 .wg-tip-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}
 .wg-tip-heading h2{font-size:20px;font-weight:1000}
@@ -95,23 +70,14 @@
  .wg-strip-progress{min-width:0;flex:1;gap:6px}.wg-strip-track{width:60px;height:10px}.wg-strip-progress strong{font-size:12px}
  .wg-hero-primary{width:100%;min-height:47px;font-size:16px}
  .wg-main-map{padding:7px;border-radius:20px}.wg-map-heading{padding:5px 6px 9px}
- .wg-world-grid{gap:8px}.wg-card-top{height:135px}.wg-card-art-icon{width:36px;height:36px;font-size:19px;right:5px}
- .wg-card-body{padding:9px 10px 10px}.wg-card-body h3{font-size:15px}
- .wg-card-index{width:25px;min-height:25px;font-size:12px;left:5px;top:5px}
- .wg-card-status{font-size:13px;min-height:25px;min-width:26px;padding:2px 5px;right:5px;top:5px}
- .wg-card-stars,.wg-card-task{font-size:12px}.wg-card-meta{gap:5px;margin-top:7px}
- .wg-card-action{width:24px;height:24px;font-size:12px}.wg-tip-panel{padding:10px}
+ .wg-world-grid{grid-template-columns:1fr;gap:10px}.wg-tip-panel{padding:10px}
  .wg-tip-heading h2{font-size:17px}
 }
-@media(max-width:360px){.wg-hud-identity small{display:none}.wg-passport-label{display:none}.wg-card-top{height:100px}}
-@media(prefers-reduced-motion:reduce){.wg-world-card,.wg-card-progress>span,.wg-strip-track>span{transition:none}.wg-world-card:hover,.wg-hero-primary:hover{transform:none}.wg-sky-orb{filter:none}}
+@media(max-width:360px){.wg-hud-identity small{display:none}.wg-passport-label{display:none}}
+@media(prefers-reduced-motion:reduce){.wg-strip-track>span{transition:none}.wg-hero-primary:hover{transform:none}.wg-sky-orb{filter:none}}
 
-/* Keep full-color illustrations for locked worlds: the padlock conveys state.
-   Reduced motion disables optional hover zoom, preserving accessibility. */
-@media(prefers-reduced-motion:reduce){
- .wg-card-artwork{transition:none!important}
- .wg-world-card:not(:disabled):hover .wg-card-artwork{transform:none}
-}
+/* World cards draw through cards/adventure-card.css (its reduced-motion block
+   stops the hover zoom). */
 
 /* The hub title is the screen heading for assistive tech; it keeps the HUD look. */
 .wg-hud-heading{margin:0;font:inherit;line-height:inherit;color:inherit}

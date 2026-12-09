@@ -58,23 +58,8 @@
 .wg-modular-screen :is(.wg-alpha-start,.wg-theme-enter):not(:disabled):hover{filter:brightness(1.03);transform:translateY(-2px)}
 .wg-modular-screen :is(.wg-alpha-start,.wg-theme-enter):disabled{background:#f1f4f2;color:var(--wd-soft);border-color:#dfe7e3;box-shadow:none}
 
-/* six worlds */
-.wg-modular-screen .wg-world-card{border:2.5px solid #fff;background:var(--wd-card);color:var(--wd-ink);box-shadow:var(--wd-shadow)}
-.wg-modular-screen .wg-world-card:not(:disabled):hover{box-shadow:0 22px 40px rgba(28,72,84,.24)}
-.wg-modular-screen .wg-card-featured:not(:disabled){border-color:#ffd25e;box-shadow:0 0 0 4px rgba(255,210,94,.38),0 18px 36px rgba(223,143,12,.2)}
-.wg-modular-screen .wg-card-top{background:radial-gradient(ellipse at 50% 45%,#effcf3,#c9ecdc 80%)}
-.wg-modular-screen .wg-card-top::after{background:linear-gradient(180deg,transparent 64%,rgba(28,72,84,.12))}
-.wg-modular-screen :is(.wg-card-index,.wg-card-status){border:1.5px solid #fff;background:#ffffffe0;color:var(--wd-ink);box-shadow:0 3px 8px rgba(28,72,84,.18)}
-.wg-modular-screen .wg-status-complete{background:#2fae74;color:#fff}
-.wg-modular-screen :is(.wg-status-ready,.wg-status-continue){background:linear-gradient(145deg,#ffd978,#ffb14a);color:#5b3300}
-.wg-modular-screen .wg-card-body h3{color:var(--wd-ink)}
-.wg-modular-screen .wg-card-stars{color:#b97900}
-.wg-modular-screen .wg-card-task{color:var(--wd-soft)}
-.wg-modular-screen .wg-card-progress{background:#e2ebe6}
-.wg-modular-screen .wg-card-progress>span{background:linear-gradient(90deg,#5fd0a5,#9be37b,#ffd35a)}
-.wg-modular-screen .wg-world-card.wg-card-disabled{opacity:1}
-.wg-modular-screen .wg-card-disabled .wg-card-artwork{filter:saturate(.35) brightness(1.06)}
-.wg-modular-screen .wg-card-disabled .wg-card-body{opacity:.72}
+/* six worlds: cards/adventure-card.css (loaded just before this file) */
+.wg-modular-screen .wg-world-card{--adv-ink:var(--wd-ink)}
 
 /* map access, tips and notices */
 .wg-modular-screen .wg-map-explore{border:2.5px solid #fff;background:var(--wd-card);box-shadow:var(--wd-shadow)}

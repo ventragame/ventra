@@ -8,6 +8,7 @@ import {
 import {useIslandGreeting} from './IslandGreeting';
 import './island-palette.css';
 import './island-home.css';
+import '../cards/adventure-card.css';
 
 export interface IslandHomeChapter{
  id:number;
@@ -73,7 +74,7 @@ function Art({src,mobile,className}:{src:string;mobile?:string;className:string}
 
 function Stars({value}:{value:number}){
  const n=Math.max(0,Math.min(3,Math.round(value)));
- return <span className="ih-stars" aria-hidden="true">{'★'.repeat(n)}<i>{'★'.repeat(3-n)}</i></span>;
+ return <span className="adv-stars" aria-hidden="true">{'★'.repeat(n)}<i>{'★'.repeat(3-n)}</i></span>;
 }
 
 export function IslandHome(props:Props){
@@ -187,27 +188,35 @@ export function IslandHome(props:Props){
     </div>
     <div className="ih-grid" data-count={chapters.length}>
      {chapters.map((chapter,index)=>{
-      const state=ready?islandChapterState(chapter,plan):'locked';
-      const label=ready?islandChapterLabel(state,chapter.resumable):'Yükleniyor';
-      return <button key={chapter.id} type="button" className="ih-card" data-state={state}
+      // A pending or failed read is drawn as loading/unknown: never as a lock, never as zero.
+      const state=ready?islandChapterState(chapter,plan):status==='error'?'unknown':'loading';
+      const label=ready?islandChapterLabel(state as ReturnType<typeof islandChapterState>,chapter.resumable):status==='error'?'Okunamadı':'Yükleniyor';
+      const opensAfter=chapters[index-1];
+      return <button key={chapter.id} type="button" className="ih-card adv-card" data-state={state}
        style={{'--i':index} as React.CSSProperties}
        disabled={!ready||busy||!chapter.unlocked} onClick={()=>{soundService.unlockAudio();onOpen(chapter.id);}}
        aria-label={chapter.title+'. '+label+(chapter.done&&chapter.stars?', '+chapter.stars+' yıldız':'')}>
-       <span className="ih-card-art" aria-hidden="true">
+       <span className="adv-art" aria-hidden="true">
         {typeof chapter.art==='string'?
-         <Art src={chapter.art} mobile={chapter.artMobile} className="ih-card-picture"/>:
-         <span className="ih-card-scene">{chapter.art}</span>}
-        <span className="ih-card-icon">{chapter.icon}</span>
-        {state==='current'&&<span className="ih-card-ribbon">SIRADAKİ</span>}
-        <span className="ih-card-badge">{state==='done'?'✓':state==='locked'?'🔒':state==='current'?'▶':'✦'}</span>
+         <Art src={chapter.art} mobile={chapter.artMobile} className="adv-picture"/>:
+         <span className="adv-scene">{chapter.art}</span>}
+        {state==='current'&&<span className="adv-flag">SIRADAKİ</span>}
+        {state==='done'&&chapter.stars!==undefined&&<Stars value={chapter.stars}/>}
+        {state==='locked'&&<span className="adv-lock">
+         <span className="adv-lock-medal">🔒</span>
+         <span className="adv-lock-text">{opensAfter?'Önce '+chapterNoun+' '+pad(opensAfter.id):'Kilitli'}</span>
+        </span>}
        </span>
-       <span className="ih-card-body">
-        <span className="ih-card-number">{chapterNoun.toLocaleUpperCase('tr')} {pad(chapter.id)}</span>
-        <strong>{chapter.title}</strong>
-        <small>{chapter.subtitle}{chapter.meta?' · '+chapter.meta:''}</small>
-        <span className="ih-card-state">
-         <span>{state==='done'?'↻ ':state==='locked'?'🔒 ':state==='current'?'▶ ':''}{label}</span>
-         {chapter.done&&chapter.stars!==undefined&&<Stars value={chapter.stars}/>}
+       <span className="adv-body">
+        <span className="adv-head">
+         <span className="adv-medal" aria-hidden="true">{chapter.icon}{state==='done'&&<span className="adv-medal-check">✓</span>}</span>
+         <span className="adv-kicker">{chapterNoun.toLocaleUpperCase('tr')} {pad(chapter.id)}</span>
+        </span>
+        <strong className="adv-title">{chapter.title}</strong>
+        <small className="adv-sub">{chapter.subtitle}</small>
+        <span className="adv-foot">
+         <span className="adv-action">{state==='locked'?'🔒 Kilitli':(state==='done'?'↻ ':state==='current'||state==='open'?'▶ ':'')+label}</span>
+         {chapter.meta&&<span className="adv-meta">{chapter.meta}</span>}
         </span>
        </span>
       </button>;

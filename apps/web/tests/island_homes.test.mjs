@@ -93,7 +93,8 @@ test('Island progress is read, never assumed: pending or failed reads disable pl
  assert.match(home,/disabled=\{!ready\|\|busy\|\|!next\}/,'hero button waits for real progress');
  assert.match(home,/disabled=\{!ready\|\|busy\|\|!chapter\.unlocked\}/,'cards wait for real progress');
  assert.match(home,/ready\?progress\.done\+'\/'\+progress\.total:'…'/,'no fake 0/5 while loading');
- assert.match(home,/const state=ready\?islandChapterState\(chapter,plan\):'locked';/);
+ // A pending or failed read is never drawn as a lock (and never as zero).
+ assert.match(home,/const state=ready\?islandChapterState\(chapter,plan\):status==='error'\?'unknown':'loading';/);
 });
 
 test('The shared home is touch-friendly, keyboard-reachable and calm for reduced motion',()=>{
@@ -130,7 +131,7 @@ test('The shared home is touch-friendly, keyboard-reachable and calm for reduced
  assert.match(css,/\.ih-hero-copy\{[^}]*background:rgba\(255,253,246,\.95\)/,'the hero copy sits on a cream panel');
  assert.doesNotMatch(css,/font-size:(?:[0-9]|1[01])px/,'no text below 12 px');
  const garden=read('src/components/learning/WordGardenDistrictMap.tsx');
- assert.ok(garden.replace(/\r\n/g,'\n').includes("import './island/island-home.css';\nimport './word-garden-hub-day.css';"),'garden daylight layer loads last');
+ assert.ok(garden.replace(/\r\n/g,'\n').includes("import './island/island-home.css';\nimport './cards/adventure-card.css';\nimport './word-garden-hub-day.css';"),'garden daylight layer loads last');
 });
 
 test('Writing Workshop chapters and guide are painted WebPs, not emoji cards',()=>{
@@ -154,4 +155,28 @@ test('Section headings use Turkish vowel harmony for every chapter noun',()=>{
  assert.equal(turkishPlural('Görev'),'Görevler');
  assert.equal(turkishPlural('Oyun'),'Oyunlar');
  assert.equal(turkishPlural('Durak'),'Duraklar');
+});
+
+test('Island chapter cards and Word Garden world cards share one premium adventure card',()=>{
+ const css=read('src/components/learning/cards/adventure-card.css');
+ const home=read('src/components/learning/island/IslandHome.tsx');
+ const garden=read('src/components/learning/WordGardenDistrictMap.tsx');
+ const ihCss=read('src/components/learning/island/island-home.css');
+ for(const [name,src] of [['IslandHome',home],['WordGardenDistrictMap',garden]]){
+  assert.match(src,/import '\.\.?\/(?:\.\.\/)?cards\/adventure-card\.css';/,name+' loads the shared card');
+  for(const part of ['adv-card','adv-art','adv-medal','adv-kicker','adv-title','adv-foot','adv-action','adv-lock'])
+   assert.ok(src.includes(part),name+' draws '+part);
+ }
+ // One look per state; loading/unknown are never drawn as a lock or as zero progress.
+ for(const state of ['current','done','locked','loading','unknown'])assert.ok(css.includes('[data-state="'+state+'"]'),state+' has its own look');
+ assert.match(garden,/const known=state!=='loading'&&state!=='error';/);
+ assert.match(garden,/\{known&&<span className="adv-progress" role="progressbar"/,'no 0% bar while progress is unread');
+ assert.match(garden,/featured\.id===id\?'current':'open'/,'gold "Sıradaki" follows the real recommendation, not hover');
+ assert.doesNotMatch(css,/font-size:(?:[0-9]|1[01])px/,'no text below 12 px');
+ assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
+ assert.match(css,/@media\(max-width:640px\)\{\n \.adv-card\{flex-direction:row/,'phones get one readable row per card');
+ // The old per-surface card skins are gone instead of being out-specified.
+ assert.doesNotMatch(ihCss,/\.ih-card-(?:badge|ribbon|icon|state|number)/);
+ for(const f of ['word-garden-premium.css','word-garden-modular-v4.css','word-garden-hub-day.css'])
+  assert.doesNotMatch(read('src/components/learning/'+f),/\.wg-card-(?:top|status|index|art-icon|body|meta|progress)|\.wg-card-featured|\.wg-card-disabled/,f+' has no old card skin');
 });

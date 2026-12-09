@@ -15,6 +15,7 @@ import './word-garden-hub-v5.css';
 import {describeLearnerRoute} from '@/lib/learning/learningJourney';
 import {IslandGreetingPill} from './island/IslandGreeting';
 import './island/island-home.css';
+import './cards/adventure-card.css';
 import './word-garden-hub-day.css';
 import type {EnglishPlacement} from '@/lib/learning/gradeAwareLearningPolicy';
 
@@ -51,7 +52,6 @@ export const WordGardenDistrictMap:React.FC<WordGardenDistrictMapProps>=({
  starsByDistrict={},coinBalance=null,playerName,onOpenPassport,gradeLevel=null,englishLevel='Pre-A1',onBack
 })=>{
  const [notice,setNotice]=useState('');
- const [selected,setSelected]=useState<GardenDistrictId|null>(null);
  const [mapTips,setMapTips]=useState(false);
  const [mapExpanded,setMapExpanded]=useState(false);
  const route=useMemo(()=>describeLearnerRoute(gradeLevel,englishLevel),[gradeLevel,englishLevel]);
@@ -76,7 +76,6 @@ export const WordGardenDistrictMap:React.FC<WordGardenDistrictMapProps>=({
   all.find(p=>districtStatus(p)==='ready')??
   all.find(p=>districtStatus(p)==='complete')??all[0];
  const featuredState=districtStatus(featured);
- const focus=selected??featured.id;
  const enter=(obj:WorldObject)=>{
   const p=all.find(x=>x.id===obj.id);
   if(!p)return;
@@ -216,30 +215,40 @@ export const WordGardenDistrictMap:React.FC<WordGardenDistrictMapProps>=({
        const playable=state==='ready'||state==='continue'||state==='complete';
        const pct=districtPercent(p.completed,p.total);
        const obj=objects.find(x=>x.id===id);
+       // A pending or failed read is drawn as loading/unknown: never as a lock and never as 0/…
+       const known=state!=='loading'&&state!=='error';
+       const look=state==='complete'?'done':state==='locked'?'locked':state==='loading'?'loading':state==='error'?'unknown':
+        featured.id===id?'current':'open';
+       const action=state==='complete'?'↻ Tekrar oyna':state==='continue'?'▶ Devam et':state==='ready'?'▶ Oyna':
+        state==='loading'?'Yükleniyor…':state==='error'?'Okunamadı':'🔒 Kilitli';
        return <button type="button" key={id}
-        onClick={()=>{setSelected(id);if(obj)enter(obj);}}
-        onMouseEnter={()=>setSelected(id)} onFocus={()=>setSelected(id)}
-        disabled={!playable} data-return-focus={'view:'+id}
-        aria-label={`${theme.name}, ${p.completed}/${p.total} görev, ${districtStatusLabel(state)}`}
-        className={`wg-world-card wg-card-${id} ${focus===id?'wg-card-featured':''} ${!playable?'wg-card-disabled':''}`}
-        style={{'--wg-accent':theme.accent,'--wg-light':theme.light} as React.CSSProperties}>
-        <div className="wg-card-top"><DistrictPreviewArt id={id}/>
-         <span className="wg-card-index" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>
-         <span className={`wg-card-status wg-status-${state}`} aria-hidden="true">
-           {state==='locked'?'🔒':state==='complete'?'✓':state==='loading'?'⏳':state==='error'?'!':'▶'}</span>
-         <span className="wg-card-art-icon" aria-hidden="true">{theme.icon}</span>
-        </div>
-        <div className="wg-card-body">
-         <h3>{theme.name}</h3>
-         <div className="wg-card-meta">
-          <span className="wg-card-stars" aria-label={`${p.stars} yıldız`}>⭐ {p.stars}</span>
-          <span className="wg-card-task">{p.completed}/{p.total}</span>
-          <span className="wg-card-action" aria-hidden="true">{state==='complete'?'↻':playable?'▶':state==='loading'?'…':'🔒'}</span>
-         </div>
-         <div className="wg-card-progress" role="progressbar" aria-label={`${theme.name} görev ilerlemesi`}
+        onClick={()=>{if(obj)enter(obj);}}
+        disabled={!playable} data-return-focus={'view:'+id} data-state={look}
+        aria-label={`${theme.name}, ${known?`${p.completed}/${p.total} görev, `:''}${districtStatusLabel(state)}`}
+        className={`wg-world-card adv-card wg-card-${id}`}
+        style={{'--adv-ring':theme.accent} as React.CSSProperties}>
+        <span className="adv-art" aria-hidden="true"><DistrictPreviewArt id={id}/>
+         {look==='current'&&<span className="adv-flag">SIRADAKİ</span>}
+         {known&&p.stars>0&&<span className="adv-stars">★ {p.stars}</span>}
+         {state==='locked'&&<span className="adv-lock">
+          <span className="adv-lock-medal">🔒</span>
+          <span className="adv-lock-text">Önceki görevleri bitir</span>
+         </span>}
+        </span>
+        <span className="adv-body">
+         <span className="adv-head">
+          <span className="adv-medal" aria-hidden="true">{theme.icon}{look==='done'&&<span className="adv-medal-check">✓</span>}</span>
+          <span className="adv-kicker">DÜNYA {String(index+1).padStart(2,'0')}</span>
+         </span>
+         <strong className="adv-title">{theme.name}</strong>
+         {known&&<span className="adv-progress" role="progressbar" aria-label={`${theme.name} görev ilerlemesi`}
            aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-           <span style={{width:`${pct}%`}}/></div>
-        </div>
+           <span style={{width:`${pct}%`}}/></span>}
+         <span className="adv-foot">
+          <span className="adv-action">{action}</span>
+          {known&&<span className="adv-meta">{p.completed}/{p.total} görev</span>}
+         </span>
+        </span>
        </button>;
       })}
      </div>

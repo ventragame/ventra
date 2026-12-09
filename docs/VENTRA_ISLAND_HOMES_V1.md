@@ -20,7 +20,7 @@ Altı adanın ana sayfası altı ayrı ürün gibi görünüyordu. Her adada şu
 |---|---|
 | Üst bar | ← Adalar (44 px), ada arması, üst başlık, ada adı, seviye ve yıldız çipleri. Güvenli alan (çentik) payı içerir. |
 | Kahraman kartı | Adanın boyalı sahnesi, rehber karakter, İngilizce karşılama balonu, sıradaki bölümün adı, ilerleme çubuğu ve tek büyük buton (Başla / Devam Et / Tekrar Oyna). |
-| Bölüm kartları | Aynı ölçü ve aynı dört durum: tamamlandı ✓ · sıradaki ▶ (+"SIRADAKİ" şeridi) · açık ✦ · kilitli 🔒. Kart metinleri her adada aynı: "Tekrar oyna", "Şimdi oyna", "Kaldığın yerden", "Oyna", "Önceki bölümü bitir". |
+| Bölüm kartları | Ortak macera kartı (`components/learning/cards/adventure-card.css`, 2026-12-09). Aynı ölçü ve aynı dört durum: tamamlandı ✓ · sıradaki ▶ (+"SIRADAKİ" bayrağı) · açık · kilitli 🔒. İlerleme okunurken "Yükleniyor", okunamazsa "Okunamadı" görünür; ikisi de kilit gibi çizilmez. Kart metinleri her adada aynı: "Tekrar oyna", "Şimdi oyna", "Kaldığın yerden", "Oyna", "Önceki bölümü bitir". |
 | Yükleme ve hata | Okuma bitene kadar butonlar kapalıdır ve sayılar "…" olarak görünür; hiçbir zaman sahte 0/5 gösterilmez. Hata olursa uyarı ve "↻ Tekrar dene" çıkar (P2 kuralı). |
 | Telefon (≤640 px) | Önce görsel, altında metin ve tam genişlikte buton. Kartlar tek sütunda yatay düzende: görsel solda, metin sağda. |
 
@@ -131,3 +131,19 @@ Paletler `island-palette.css` içinde `.ih-root[data-island=…]` olarak durur. 
   - önerilen macerada kapak resminin üstünde krem panel ve altın "Oyna";
   - "Keşfet" düğmeleri açık altın.
 - **Oyunlar da gündüzde (2026-12-06, ikinci adım):** bkz. [VENTRA_GAME_FRAME_V1.md](VENTRA_GAME_FRAME_V1.md) "Gündüz" bölümü.
+
+## Macera kartları (2026-12-09)
+
+Ada ana sayfalarındaki bölüm kartları ile Kelime Bahçesi'nin "Altı büyülü dünya" kartları artık tek bir kart tasarımını paylaşıyor: `components/learning/cards/adventure-card.css` (`.adv-card`). Eski kart görünümleri (`.ih-card-*` rozet/şerit kuralları, `.wg-card-*` koyu kart kuralları) üzerine yazılmadı, silindi.
+
+- **Yapı:** boyalı sahne yuvarlak köşeli bir pencerede durur. Oyunun simgesi, pencerenin alt kenarına oturan büyük beyaz bir madalyonda yer alır. Altında "BÖLÜM 01" / "DÜNYA 01" başlığı, oyunun adı, kısa açıklaması ve hap biçimli eylem düğmesi gelir. Kelime Bahçesi kartlarında bir de ilerleme çubuğu ve "n/N görev" bulunur.
+- **Durumlar** (`data-state`):
+  - **Sıradaki** (`current`): altın çerçeve, sahnede "SIRADAKİ" bayrağı ve yavaş bir parıltı, altın eylem düğmesi. Kelime Bahçesi'nde bu, sayfanın kendi önerisini (`featured`) izler; fareyle üzerine gelmek onu değiştirmez.
+  - **Tamamlandı** (`done`): yeşil madalyon ve ✓, sahnede kazanılan yıldızlar, "↻ Tekrar oyna".
+  - **Açık** (`open`): adanın renginde madalyon ve düğme.
+  - **Kilitli** (`locked`): sahne buzlu perdenin arkasında soluk görünür. Ortada kilit madalyonu ve neyin kilidi açacağı yazar ("Önce Görev 01"). Altta sessiz bir "🔒 Kilitli" satırı bulunur.
+  - **Yükleniyor / Okunamadı** (`loading` / `unknown`): sahnede hafif bir parıltı dolaşır. Kilit çizilmez, "0/…" ilerleme ve %0 çubuk gösterilmez.
+- **Renk:** her ada kendi `--ih-accent` / `--ih-ring` renklerini `.ih-card.adv-card` üzerinden verir. Kelime Bahçesi dünyaları kendi tema rengini çerçeve rengi olarak kullanır; yazılar okunur koyu yeşilde kalır.
+- **Telefon (≤640 px):** tek sütun. Her kart yatay bir satırdır: resim solda (%40), metin ve düğme sağda. Madalyon 38 px olur.
+- **Erişilebilirlik:** kartların `aria-label` metinleri değişmedi. 12 px'ten küçük yazı yoktur. Azaltılmış hareket seçiliyse parıltı ve büyüme kapanır.
+- **Kontrol:** 1440×900 ve 390×844 boyutlarında beş ada ve Kelime Bahçesi ekran görüntüsüyle görüldü. Taşma, bozuk resim ve 12 px altı yazı bulunmadı. Bu bir tarayıcı öykünmesidir, gerçek Android/iOS cihaz testi değildir.

@@ -126,47 +126,12 @@
 .ih-section-head h2{margin:3px 0 0;font-size:clamp(21px,2.4vw,28px);font-weight:950;letter-spacing:-.01em}
 .ih-count{flex:none;padding:9px 14px;border-radius:999px;border:1.5px solid #fff;background:var(--ih-chip);font-size:13px;font-weight:900;box-shadow:var(--ih-shadow)}
 .ih-grid{--ih-cols:3;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,1.6vw,20px)}
-.ih-card{position:relative;display:flex;flex-direction:column;text-align:left;cursor:pointer;
- flex:0 1 calc((100% - (var(--ih-cols) - 1)*clamp(12px,1.6vw,20px))/var(--ih-cols));min-width:0;
- padding:0;border-radius:26px;overflow:hidden;border:2.5px solid #fff;background:var(--ih-card);color:var(--ih-card-ink);
- font:inherit;box-shadow:0 14px 30px rgba(28,62,104,.16);
- transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s,background .22s;
- animation:ih-rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.55s + var(--i)*.07s)}
-.ih-card:hover:not(:disabled){transform:translateY(-6px);background:var(--ih-card-hover);box-shadow:0 22px 40px rgba(28,62,104,.24);border-color:#fff}
-.ih-card:hover:not(:disabled) .ih-card-art img{transform:scale(1.07)}
-.ih-card:active:not(:disabled){transform:translateY(-1px) scale(.99)}
-.ih-card:focus-visible,.ih-cta:focus-visible,.ih-back:focus-visible,.ih-bubble-play:focus-visible,.ih-alert button:focus-visible{outline:4px solid var(--ih-accent);outline-offset:3px}
-.ih-card[data-state="current"]{border-color:#ffd25e;
- box-shadow:0 0 0 4px rgba(255,210,94,.38),0 18px 36px rgba(223,143,12,.22)}
-.ih-card:disabled{cursor:not-allowed}
-.ih-card-art{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:color-mix(in srgb,var(--ih-bg2) 80%,#000)}
-.ih-card-picture{position:absolute;inset:0;display:block}
-.ih-card-picture img{display:block;width:100%;height:100%}
-.ih-card-picture img{object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.ih-card-scene{position:absolute;inset:0;display:block}
-.ih-card-art::after{content:"";position:absolute;inset:auto 0 0;height:36%;background:linear-gradient(0deg,rgba(18,40,70,.22),transparent);pointer-events:none}
-.ih-card-icon{position:absolute;z-index:2;left:10px;top:10px;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;
- background:#ffffffe8;font-size:21px;box-shadow:0 4px 10px #0003}
-.ih-card-badge{position:absolute;z-index:2;right:10px;top:10px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;
- font-size:16px;font-weight:950;color:#fff;background:#00000052;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1.5px solid #ffffff70}
-.ih-card[data-state="done"] .ih-card-badge{background:#2fae74;border-color:#c9ffe2}
-.ih-card[data-state="current"] .ih-card-badge{background:linear-gradient(145deg,#ffd978,#ff9e5e);color:#3b2410;border-color:#fff3c4;animation:ih-pulse 2s ease-in-out infinite}
-.ih-card-ribbon{position:absolute;z-index:2;left:58px;top:15px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:1000;letter-spacing:.1em;
- color:#3b2410;background:linear-gradient(90deg,#ffe49a,#ffc16e);box-shadow:0 3px 8px #0003}
-.ih-card[data-state="locked"] .ih-card-art img,.ih-card[data-state="locked"] .ih-card-scene{filter:saturate(.3) brightness(1.06) contrast(.9)}
-.ih-card[data-state="locked"] .ih-card-icon{opacity:.75}
-.ih-card-body{display:flex;flex-direction:column;gap:3px;padding:13px 15px 15px;flex:1}
-.ih-card-number{font-size:12px;font-weight:950;letter-spacing:.12em;color:var(--ih-accent)}
-.ih-card-body strong{font-size:clamp(16px,1.5vw,19px);font-weight:950;line-height:1.2}
-.ih-card-body small{font-size:13px;font-weight:650;color:var(--ih-card-muted);line-height:1.35}
-.ih-card-state{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;font-size:13px;font-weight:900}
-.ih-card[data-state="current"] .ih-card-state>span:first-child{color:var(--ih-accent)}
-.ih-card[data-state="done"] .ih-card-state>span:first-child{color:#1f8a5b}
-.ih-card[data-state="current"] .ih-card-state>span:first-child{color:#b86a00}
-.ih-card[data-state="locked"] .ih-card-state{color:var(--ih-card-muted);font-weight:800}
-.ih-card[data-state="locked"] .ih-card-body{opacity:.72}
-.ih-stars{color:#f5b52a;letter-spacing:1px;font-size:15px;text-shadow:0 1px 0 #fff}
-.ih-stars i{font-style:normal;color:color-mix(in srgb,var(--ih-card-muted) 55%,transparent)}
+/* Chapter cards draw through the shared adventure card (../cards/adventure-card.css);
+ * here only the island palette, the grid width and the entrance. */
+.ih-card.adv-card{--adv-accent:var(--ih-accent);--adv-ring:var(--ih-ring);--adv-ink:var(--ih-card-ink);--adv-muted:var(--ih-card-muted);--adv-card:var(--ih-card);
+ flex:0 1 calc((100% - (var(--ih-cols) - 1)*clamp(12px,1.6vw,20px))/var(--ih-cols));
+ animation:ih-rise .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.55s + var(--i)*.07s)}
+.ih-cta:focus-visible,.ih-back:focus-visible,.ih-bubble-play:focus-visible,.ih-alert button:focus-visible{outline:4px solid var(--ih-accent);outline-offset:3px}
 
 /* island extras keep one look */
 .ih-panel{margin-top:18px;padding:16px 18px;border-radius:24px;border:2px solid #fff;background:var(--ih-card);color:var(--ih-card-ink);box-shadow:var(--ih-shadow)}
@@ -232,15 +197,7 @@
  .ih-bubble-text small{font-size:12px}
  .ih-section-head{margin-bottom:10px}
  .ih-grid{gap:10px}
- .ih-card{flex:1 1 100%;flex-direction:row;border-radius:20px;min-height:118px}
- .ih-card-art{flex:0 0 40%;aspect-ratio:auto;min-height:118px}
- .ih-card-icon{left:7px;top:7px;width:32px;height:32px;border-radius:11px;font-size:17px}
- .ih-card-badge{right:7px;top:auto;bottom:7px;width:30px;height:30px;font-size:13px}
- .ih-card-ribbon{left:7px;top:auto;bottom:9px;font-size:12px;padding:3px 8px}
- .ih-card-body{padding:11px 12px 11px;gap:2px}
- .ih-card-body strong{font-size:16px}
- .ih-card-body small{font-size:12px}
- .ih-card-state{padding-top:6px;font-size:12px}
+ .ih-card.adv-card{flex:1 1 100%}
 }
 @media(max-width:360px){
  .ih-identity small{display:none}
@@ -259,7 +216,7 @@
 }
 
 /* Story Forest's cards keep their live painted cast inside the shared card frame. */
-.ih-card-scene .sfh-card-art{position:absolute;inset:0;height:100%!important;min-height:0!important;width:100%}
+.adv-scene .sfh-card-art{position:absolute;inset:0;height:100%!important;min-height:0!important;width:100%}
 
 /* Compact greeting for island hubs that keep their own hero (Kelime Bahçesi). */
 .ih-greeting-pill{display:inline-flex;align-items:center;gap:7px;min-height:44px;max-width:260px;padding:0 14px 0 8px;border-radius:999px;cursor:pointer;
