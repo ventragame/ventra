@@ -83,8 +83,8 @@ jobs:
             node -e "const fs=require('node:fs');const a=JSON.parse(fs.readFileSync('/tmp/ventra-${guide}.json','utf8'));if(a.op!==420||a.layers.length<20||a.markers?.length!==7||a.assets?.length!==0)process.exit(1);console.log('HTTP character ${guide}: valid self-hosted animated vector');"
             curl -fsSI "http://127.0.0.1:3217/assets/characters/${guide}.svg" > /dev/null
           done
-          # Harbor speakers and Writing Workshop chapters are painted WebPs (docs/VENTRA_ISLAND_HOMES_V1.md).
-          for art in characters/painted/harbor-leo characters/painted/harbor-luna characters/painted/writing-postcat                      animals/painted/parrot animals/painted/turtle story-forest/premium/characters/fox_orange                      writing-workshop/chapter-1 writing-workshop/chapter-5; do
+          # Harbor speakers and every game card are painted WebPs (docs/VENTRA_ISLAND_HOMES_V1.md, docs/VENTRA_CARD_ART_V1.md).
+          for art in characters/painted/harbor-leo characters/painted/harbor-luna characters/painted/writing-postcat                      animals/painted/parrot animals/painted/turtle story-forest/premium/characters/fox_orange                      card-art/v1/writing-1 card-art/v1/garden-animals card-art/v1/harbor-1_m; do
             curl -fsS "http://127.0.0.1:3217/assets/${art}.webp" -o /tmp/ventra-art.webp
             node -e "const b=require('node:fs').readFileSync('/tmp/ventra-art.webp');if(b.toString('ascii',0,4)!=='RIFF'||b.toString('ascii',8,12)!=='WEBP'||b.length<12000)process.exit(1);console.log('HTTP painted art ${art}: '+b.length+' bytes');"
           done
