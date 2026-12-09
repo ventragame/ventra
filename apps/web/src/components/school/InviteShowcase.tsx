@@ -47,14 +47,14 @@ export function InviteShowcase({schoolName,className,brand,code,link,validUntil,
   else void ref.current?.requestFullscreen?.().catch(()=>{});
  };
  const parts=code.toUpperCase().split('-');
- return <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#020617]/90 p-3 backdrop-blur-sm sm:p-6"
+ return <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#cfe9f5]/80 p-3 backdrop-blur-md sm:p-6"
   style={{paddingTop:'max(12px,env(safe-area-inset-top))',paddingBottom:'max(12px,env(safe-area-inset-bottom))'}}>
   <div ref={ref} role="dialog" aria-modal="true" aria-labelledby="invite-show-title" aria-describedby="invite-show-help"
    className="relative flex max-h-full w-full max-w-3xl flex-col overflow-y-auto rounded-[2rem] bg-white text-slate-950 shadow-2xl outline-none">
    <div aria-hidden="true" className="h-3 shrink-0 rounded-t-[2rem]" style={{background:brand}}/>
    <div className="flex items-start justify-between gap-3 px-5 pt-4 sm:px-8 sm:pt-6">
     <div className="min-w-0">
-     <p className="text-xs font-black uppercase tracking-[.18em] text-slate-500">Ventra · Sınıf daveti</p>
+     <p className="text-xs font-black uppercase tracking-[.18em] text-[#5d7a72]">Ventra · Sınıf daveti</p>
      <h2 id="invite-show-title" className="mt-1 break-words text-2xl font-black leading-tight sm:text-4xl">{schoolName} · {className}</h2>
     </div>
     <div className="flex shrink-0 gap-2">
@@ -74,13 +74,13 @@ export function InviteShowcase({schoolName,className,brand,code,link,validUntil,
       {link?<>📱 Telefonunuzun kamerasıyla okutun, açılan sayfada veli hesabınızla giriş yapın ve çocuğunuzu onaylayın.</>:
        <>Ventra'da <strong>Okul Paneli → Veliyim</strong> bölümüne bu kodu yazın.</>}
      </p>
-     {link&&<p className="mt-4 text-sm font-bold text-slate-500">ya da Okul Paneli → Veliyim bölümüne bu kodu yazın:</p>}
+     {link&&<p className="mt-4 text-sm font-bold text-[#5d7a72]">ya da Okul Paneli → Veliyim bölümüne bu kodu yazın:</p>}
      <p className="sr-only">Davet kodu: {code}</p>
      <div aria-hidden="true" className="mt-2 flex flex-wrap gap-1.5 font-mono text-lg font-black tracking-wider sm:text-2xl">
       {parts.map((part,i)=><span key={i} className="rounded-lg bg-slate-100 px-2 py-1 text-slate-900">{part}</span>)}
      </div>
      {validUntil&&<p className="mt-4 text-sm font-bold text-slate-600">Son geçerlilik: {formatDay(validUntil)}</p>}
-     <p className="mt-3 text-xs leading-relaxed text-slate-500">Öğretmen yalnızca takma adı, sınıf düzeyini ve İngilizce görev özetini görür. Gerçek ad, ses ve yazılan metinler paylaşılmaz.</p>
+     <p className="mt-3 text-xs leading-relaxed text-[#5d7a72]">Öğretmen yalnızca takma adı, sınıf düzeyini ve İngilizce görev özetini görür. Gerçek ad, ses ve yazılan metinler paylaşılmaz.</p>
     </div>
    </div>
   </div>

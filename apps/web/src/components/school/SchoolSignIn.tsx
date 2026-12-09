@@ -53,13 +53,13 @@ export function SchoolSignIn({mode,inviteWaiting,onSignedIn}:{mode:'teacher'|'pa
 
  return <section aria-labelledby="school-signin" className={`${card} mx-auto max-w-md`}>
   <ol className="flex items-center gap-2 text-xs font-black" aria-label="Giriş adımları">
-   <li aria-current={!sent?'step':undefined} className={`rounded-full px-3 py-1 ${!sent?'bg-sky-300 text-slate-950':'bg-emerald-400/20 text-emerald-100'}`}>{sent?'✓':'1'} E-posta</li>
-   <li aria-hidden="true" className="h-px flex-1 bg-white/15"/>
-   <li aria-current={sent?'step':undefined} className={`rounded-full px-3 py-1 ${sent?'bg-sky-300 text-slate-950':'bg-white/10 text-sky-100/80'}`}>2 Kod</li>
+   <li aria-current={!sent?'step':undefined} className={`rounded-full px-3 py-1 ${!sent?'bg-[#1b7d63] text-white':'bg-emerald-50 text-[#14684f]'}`}>{sent?'✓':'1'} E-posta</li>
+   <li aria-hidden="true" className="h-px flex-1 bg-[#eef6f2]"/>
+   <li aria-current={sent?'step':undefined} className={`rounded-full px-3 py-1 ${sent?'bg-[#1b7d63] text-white':'bg-white text-[#4c7268]'}`}>2 Kod</li>
   </ol>
   <h2 id="school-signin" className="mt-4 text-xl font-black">{mode==='teacher'?'Öğretmen girişi':'Veli girişi'}</h2>
-  <p className="mt-2 text-sm leading-relaxed text-slate-300">Şifre yok: e-postanıza gelen kodla girersiniz. Hesabınız yoksa bu adresle açılır. Çocuktan e-posta istenmez.</p>
-  {inviteWaiting&&<p className="mt-3 rounded-xl border border-lime-300/40 bg-lime-300/10 p-3 text-sm font-bold leading-relaxed text-lime-50">🔗 Davet kodunuz hazır. Giriş yaptıktan sonra çocuğunuzu seçip onaylamanız yeterli.</p>}
+  <p className="mt-2 text-sm leading-relaxed text-[#4c7268]">Şifre yok: e-postanıza gelen kodla girersiniz. Hesabınız yoksa bu adresle açılır. Çocuktan e-posta istenmez.</p>
+  {inviteWaiting&&<p className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-bold leading-relaxed text-[#14684f]">🔗 Davet kodunuz hazır. Giriş yaptıktan sonra çocuğunuzu seçip onaylamanız yeterli.</p>}
   {!sent?<form onSubmit={send} className="mt-5">
    <label className="block text-sm font-bold">E-posta
     <input type="email" inputMode="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)}
@@ -67,7 +67,7 @@ export function SchoolSignIn({mode,inviteWaiting,onSignedIn}:{mode:'teacher'|'pa
    </label>
    <button disabled={busy||!email.trim()} className={`${primary} mt-5 w-full`}>{busy?'Gönderiliyor…':'Giriş Kodu Gönder'}</button>
   </form>:<form onSubmit={verify} className="mt-5">
-   <p className="text-sm leading-relaxed text-sky-100/85">Kod <strong className="break-all text-white">{email}</strong> adresine gitti.</p>
+   <p className="text-sm leading-relaxed text-[#4c7268]">Kod <strong className="break-all text-[#17463b]">{email}</strong> adresine gitti.</p>
    <label className="mt-4 block text-sm font-bold">E-postadaki giriş kodu
     <input inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={10} required value={code} autoFocus
      onChange={e=>setCode(cleanOtpCode(e.target.value))} placeholder="••••••"
@@ -81,6 +81,6 @@ export function SchoolSignIn({mode,inviteWaiting,onSignedIn}:{mode:'teacher'|'pa
    </div>
   </form>}
   {message&&<p role={message.tone==='error'?'alert':'status'}
-   className={`mt-4 rounded-xl border p-3 text-sm leading-relaxed ${message.tone==='error'?'border-rose-300/45 bg-rose-950/60':'border-lime-300/45 bg-emerald-950/60'}`}>{message.text}</p>}
+   className={`mt-4 rounded-xl border p-3 text-sm leading-relaxed ${message.tone==='error'?'border-rose-200 bg-rose-50':'border-emerald-200 bg-emerald-50'}`}>{message.text}</p>}
  </section>;
 }

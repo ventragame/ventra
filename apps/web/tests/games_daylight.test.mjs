@@ -214,3 +214,20 @@ test('The parent panel (Aile Paneli, its report and the account window) is dayli
  // destructive buttons stay red with white text
  for(const m of modal.matchAll(/bg-rose-600[^"]*"/g))assert.match(m[0],/text-white/);
 });
+
+test('The school portal (teacher, team and parent views) is daylight with one gold way on',()=>{
+ const src=f=>fs.readFileSync(new URL('../src/'+f,import.meta.url),'utf8').replace(/\r\n/g,'\n');
+ const files=['app/school/page.tsx',...fs.readdirSync(new URL('../src/components/school/',import.meta.url)).filter(f=>f.endsWith('.tsx')).map(f=>'components/school/'+f)];
+ for(const f of files){
+  const s=src(f);
+  assert.doesNotMatch(s,/(?:bg|from|via|to)-\[#0[0-9a-f]{5}\]|bg-black\/|bg-white\/(?:5|10|\[\.0?[0-9]+\])\b|text-(?:sky|slate)-(?:50|100|200|300)\b|text-(?:lime|violet)-|text-amber-(?:50|100|200)\b|bg-(?:rose|emerald|amber|sky)-950|border-white\/[0-9]/,f);
+ }
+ const ui=src('components/school/schoolUi.tsx');
+ assert.match(ui,/export const card='[^']*bg-\[#fffdf8\]/);
+ assert.match(ui,/export const primary='[^']*from-\[#ffd968\] to-\[#ffbd2e\][^']*text-\[#5b3300\]/);
+ assert.match(ui,/export const dangerButton='[^']*bg-rose-600[^']*text-white/);
+ const page=src('app/school/page.tsx');
+ assert.match(page,/bg-\[linear-gradient\(168deg,#d3efff_0%,#ddf6e6_48%,#fff4dc_100%\)\]/);
+ // the projected invite card stays a plain white sheet for classroom screens
+ assert.match(src('components/school/InviteShowcase.tsx'),/rounded-\[2rem\] bg-white text-slate-950/);
+});
