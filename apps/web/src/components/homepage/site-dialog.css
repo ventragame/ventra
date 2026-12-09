@@ -1,0 +1,6 @@
+/* Windows of the public site (SiteDialog.tsx): a soft rise on open. */
+.site-dialog-backdrop{animation:site-dialog-fade .2s ease-out both}
+.site-dialog{animation:site-dialog-rise .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes site-dialog-fade{from{opacity:0}to{opacity:1}}
+@keyframes site-dialog-rise{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.site-dialog-backdrop,.site-dialog{animation:none}}

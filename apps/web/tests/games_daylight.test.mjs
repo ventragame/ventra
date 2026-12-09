@@ -231,3 +231,25 @@ test('The school portal (teacher, team and parent views) is daylight with one go
  // the projected invite card stays a plain white sheet for classroom screens
  assert.match(src('components/school/InviteShowcase.tsx'),/rounded-\[2rem\] bg-white text-slate-950/);
 });
+
+test('The public site windows share one accessible frame in the site brand',()=>{
+ const src=f=>fs.readFileSync(new URL('../src/components/homepage/'+f,import.meta.url),'utf8').replace(/\r\n/g,'\n');
+ const frame=src('SiteDialog.tsx');
+ assert.match(frame,/role="dialog"/);assert.match(frame,/aria-modal="true"/);
+ assert.match(frame,/useDialogFocus\(ref, true\)/,'focus moves in, stays in and returns');
+ assert.match(frame,/event\.key === 'Escape'/);assert.match(frame,/event\.target === event\.currentTarget\) onClose\(\)/);
+ assert.match(frame,/aria-label="Kapat"[\s\S]*?h-11 w-11/,'44 px close button');
+ assert.doesNotMatch(frame,/bg-slate-900\/|bg-black\//,'no dark curtain over the light site');
+ for(const f of ['AuthModal.tsx','FaqModal.tsx','LifeComingSoonModal.tsx']){
+  const s=src(f);
+  assert.match(s,/<SiteDialog /,f);
+  assert.match(s,/titleId="site-[a-z]+-title"/,f);
+  assert.doesNotMatch(s,/className="[^"]*text-slate-[34]00[^"]*">\s*[^<{\s]/,f+': no faint body text');
+ }
+ const auth=src('AuthModal.tsx');
+ for(const href of ['/kids','/progress','/school'])assert.match(auth,new RegExp(`href="${href}"`));
+ const faq=src('FaqModal.tsx');
+ assert.match(faq,/aria-expanded=\{open\}/);
+ assert.match(faq,/Pre-A1, A1, A2/,'levels follow the product charter');
+ assert.doesNotMatch(faq,/CEFR A1 temel/);
+});

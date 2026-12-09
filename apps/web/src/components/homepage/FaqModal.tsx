@@ -1,105 +1,97 @@
 'use client';
 
 import React, { useState } from 'react';
-import { X, HelpCircle, ChevronDown } from 'lucide-react';
+import { HelpCircle, ChevronDown } from 'lucide-react';
+import { SiteDialog } from './SiteDialog';
 
 interface FaqModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
+const FAQS = [
+  {
+    q: 'Ventra Kids hangi yaş grubu için uygundur?',
+    a: 'Ventra Kids yaklaşık 7–12 yaş çocuklar için başlangıç İngilizcesi sunar. Oyunlar çocuğun sınıfına ve İngilizce düzeyine (Pre-A1, A1, A2) göre ayarlanır; sınıf ile düzey ayrı tutulur.'
+  },
+  {
+    q: 'Ventra Life nedir ve ne zaman yayına girecek?',
+    a: 'Ventra Life, 13 yaş ve üzeri gençler ile yetişkinlerin pratik İngilizce becerilerini geliştirmeyi amaçlayan, gerçek yaşam odaklı yeni ürünümüzdür. Şu anda geliştirme aşamasındadır ve çok yakında kullanıcılarımızla buluşacaktır.'
+  },
+  {
+    q: 'İnternet bağlantısı olmadan kullanılabilir mi?',
+    a: 'Evet. Ventra Kids ilerlemeyi cihazda saklar ve oyunlar çevrimdışı da oynanabilir. İsterseniz aile hesabıyla ilerlemeyi buluta yedekleyip başka bir cihazda sürdürebilirsiniz.'
+  },
+  {
+    q: 'Çocuğumun sesi ya da yazdıkları saklanıyor mu?',
+    a: 'Hayır. Ventra ses kaydı, konuşma dökümü ya da çocuğun yazdığı metni saklamaz. Yalnızca oyun sonuçları (yıldız, görev, doğru/yanlış) tutulur; çocuk gerçek adı yerine bir takma ad kullanır.'
+  },
+  {
+    q: 'Okulda öğretmenle birlikte kullanılabilir mi?',
+    a: 'Evet. Öğretmen Okul Paneli’nde sınıf kurar ve velilere bir davet gönderir; veli çocuğunu kendi hesabından onaylayarak bağlar. Öğretmen yalnızca takma adı ve İngilizce görev özetini görür.'
+  },
+  {
+    q: 'Uygulama içi reklam veya veri takibi var mı?',
+    a: 'Ventra çocuk deneyimi, dikkat dağıtmayan korumalı bir ortam hedefler; harici reklam gösterimleri veya üçüncü taraflara yönelik izinsiz veri paylaşımı barındırmaz.'
+  }
+];
+
+/** "Sıkça Sorulan Sorular": one answer open at a time, each a real disclosure button. */
 export function FaqModal({ isOpen, onClose }: FaqModalProps) {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   if (!isOpen) return null;
 
-  const faqs = [
-    {
-      q: 'Ventra Kids hangi yaş grubu için uygundur?',
-      a: 'Ventra Kids, 7–12 yaş aralığındaki çocuklar için CEFR A1 temel dil seviyesi hedefleri gözetilerek ve oyunlaştırılmış macera ortamında öğrenmeyi destekleyecek şekilde tasarlanmıştır.'
-    },
-    {
-      q: 'Ventra Life nedir ve ne zaman yayına girecek?',
-      a: 'Ventra Life, 13 yaş ve üzeri gençler ile yetişkinlerin pratik İngilizce becerilerini geliştirmeyi amaçlayan, gerçek yaşam odaklı yeni ürünümüzdür. Şu anda geliştirme aşamasındadır ve çok yakında kullanıcılarımızla buluşacaktır.'
-    },
-    {
-      q: 'İnternet bağlantısı olmadan kullanılabilir mi?',
-      a: 'Evet! Ventra Kids yerel cihaz depolaması desteğiyle temel etkinlikleri çevrimdışı (offline) çalıştırabilir. Çevrimiçi olunduğunda profil ve gelişim verileri bulut hesabıyla eşzamanlanabilir.'
-    },
-    {
-      q: 'Uygulama içi reklam veya veri takibi var mı?',
-      a: 'Ventra çocuk deneyimi, dikkat dağıtmayan korumalı bir ortam hedefler; harici reklam gösterimleri veya üçüncü taraflara yönelik izinsiz veri paylaşımı barındırmaz.'
-    }
-  ];
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-      <div className="relative w-full max-w-lg bg-[#FFFFFF] rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-100 max-h-[85vh] flex flex-col">
-        {/* Decorative Top Accent */}
-        <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-600" />
-
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors"
-          aria-label="Kapat"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        {/* Header */}
-        <div className="flex items-center gap-3 pt-2 mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-sky-100 text-blue-600 flex items-center justify-center flex-shrink-0">
-            <HelpCircle className="w-6 h-6" />
-          </div>
-          <div>
-            <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-              Sıkça Sorulan Sorular
-            </h3>
-            <p className="text-xs text-slate-500">
-              Ventra hakkında merak ettiğiniz temel bilgiler
-            </p>
-          </div>
-        </div>
-
-        {/* Accordion Items */}
-        <div className="overflow-y-auto space-y-3 pr-1 flex-1">
-          {faqs.map((faq, idx) => {
-            const isOpenItem = openIdx === idx;
-            return (
-              <div
-                key={idx}
-                className="border border-slate-200/80 rounded-2xl overflow-hidden transition-colors"
-              >
-                <button
-                  onClick={() => setOpenIdx(isOpenItem ? null : idx)}
-                  className="w-full flex items-center justify-between p-4 text-left font-bold text-sm text-slate-800 hover:bg-slate-50 transition-colors cursor-pointer"
-                >
-                  <span>{faq.q}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-slate-400 transition-transform ${isOpenItem ? 'rotate-180 text-blue-600' : ''}`}
-                  />
-                </button>
-                {isOpenItem && (
-                  <div className="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Close Footer Button */}
-        <div className="mt-6 pt-4 border-t border-slate-100 flex justify-end">
-          <button
-            onClick={onClose}
-            className="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-all cursor-pointer"
-          >
-            Anladım
-          </button>
+    <SiteDialog onClose={onClose} titleId="site-faq-title" descriptionId="site-faq-desc" maxWidth="max-w-xl">
+      <div className="flex items-center gap-3.5 pr-10">
+        <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-50 to-sky-100 text-[#1E6BFF] shadow-[inset_0_0_0_1px_#e0f2fe]">
+          <HelpCircle className="h-6 w-6" />
+        </span>
+        <div className="min-w-0">
+          <h2 id="site-faq-title" className="text-xl font-black tracking-tight text-slate-900 sm:text-2xl">Sıkça Sorulan Sorular</h2>
+          <p id="site-faq-desc" className="text-sm text-slate-600">Ventra hakkında merak edilen temel bilgiler</p>
         </div>
       </div>
-    </div>
+
+      <ul className="mt-6 space-y-2.5">
+        {FAQS.map((faq, idx) => {
+          const open = openIdx === idx;
+          return (
+            <li key={faq.q} className={`overflow-hidden rounded-2xl border-2 transition-colors ${open ? 'border-[#BAE6FD] bg-[#F0F9FF] shadow-[0_6px_18px_rgba(56,189,248,.14)]' : 'border-slate-200/80 bg-white'}`}>
+              <h3>
+                <button
+                  type="button"
+                  id={`site-faq-q${idx}`}
+                  aria-expanded={open}
+                  aria-controls={`site-faq-a${idx}`}
+                  onClick={() => setOpenIdx(open ? null : idx)}
+                  className="flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left text-[15px] font-bold text-slate-900 transition hover:bg-white/70 focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-[#1E6BFF]/60"
+                >
+                  <span>{faq.q}</span>
+                  <span aria-hidden="true" className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition ${open ? 'rotate-180 bg-[#1E6BFF] text-white' : 'bg-slate-100 text-slate-500'}`}>
+                    <ChevronDown className="h-4 w-4" />
+                  </span>
+                </button>
+              </h3>
+              <div id={`site-faq-a${idx}`} role="region" aria-labelledby={`site-faq-q${idx}`} hidden={!open}
+                className="px-4 pb-4 text-sm leading-relaxed text-slate-700">
+                {faq.a}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="mt-6 flex justify-end border-t border-slate-100 pt-5">
+        <button
+          type="button"
+          onClick={onClose}
+          className="inline-flex min-h-12 items-center rounded-full bg-[#1E6BFF] px-7 text-sm font-bold text-white shadow-md shadow-blue-600/30 transition hover:bg-blue-600 active:scale-[.98] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#1E6BFF]/50"
+        >
+          Anladım
+        </button>
+      </div>
+    </SiteDialog>
   );
 }
