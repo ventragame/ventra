@@ -202,10 +202,7 @@ export function IslandHome(props:Props){
          <span className="adv-scene">{chapter.art}</span>}
         {state==='current'&&<span className="adv-flag">SIRADAKİ</span>}
         {state==='done'&&chapter.stars!==undefined&&<Stars value={chapter.stars}/>}
-        {state==='locked'&&<span className="adv-lock">
-         <span className="adv-lock-medal">🔒</span>
-         <span className="adv-lock-text">{opensAfter?'Önce '+chapterNoun+' '+pad(opensAfter.id):'Kilitli'}</span>
-        </span>}
+        {state==='locked'&&<span className="adv-lock"><span className="adv-lock-medal">🔒</span></span>}
        </span>
        <span className="adv-body">
         <span className="adv-head">
@@ -215,7 +212,7 @@ export function IslandHome(props:Props){
         <strong className="adv-title">{chapter.title}</strong>
         <small className="adv-sub">{chapter.subtitle}</small>
         <span className="adv-foot">
-         <span className="adv-action">{state==='locked'?'🔒 Kilitli':(state==='done'?'↻ ':state==='current'||state==='open'?'▶ ':'')+label}</span>
+         <span className="adv-action">{state==='locked'?'🔒 '+(opensAfter?'Önce '+chapterNoun+' '+pad(opensAfter.id):'Kilitli'):(state==='done'?'↻ ':state==='current'||state==='open'?'▶ ':'')+label}</span>
          {chapter.meta&&<span className="adv-meta">{chapter.meta}</span>}
         </span>
        </span>

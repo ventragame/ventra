@@ -12,11 +12,11 @@ Ada ana sayfalarındaki bölüm kartları ve Kelime Bahçesi'nin "Altı büyül�
 
 ## Nasıl üretildi
 
-- **Model:** yerel GPU'da `stabilityai/stable-diffusion-xl-base-1.0` (fp16) ve `madebyollin/sdxl-vae-fp16-fix`. IP-Adapter ve LoRA kullanılmadı. 1344×832, 30 adım, CFG 6.5, DPM-Solver++. Her kart için üç tohum (11, 22, 33) üretildi; zayıf kartlar yeni istemle yeniden denendi (`r-`; `r2-` işleri dört tohumla: 11, 22, 33, 44). Resimler ilgililik, okunabilirlik ve resimde yazı olmaması ölçütleriyle tek tek elle seçildi.
+- **Model:** yerel GPU'da `stabilityai/stable-diffusion-xl-base-1.0` (fp16) ve `madebyollin/sdxl-vae-fp16-fix`. IP-Adapter ve LoRA kullanılmadı. 1344×832, 30 adım, CFG 6.5, DPM-Solver++. Her kart için üç tohum (11, 22, 33) üretildi; zayıf kartlar yeni istemle yeniden denendi (`r-`; `r2-` işleri dört tohumla: 11, 22, 33, 44; `r3-` işleri altı tohumla: 11–66). Resimler ilgililik, okunabilirlik ve resimde yazı olmaması ölçütleriyle tek tek elle seçildi.
 - **Ortak istem sonu:** `, tiny floating island diorama, 3d clay render, cute toy style, soft studio light, centered, <ada rengi> gradient background`
 - **Olumsuz istem:** `text, letters, words, numbers, digits, watermark, logo, signature, frame, border, ui, photo, realistic, people, human, child, dark, scary, deformed, extra limbs, blurry, lowres, cropped`.
   - İlk denemede (`p_`, tohum 7/8) "numbers, digits" yoktu.
-  - `r2-` işlerine ek olarak "sign, signboard, label, banner, emblem" eklendi, çünkü tatlı dükkânı tabelasına anlamsız yazı çizilmişti.
+  - `r2-` ve `r3-` işlerine ek olarak "sign, signboard, label, banner, emblem" eklendi, çünkü tatlı dükkânı tabelasına anlamsız yazı çizilmişti.
 - **Elle denetim:** seçilen her resim tam boyutta incelendi. Tabelada yazı çıkan iki aday elendi: `r-sentence-5` tohum 22 ve `academy-4` tohum 11.
 - **Çıktı:**
   - `<ada>-<kimlik>.webp`: 1200×750 orta kırpım, kalite 91.
@@ -42,7 +42,7 @@ Ada ana sayfalarındaki bölüm kartları ve Kelime Bahçesi'nin "Altı büyül�
 | `sentence-6` | Fener Festivali | fenerlerle süslü meydan (hikâye gereği akşam) | `sentence-6` · 22 | glowing colorful paper lanterns strung over a tiny town square at twilight, lantern lit market stalls |
 | `forest-1` | Hikâyeyi Keşfet | sayfalarından orman ve ev yükselen açık kitap | `forest-1` · 11 | a big open pop-up storybook with trees and a little cottage rising from its pages, a vintage gramophone horn beside it |
 | `forest-2` | Sonra Ne Oldu? | küçükten büyüğe üç ayçiçeği: sıralama | `forest-2` · 11 | three clay flower pots in a row on a forest path: a seed, a small green sprout, a blooming sunflower |
-| `forest-3` | Hikâye Dedektifi | patikada pati izleri, fener, tilki: ipucu takibi | `forest-3` · 22 | a big magnifying glass over animal footprints on a forest path, a detective hat and a lantern on a tree stump |
+| `forest-3` | Hikâye Dedektifi | ormanı büyüten dev büyüteç, çevresinde küçük hayvanlar: ipucu arama (2026-12-10; önceki sürümde büyüteç yoktu) | `r3-forest-3a` · 66 | a giant detective magnifying glass with a round glass lens and a wooden handle on a small forest island, a trail of paw prints on the path |
 | `harbor-1` | Merhaba, Kaptan! | iskele, yelkenli ve fener: kaptanla tanışma | `harbor-1` · 22 | a little red and white sailboat at a wooden dock, a captain hat hanging on a post, a ship steering wheel, a small lighthouse |
 | `harbor-2` | Konuşan İskele | iskelede elma, balık ve su tezgâhı: istek cümleleri | `harbor-2` · 33 | a seaside market stall on a wooden pier with fresh fish, red apples and water bottles, a little sailboat |
 | `harbor-3` | Kayıp Yolcu | tabelalar ve dolambaçlı yol: yön tarifi | `p_hb3_dirs` · 8 | a wooden signpost with arrows pointing left and right, a winding path, a treasure map, a little boat |

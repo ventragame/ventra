@@ -230,10 +230,7 @@ export const WordGardenDistrictMap:React.FC<WordGardenDistrictMapProps>=({
         <span className="adv-art" aria-hidden="true"><DistrictPreviewArt id={id}/>
          {look==='current'&&<span className="adv-flag">SIRADAKİ</span>}
          {known&&p.stars>0&&<span className="adv-stars">★ {p.stars}</span>}
-         {state==='locked'&&<span className="adv-lock">
-          <span className="adv-lock-medal">🔒</span>
-          <span className="adv-lock-text">Önceki görevleri bitir</span>
-         </span>}
+         {state==='locked'&&<span className="adv-lock"><span className="adv-lock-medal">🔒</span></span>}
         </span>
         <span className="adv-body">
          <span className="adv-head">
